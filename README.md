@@ -212,6 +212,31 @@ ELF 扫描先生成 JSON，再用 `export report.json -o report.xlsx` 追加该�
 JSON 格式、字段或编码无效时会报错，不输出兼容性报告。
 仓库提供只有表头的占位 Excel 和空 JSON。空数据不阻断扫描，接口显示为“未匹配”。
 
+### HiTLS 底层能力
+
+`src/openssl_scanner/data/hitls_compat.json` 将关联 HiTLS 待补能力的接口统一标为
+`requirements`，包括待公开接口和待新增实现；`required_capability` 指向具体诉求。
+`public_api_status: needs_exposure` 表示底层已有实现，仍需公开接口。
+[hitls_required_capabilities.json](src/openssl_scanner/data/hitls_required_capabilities.json)
+使用两类清单，完成状态均为 `pending`：
+
+- `requirements`：底层已有实现，需公开接口；记录底层函数、源码位置和适配差异。
+- `missing_capabilities`：需新增实现；按能力分组，记录待补功能、关联 OpenSSL 接口和源码核查依据。
+
+`total_interfaces` 统计前一类接口，`total_missing_interfaces` 统计后一类，
+`total_required_interfaces` 为两者合计。缺失能力清单仅包含已核查项，
+未将所有 `not_available` 自动视为底层缺失。
+已有公开实现但调用契约仍有差异的条目保留 `partial`，并标明
+`capability_status: implemented`；确认缺失的标为 `missing`。
+报告单独统计 `requirements`，不将其计入直接或部分可替换率。
+
+已核实为空操作的 OpenSSL 接口标为 `available`，并记录
+`migration_action: remove`、`public_api_status: not_required` 和删除条件
+`migration_conditions`，不进入 HiTLS 待补能力清单。
+`refactor` 表示需先调整调用逻辑，`replace` 表示需迁移原功能。
+未标注该字段的接口尚未按此规则分类。删除结论适用 OpenSSL 1.1.x/3.x；
+1.0.x 和厂商修改版需重新核对。报告替代项会显示删除建议及版本条件。
+
 ### `-o` 自动识别
 
 `-o` 根据路径自动选择输出模式 — 有扩展名(.xlsx/.json)为文件模式，无扩展名或已存在目录为目录模式：

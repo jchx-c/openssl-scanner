@@ -80,7 +80,7 @@ class HiTLSCompat:
 
         Returns:
             (status, hitls_equiv) where status is one of
-            'available', 'partial', 'not_available', 'unknown'.
+            'available', 'partial', 'requirements', 'not_available', 'unknown'.
         """
         entry = self.lookup_entry(symbol)
         return (entry.get('status', 'unknown'), entry.get('hitls'))
@@ -89,9 +89,12 @@ class HiTLSCompat:
         """Compute coverage statistics for a set of OpenSSL symbols.
 
         Returns:
-            Dict with counts: available, partial, not_available, unknown.
+            Counts: available, partial, requirements, not_available, unknown.
         """
-        stats = {'available': 0, 'partial': 0, 'not_available': 0, 'unknown': 0}
+        stats = {
+            'available': 0, 'partial': 0, 'requirements': 0,
+            'not_available': 0, 'unknown': 0,
+        }
         for sym in symbols:
             status, _ = self.lookup(sym)
             bucket = status if status in stats else 'unknown'

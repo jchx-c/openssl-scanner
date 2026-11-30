@@ -59,6 +59,7 @@ HITLS_COVERAGE_ROWS = [
     ('total_symbols', 'Unique OpenSSL Symbols'),
     ('available', 'Available'),
     ('partial', 'Partial'),
+    ('requirements', 'Requirements'),
     ('not_available', 'Not Available'),
     ('unknown', 'Unknown'),
     ('direct_replace_ratio', 'Direct Replace Ratio (%)'),
@@ -347,7 +348,7 @@ class SourceJsonExporter:
                 set(result.unique_symbols))
             summary['hitls_coverage'] = {
                 key: coverage[key]
-                for key in ('available', 'partial', 'not_available', 'unknown')
+                for key in ('available', 'partial', 'requirements', 'not_available', 'unknown')
             }
             summary['hitls_direct_replace_ratio'] = (
                 coverage['direct_replace_ratio']
@@ -914,7 +915,7 @@ class SourceMergeExporter:
             coverage = hitls_compat.get_coverage_summary(all_symbols)
             meta['hitls_coverage'] = {
                 key: coverage[key]
-                for key in ('available', 'partial', 'not_available', 'unknown')
+                for key in ('available', 'partial', 'requirements', 'not_available', 'unknown')
             }
             meta['hitls_direct_replace_ratio'] = (
                 coverage['direct_replace_ratio']

@@ -42,12 +42,14 @@ SUMMARY_HEADERS = [
     "使用OSSL接口数量",
     "可直接替换接口数",
     "可部分替换接口数",
+    "待补能力接口数",
     "不可替换接口数",
     "未知接口数",
     "直接替换率(符号)",
     "直接+部分替换率(符号)",
     "可直接替换调用点数",
     "可部分替换调用点数",
+    "待补能力调用点数",
     "不可替换调用点数",
     "未知调用点数",
     "直接替换率(调用点)",
@@ -305,11 +307,15 @@ class SourceSummaryBuilder:
             symbol_coverage = {}
         symbol_available = int(symbol_coverage.get("available", 0))
         symbol_partial = int(symbol_coverage.get("partial", 0))
+        symbol_requirements = int(symbol_coverage.get("requirements", 0))
         symbol_not_available = int(symbol_coverage.get("not_available", 0))
         symbol_unknown = int(symbol_coverage.get("unknown", 0))
         symbol_total = int(summary.get("unique_symbols_count", 0))
 
-        call_counts = {"available": 0, "partial": 0, "not_available": 0, "unknown": 0}
+        call_counts = {
+            "available": 0, "partial": 0, "requirements": 0,
+            "not_available": 0, "unknown": 0,
+        }
         blocker_map: dict[tuple[str, str], dict[str, Any]] = {}
         if isinstance(call_sites, list):
             for item in call_sites:
@@ -319,7 +325,7 @@ class SourceSummaryBuilder:
                 if status not in call_counts:
                     status = "unknown"
                 call_counts[status] += 1
-                if status not in {"not_available", "unknown"}:
+                if status not in {"requirements", "not_available", "unknown"}:
                     continue
                 symbol = str(item.get("ossl_symbol") or "")
                 if not symbol:
@@ -357,12 +363,14 @@ class SourceSummaryBuilder:
             "使用OSSL接口数量": symbol_total,
             "可直接替换接口数": symbol_available,
             "可部分替换接口数": symbol_partial,
+            "待补能力接口数": symbol_requirements,
             "不可替换接口数": symbol_not_available,
             "未知接口数": symbol_unknown,
             "直接替换率(符号)": float(summary.get("hitls_direct_replace_ratio", _round_ratio(symbol_available, symbol_total))),
             "直接+部分替换率(符号)": float(summary.get("hitls_direct_or_partial_replace_ratio", _round_ratio(symbol_available + symbol_partial, symbol_total))),
             "可直接替换调用点数": call_counts["available"],
             "可部分替换调用点数": call_counts["partial"],
+            "待补能力调用点数": call_counts["requirements"],
             "不可替换调用点数": call_counts["not_available"],
             "未知调用点数": call_counts["unknown"],
             "直接替换率(调用点)": _round_ratio(call_counts["available"], call_total),

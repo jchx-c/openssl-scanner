@@ -358,6 +358,7 @@ class TestSourceCLI:
         assert data["summary"]["hitls_coverage"] == {
             "available": 1,
             "partial": 1,
+            "requirements": 0,
             "not_available": 1,
             "unknown": 0,
         }
@@ -382,6 +383,7 @@ class TestSourceCLI:
         }
         assert coverage["Available"] == 1
         assert coverage["Partial"] == 1
+        assert coverage["Requirements"] == 0
         assert coverage["Not Available"] == 1
         assert coverage["Direct Replace Ratio (%)"] == 33.33
         assert coverage["Direct+Partial Replace Ratio (%)"] == 66.67

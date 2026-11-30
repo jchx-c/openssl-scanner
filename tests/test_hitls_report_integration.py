@@ -88,8 +88,9 @@ class TestExcelWithHiTLS:
             assert "HiTLS Replacement" in sym_headers
 
             ws_cov = wb["HiTLS Coverage"]
-            coverage_rows = list(ws_cov.iter_rows(min_row=1, max_row=8, values_only=True))
+            coverage_rows = list(ws_cov.iter_rows(values_only=True))
             assert coverage_rows[0] == ("Metric", "Value")
+            assert ("Requirements", 0) in coverage_rows
             assert ("Direct Replace Ratio (%)", 66.67) in coverage_rows
             assert ("Direct+Partial Replace Ratio (%)", 66.67) in coverage_rows
             wb.close()
@@ -237,7 +238,7 @@ class TestDiffWithHiTLS:
 
             row2 = [cell.value for cell in list(ws.iter_rows(min_row=2, max_row=2))[0]]
             hi_idx = headers.index("HiTLS Status")
-            assert row2[hi_idx] in ('available', 'not_available', 'partial', 'unknown')
+            assert row2[hi_idx] in ('available', 'not_available', 'partial', 'requirements', 'unknown')
             wb.close()
         finally:
             os.unlink(path)

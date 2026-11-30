@@ -226,8 +226,8 @@ class TestHiTLSCompat:
                 'partial',
                 'HITLS_X509_StoreCtxCtrl(STORECTX_GET_ERROR)',
             ),
-            'OCSP_BASICRESP_free': ('not_available', None),
-            'OCSP_RESPONSE_free': ('not_available', None),
+            'OCSP_BASICRESP_free': ('available', 'HITLS_OCSP_BasicRespFree'),
+            'OCSP_RESPONSE_free': ('available', 'HITLS_OCSP_RespFree'),
         }
         for sym, expected_lookup in expected.items():
             assert self.compat.lookup(sym) == expected_lookup
@@ -314,10 +314,10 @@ class TestHiTLSCompat:
     def test_batch_005_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
-        assert self.compat.lookup('BN_new') == ('not_available', None)
-        assert self.compat.lookup('BN_bin2bn') == ('not_available', None)
-        assert self.compat.lookup('BN_num_bytes') == ('not_available', None)
-        assert self.compat.lookup('BN_CTX_new') == ('not_available', None)
+        assert self.compat.lookup('BN_new') == ('requirements', 'BN_Create')
+        assert self.compat.lookup('BN_bin2bn') == ('requirements', 'BN_Bin2Bn')
+        assert self.compat.lookup('BN_num_bytes') == ('requirements', 'BN_Bytes')
+        assert self.compat.lookup('BN_CTX_new') == ('requirements', 'BN_OptimizerCreate')
 
     def test_batch_006_truth_entries(self):
         count = self.compat.load()
@@ -630,20 +630,14 @@ class TestHiTLSCompat:
             'not_available', None)
         assert self.compat.lookup('SSL_SESSION_set1_alpn_selected') == (
             'not_available', None)
-        assert self.compat.lookup('SSL_SESSION_get0_ticket') == (
-            'not_available', None)
+        assert self.compat.lookup('SSL_SESSION_get0_ticket') == ('requirements', 'SESS_GetTicket')
         assert self.compat.lookup('SSL_SESSION_get_ticket_lifetime_hint') == (
             'not_available', None)
-        assert self.compat.lookup('SSL_SESSION_get_time') == (
-            'not_available', None)
-        assert self.compat.lookup('SSL_SESSION_set_time') == (
-            'not_available', None)
-        assert self.compat.lookup('SSL_SESSION_get0_peer') == (
-            'not_available', None)
-        assert self.compat.lookup('SSL_SESSION_get0_hostname') == (
-            'not_available', None)
-        assert self.compat.lookup('SSL_SESSION_set1_hostname') == (
-            'not_available', None)
+        assert self.compat.lookup('SSL_SESSION_get_time') == ('requirements', 'SESS_GetStartTime')
+        assert self.compat.lookup('SSL_SESSION_set_time') == ('requirements', 'SESS_SetStartTime')
+        assert self.compat.lookup('SSL_SESSION_get0_peer') == ('requirements', 'SESS_GetPeerCert')
+        assert self.compat.lookup('SSL_SESSION_get0_hostname') == ('requirements', 'SESS_GetHostName')
+        assert self.compat.lookup('SSL_SESSION_set1_hostname') == ('requirements', 'SESS_SetHostName')
 
     def test_batch_025_truth_entries(self):
         count = self.compat.load()
@@ -818,8 +812,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         assert self.compat.lookup('OBJ_obj2nid') == (
             'partial', 'BSL_OBJ_GetCID')
-        assert self.compat.lookup('OBJ_nid2sn') == (
-            'not_available', None)
+        assert self.compat.lookup('OBJ_nid2sn') == ('requirements', 'BSL_OBJ_GetOidNameFromCID')
         assert self.compat.lookup('OBJ_txt2obj') == (
             'partial', 'BSL_OBJ_GetOidFromNumericString')
         assert self.compat.lookup('EVP_get_digestbyname') == (
@@ -884,56 +877,39 @@ class TestHiTLSCompat:
     def test_batch_039_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
-        assert self.compat.lookup('BN_bn2binpad') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_cmp') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_mod_exp') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_num_bits') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_bn2binpad') == ('requirements', 'BN_Bn2BinFixZero')
+        assert self.compat.lookup('BN_cmp') == ('requirements', 'BN_Cmp')
+        assert self.compat.lookup('BN_mod_exp') == ('requirements', 'BN_ModExp')
+        assert self.compat.lookup('BN_num_bits') == ('requirements', 'BN_Bits')
 
     def test_batch_040_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
-        assert self.compat.lookup('BN_CTX_end') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_CTX_get') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_CTX_new_ex') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_CTX_end') == ('requirements', 'OptimizerEnd')
+        assert self.compat.lookup('BN_CTX_get') == ('requirements', 'OptimizerGetBn')
+        assert self.compat.lookup('BN_CTX_new_ex') == ('requirements', 'BN_OptimizerCreate + BN_OptimizerSetLibCtx')
         assert self.compat.lookup('BN_CTX_secure_new') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BN_CTX_secure_new_ex') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_CTX_start') == (
-            'not_available', None)
+            'requirements', None)
+        assert self.compat.lookup('BN_CTX_start') == ('requirements', 'OptimizerStart')
 
     def test_batch_041_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
-        assert self.compat.lookup('BN_GENCB_call') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_GENCB_free') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_GENCB_get_arg') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_GENCB_new') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_GENCB_set') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_GENCB_set_old') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_GENCB_call') == ('requirements', 'BN_CbCtxCall')
+        assert self.compat.lookup('BN_GENCB_free') == ('requirements', 'BN_CbCtxDestroy')
+        assert self.compat.lookup('BN_GENCB_get_arg') == ('requirements', 'BN_CbCtxGetArg')
+        assert self.compat.lookup('BN_GENCB_new') == ('requirements', 'BN_CbCtxCreate')
+        assert self.compat.lookup('BN_GENCB_set') == ('requirements', 'BN_CbCtxSet')
+        assert self.compat.lookup('BN_GENCB_set_old') == ('requirements', 'BN_CbCtxSet')
 
     def test_batch_042_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
-        assert self.compat.lookup('BN_BLINDING_new') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_BLINDING_free') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_BLINDING_update') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_BLINDING_new') == ('requirements', 'RSA_BlindNewCtx')
+        assert self.compat.lookup('BN_BLINDING_free') == ('requirements', 'RSA_BlindFreeCtx')
+        assert self.compat.lookup('BN_BLINDING_update') == ('requirements', 'BlindUpdate')
         assert self.compat.lookup('BN_BLINDING_convert') == (
             'partial', 'CRYPT_EAL_PkeyBlind')
         assert self.compat.lookup('BN_BLINDING_invert') == (
@@ -967,14 +943,10 @@ class TestHiTLSCompat:
     def test_batch_044_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
-        assert self.compat.lookup('BN_copy') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_dup') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_get_word') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_set_word') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_copy') == ('requirements', 'BN_Copy')
+        assert self.compat.lookup('BN_dup') == ('requirements', 'BN_Dup')
+        assert self.compat.lookup('BN_get_word') == ('requirements', 'BN_GetLimb')
+        assert self.compat.lookup('BN_set_word') == ('requirements', 'BN_SetLimb')
         assert self.compat.lookup('BN_swap') == (
             'not_available', None)
         assert self.compat.lookup('BN_with_flags') == (
@@ -983,108 +955,72 @@ class TestHiTLSCompat:
     def test_batch_045_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
-        assert self.compat.lookup('BN_get_flags') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_set_flags') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_is_negative') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_set_negative') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_is_zero') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_is_one') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_get_flags') == ('requirements', 'BN_IsFlag')
+        assert self.compat.lookup('BN_set_flags') == ('requirements', 'BN_SetFlag')
+        assert self.compat.lookup('BN_is_negative') == ('requirements', 'BN_IsNegative')
+        assert self.compat.lookup('BN_set_negative') == ('requirements', 'BN_SetSign')
+        assert self.compat.lookup('BN_is_zero') == ('requirements', 'BN_IsZero')
+        assert self.compat.lookup('BN_is_one') == ('requirements', 'BN_IsOne')
 
     def test_batch_046_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
-        assert self.compat.lookup('BN_rand') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_rand_ex') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_priv_rand') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_priv_rand_ex') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_rand_range') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_rand_range_ex') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_rand') == ('requirements', 'BN_Rand')
+        assert self.compat.lookup('BN_rand_ex') == ('requirements', 'BN_RandEx')
+        assert self.compat.lookup('BN_priv_rand') == ('requirements', 'BN_Rand + BN_RandEx')
+        assert self.compat.lookup('BN_priv_rand_ex') == ('requirements', 'BN_RandEx')
+        assert self.compat.lookup('BN_rand_range') == ('requirements', 'BN_RandRange')
+        assert self.compat.lookup('BN_rand_range_ex') == ('requirements', 'BN_RandRangeEx')
 
     def test_batch_047_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
-        assert self.compat.lookup('BN_bin2bn') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_lebin2bn') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_bin2bn') == ('requirements', 'BN_Bin2Bn')
+        assert self.compat.lookup('BN_lebin2bn') == ('requirements', 'BN_Bin2Bn')
         assert self.compat.lookup('BN_native2bn') == (
             'not_available', None)
-        assert self.compat.lookup('BN_hex2bn') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_dec2bn') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_hex2bn') == ('requirements', 'BN_Hex2Bn')
+        assert self.compat.lookup('BN_dec2bn') == ('requirements', 'BN_Dec2Bn')
         assert self.compat.lookup('BN_mpi2bn') == (
             'not_available', None)
 
     def test_batch_048_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
-        assert self.compat.lookup('BN_bn2hex') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_bn2dec') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_bn2hex') == ('requirements', 'BN_Bn2Hex')
+        assert self.compat.lookup('BN_bn2dec') == ('requirements', 'BN_Bn2Dec')
         assert self.compat.lookup('BN_bn2mpi') == (
             'not_available', None)
-        assert self.compat.lookup('BN_print') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_print_fp') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_bn2nativepad') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_print') == ('requirements', 'BN_Bn2Hex')
+        assert self.compat.lookup('BN_print_fp') == ('requirements', 'BN_Bn2Hex')
+        assert self.compat.lookup('BN_bn2nativepad') == ('requirements', 'BN_Bn2BinFixZero')
 
     def test_batch_049_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
-        assert self.compat.lookup('BN_add') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_sub') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_add_word') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_sub_word') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_mul') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_mul_word') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_add') == ('requirements', 'BN_Add')
+        assert self.compat.lookup('BN_sub') == ('requirements', 'BN_Sub')
+        assert self.compat.lookup('BN_add_word') == ('requirements', 'BN_AddLimb')
+        assert self.compat.lookup('BN_sub_word') == ('requirements', 'BN_SubLimb')
+        assert self.compat.lookup('BN_mul') == ('requirements', 'BN_Mul')
+        assert self.compat.lookup('BN_mul_word') == ('requirements', 'BN_MulLimb')
 
     def test_batch_050_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
-        assert self.compat.lookup('BN_lshift') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_lshift1') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_rshift') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_rshift1') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_set_bit') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_clear_bit') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_lshift') == ('requirements', 'BN_Lshift')
+        assert self.compat.lookup('BN_lshift1') == ('requirements', 'BN_Lshift')
+        assert self.compat.lookup('BN_rshift') == ('requirements', 'BN_Rshift')
+        assert self.compat.lookup('BN_rshift1') == ('requirements', 'BN_Rshift')
+        assert self.compat.lookup('BN_set_bit') == ('requirements', 'BN_SetBit')
+        assert self.compat.lookup('BN_clear_bit') == ('requirements', 'BN_ClrBit')
 
     def test_batch_051_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
-        assert self.compat.lookup('BN_MONT_CTX_new') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_MONT_CTX_free') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_MONT_CTX_set') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_MONT_CTX_new') == ('requirements', 'BN_MontCreate')
+        assert self.compat.lookup('BN_MONT_CTX_free') == ('requirements', 'BN_MontDestroy')
+        assert self.compat.lookup('BN_MONT_CTX_set') == ('requirements', 'BN_MontCreate')
         assert self.compat.lookup('BN_MONT_CTX_copy') == (
             'not_available', None)
         assert self.compat.lookup('BN_RECP_CTX_new') == (
@@ -1095,16 +1031,11 @@ class TestHiTLSCompat:
     def test_batch_052_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
-        assert self.compat.lookup('BN_mod_mul_montgomery') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_to_montgomery') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_from_montgomery') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_mod_exp_mont') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_mod_exp_mont_consttime') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_mod_mul_montgomery') == ('requirements', 'MontMulCore')
+        assert self.compat.lookup('BN_to_montgomery') == ('requirements', 'BnMontEnc')
+        assert self.compat.lookup('BN_from_montgomery') == ('requirements', 'BnMontDec')
+        assert self.compat.lookup('BN_mod_exp_mont') == ('requirements', 'BN_MontExp')
+        assert self.compat.lookup('BN_mod_exp_mont_consttime') == ('requirements', 'BN_MontExp + BN_SetFlag')
 
     def test_batch_053_truth_entries(self):
         count = self.compat.load()
@@ -1115,92 +1046,79 @@ class TestHiTLSCompat:
             'not_available', None)
         assert self.compat.lookup('BN_mod_exp_recp') == (
             'not_available', None)
-        assert self.compat.lookup('BN_mod_exp_mont_word') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_mod_exp2_mont') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_mod_exp_mont_consttime_x2') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_mod_exp_mont_word') == ('requirements', 'BN_MontExp')
+        assert self.compat.lookup('BN_mod_exp2_mont') == ('requirements', 'BN_MontExpMul')
+        assert self.compat.lookup('BN_mod_exp_mont_consttime_x2') == ('requirements', 'BN_MontExp + BN_SetFlag')
 
     def test_batch_054_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
-        assert self.compat.lookup('BN_div') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_div_word') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_mod_word') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_nnmod') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_div') == ('requirements', 'BN_Div')
+        assert self.compat.lookup('BN_div_word') == ('requirements', 'BN_DivLimb')
+        assert self.compat.lookup('BN_mod_word') == ('requirements', 'BN_ModLimb')
+        assert self.compat.lookup('BN_nnmod') == ('requirements', 'BN_Mod')
         assert self.compat.lookup('BN_mod_mul_reciprocal') == (
             'not_available', None)
 
     def test_batch_055_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
-        assert self.compat.lookup('BN_generate_prime') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_generate_prime_ex') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_generate_prime_ex2') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_check_prime') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_is_prime') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_is_prime_ex') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_generate_prime') == ('requirements', 'BN_GenPrime')
+        assert self.compat.lookup('BN_generate_prime_ex') == ('requirements', 'BN_GenPrime')
+        assert self.compat.lookup('BN_generate_prime_ex2') == ('requirements', 'BN_GenPrime')
+        assert self.compat.lookup('BN_check_prime') == ('requirements', 'BN_PrimeCheck')
+        assert self.compat.lookup('BN_is_prime') == ('requirements', 'BN_PrimeCheck')
+        assert self.compat.lookup('BN_is_prime_ex') == ('requirements', 'BN_PrimeCheck')
 
     def test_batch_056_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
         assert self.compat.lookup('BN_GF2m_add') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BN_GF2m_mod') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BN_GF2m_mod_mul') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BN_GF2m_mod_sqr') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BN_GF2m_mod_inv') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BN_GF2m_mod_sqrt') == (
-            'not_available', None)
+            'requirements', None)
 
     def test_batch_057_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
         assert self.compat.lookup('BN_GF2m_mod_div') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BN_GF2m_mod_exp') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BN_GF2m_mod_solve_quad') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BN_GF2m_mod_arr') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BN_GF2m_mod_mul_arr') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BN_GF2m_mod_sqr_arr') == (
-            'not_available', None)
+            'requirements', None)
 
     def test_batch_058_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
         assert self.compat.lookup('BN_GF2m_mod_inv_arr') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BN_GF2m_mod_div_arr') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BN_GF2m_mod_exp_arr') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BN_GF2m_mod_sqrt_arr') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BN_GF2m_mod_solve_quad_arr') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BN_GF2m_poly2arr') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BN_GF2m_arr2poly') == (
-            'not_available', None)
+            'requirements', None)
 
     def test_batch_059_truth_entries(self):
         count = self.compat.load()
@@ -1217,24 +1135,17 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         assert self.compat.lookup('BN_get_rfc2409_prime_768') == (
             'not_available', None)
-        assert self.compat.lookup('BN_get_rfc2409_prime_1024') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_get_rfc3526_prime_1536') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_get_rfc3526_prime_2048') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_get_rfc3526_prime_3072') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_get_rfc3526_prime_4096') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_get_rfc2409_prime_1024') == ('requirements', 'BN_GetRfcConstPrime')
+        assert self.compat.lookup('BN_get_rfc3526_prime_1536') == ('requirements', 'BN_GetRfcConstPrime')
+        assert self.compat.lookup('BN_get_rfc3526_prime_2048') == ('requirements', 'BN_GetRfcConstPrime')
+        assert self.compat.lookup('BN_get_rfc3526_prime_3072') == ('requirements', 'BN_GetRfcConstPrime')
+        assert self.compat.lookup('BN_get_rfc3526_prime_4096') == ('requirements', 'BN_GetRfcConstPrime')
 
     def test_batch_061_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
-        assert self.compat.lookup('BN_get_rfc3526_prime_6144') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_get_rfc3526_prime_8192') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_get_rfc3526_prime_6144') == ('requirements', 'BN_GetRfcConstPrime')
+        assert self.compat.lookup('BN_get_rfc3526_prime_8192') == ('requirements', 'BN_GetRfcConstPrime')
         assert self.compat.lookup('BN_get0_nist_prime_192') == (
             'not_available', None)
         assert self.compat.lookup('BN_get0_nist_prime_224') == (
@@ -1253,80 +1164,55 @@ class TestHiTLSCompat:
             'not_available', None)
         assert self.compat.lookup('BN_options') == (
             'not_available', None)
-        assert self.compat.lookup('BN_security_bits') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_are_coprime') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_abs_is_word') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_security_bits') == ('requirements', 'BN_SecBits')
+        assert self.compat.lookup('BN_are_coprime') == ('requirements', 'BN_Gcd + BN_IsOne')
+        assert self.compat.lookup('BN_abs_is_word') == ('requirements', 'BN_IsLimb')
 
     def test_batch_063_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
-        assert self.compat.lookup('BN_ucmp') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_is_word') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_is_odd') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_is_bit_set') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_consttime_swap') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_ucmp') == ('requirements', 'BN_Cmp')
+        assert self.compat.lookup('BN_is_word') == ('requirements', 'BN_IsLimb')
+        assert self.compat.lookup('BN_is_odd') == ('requirements', 'BN_IsOdd')
+        assert self.compat.lookup('BN_is_bit_set') == ('requirements', 'BN_GetBit')
+        assert self.compat.lookup('BN_consttime_swap') == ('requirements', 'BN_SwapWithMask')
 
     def test_batch_064_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
-        assert self.compat.lookup('BN_mod_add') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_mod_add_quick') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_mod_sub') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_mod_sub_quick') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_mod_mul') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_mod_sqr') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_mod_inverse') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_mod_lshift') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_mod_lshift1') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_mod_lshift1_quick') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_mod_lshift_quick') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_mod_add') == ('requirements', 'BN_ModAdd')
+        assert self.compat.lookup('BN_mod_add_quick') == ('requirements', 'BN_ModAddQuick')
+        assert self.compat.lookup('BN_mod_sub') == ('requirements', 'BN_ModSub')
+        assert self.compat.lookup('BN_mod_sub_quick') == ('requirements', 'BN_ModSubQuick')
+        assert self.compat.lookup('BN_mod_mul') == ('requirements', 'BN_ModMul')
+        assert self.compat.lookup('BN_mod_sqr') == ('requirements', 'BN_ModSqr')
+        assert self.compat.lookup('BN_mod_inverse') == ('requirements', 'BN_ModInv')
+        assert self.compat.lookup('BN_mod_lshift') == ('requirements', 'BN_Lshift + BN_Mod')
+        assert self.compat.lookup('BN_mod_lshift1') == ('requirements', 'BN_Lshift + BN_Mod')
+        assert self.compat.lookup('BN_mod_lshift1_quick') == ('requirements', 'BN_Lshift + BN_Mod')
+        assert self.compat.lookup('BN_mod_lshift_quick') == ('requirements', 'BN_Lshift + BN_Mod')
 
     def test_batch_065_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
         assert self.compat.lookup('BN_exp') == (
             'not_available', None)
-        assert self.compat.lookup('BN_sqr') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_gcd') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_sqr') == ('requirements', 'BN_Sqr')
+        assert self.compat.lookup('BN_gcd') == ('requirements', 'BN_Gcd')
         assert self.compat.lookup('BN_div_recp') == (
             'not_available', None)
         assert self.compat.lookup('BN_reciprocal') == (
             'not_available', None)
         assert self.compat.lookup('BN_kronecker') == (
             'not_available', None)
-        assert self.compat.lookup('BN_uadd') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_usub') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_mask_bits') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_zero_ex') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_uadd') == ('requirements', 'UAdd')
+        assert self.compat.lookup('BN_usub') == ('requirements', 'USub')
+        assert self.compat.lookup('BN_mask_bits') == ('requirements', 'BN_MaskBit')
+        assert self.compat.lookup('BN_zero_ex') == ('requirements', 'BN_Zeroize')
         assert self.compat.lookup('BN_num_bits_word') == (
             'not_available', None)
         assert self.compat.lookup('BN_secure_new') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BN_get_params') == (
             'not_available', None)
         assert self.compat.lookup('BN_set_params') == (
@@ -1337,14 +1223,10 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         assert self.compat.lookup('BN_generate_dsa_nonce') == (
             'not_available', None)
-        assert self.compat.lookup('BN_is_prime_fasttest') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_is_prime_fasttest_ex') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_priv_rand_range') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_priv_rand_range_ex') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_is_prime_fasttest') == ('requirements', 'BN_PrimeCheck')
+        assert self.compat.lookup('BN_is_prime_fasttest_ex') == ('requirements', 'BN_PrimeCheck')
+        assert self.compat.lookup('BN_priv_rand_range') == ('requirements', 'BN_RandRange + BN_RandRangeEx')
+        assert self.compat.lookup('BN_priv_rand_range_ex') == ('requirements', 'BN_RandRangeEx')
         assert self.compat.lookup('BN_pseudo_rand') == (
             'not_available', None)
         assert self.compat.lookup('BN_pseudo_rand_range') == (
@@ -1365,26 +1247,17 @@ class TestHiTLSCompat:
     def test_batch_067_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
-        assert self.compat.lookup('BN_asc2bn') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_bn2lebinpad') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_asc2bn') == ('requirements', 'BN_Hex2Bn + BN_Dec2Bn')
+        assert self.compat.lookup('BN_bn2lebinpad') == ('requirements', 'BN_Bn2BinFixZero')
         assert self.compat.lookup('BN_bntest_rand') == (
             'not_available', None)
-        assert self.compat.lookup('BN_clear') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_mod_sqrt') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_nist_mod_192') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_nist_mod_224') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_nist_mod_256') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_nist_mod_384') == (
-            'not_available', None)
-        assert self.compat.lookup('BN_nist_mod_521') == (
-            'not_available', None)
+        assert self.compat.lookup('BN_clear') == ('requirements', 'BN_Zeroize')
+        assert self.compat.lookup('BN_mod_sqrt') == ('requirements', 'BN_ModSqrt')
+        assert self.compat.lookup('BN_nist_mod_192') == ('requirements', 'BN_Mod')
+        assert self.compat.lookup('BN_nist_mod_224') == ('requirements', 'ModNistP224 + BN_Mod')
+        assert self.compat.lookup('BN_nist_mod_256') == ('requirements', 'ModNistP256 + BN_Mod')
+        assert self.compat.lookup('BN_nist_mod_384') == ('requirements', 'ModNistP384 + BN_Mod')
+        assert self.compat.lookup('BN_nist_mod_521') == ('requirements', 'ModNistP521 + BN_Mod')
         assert self.compat.lookup('BN_nist_mod_func') == (
             'not_available', None)
         assert self.compat.lookup('BN_to_ASN1_ENUMERATED') == (
@@ -1417,18 +1290,12 @@ class TestHiTLSCompat:
     def test_batch_069_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
-        assert self.compat.lookup('DES_cbc_encrypt') == (
-            'not_available', None)
-        assert self.compat.lookup('DES_ecb_encrypt') == (
-            'not_available', None)
-        assert self.compat.lookup('DES_cfb64_encrypt') == (
-            'not_available', None)
-        assert self.compat.lookup('DES_ofb_encrypt') == (
-            'not_available', None)
-        assert self.compat.lookup('DES_set_key_unchecked') == (
-            'not_available', None)
-        assert self.compat.lookup('DES_set_odd_parity') == (
-            'not_available', None)
+        assert self.compat.lookup('DES_cbc_encrypt') == ('partial', 'CRYPT_CIPHER_DES_CBC + CRYPT_EAL_CipherNewCtx + CRYPT_EAL_CipherInit + CRYPT_EAL_CipherUpdate + CRYPT_EAL_CipherFinal')
+        assert self.compat.lookup('DES_ecb_encrypt') == ('requirements', 'CRYPT_DES_Encrypt + CRYPT_DES_Decrypt')
+        assert self.compat.lookup('DES_cfb64_encrypt') == ('partial', 'CRYPT_CIPHER_DES_CFB + CRYPT_EAL_CipherNewCtx + CRYPT_EAL_CipherInit + CRYPT_EAL_CipherUpdate + CRYPT_EAL_CipherFinal')
+        assert self.compat.lookup('DES_ofb_encrypt') == ('partial', 'CRYPT_CIPHER_DES_OFB + CRYPT_EAL_CipherNewCtx + CRYPT_EAL_CipherInit + CRYPT_EAL_CipherUpdate + CRYPT_EAL_CipherFinal')
+        assert self.compat.lookup('DES_set_key_unchecked') == ('requirements', 'CRYPT_DES_Ctrl + CRYPT_DES_SetCryptKey')
+        assert self.compat.lookup('DES_set_odd_parity') == ('requirements', 'CRYPT_DES_SetKeyOddParity')
 
     def test_batch_070_truth_entries(self):
         count = self.compat.load()
@@ -1463,44 +1330,30 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         assert self.compat.lookup('DES_cbc_cksum') == (
             'not_available', None)
-        assert self.compat.lookup('DES_cfb_encrypt') == (
-            'not_available', None)
-        assert self.compat.lookup('DES_check_key_parity') == (
-            'not_available', None)
+        assert self.compat.lookup('DES_cfb_encrypt') == ('partial', 'CRYPT_CIPHER_DES_CFB + CRYPT_EAL_CipherNewCtx + CRYPT_EAL_CipherInit + CRYPT_EAL_CipherUpdate + CRYPT_EAL_CipherFinal')
+        assert self.compat.lookup('DES_check_key_parity') == ('requirements', 'CRYPT_DES_SetKeyOddParity')
         assert self.compat.lookup('DES_crypt') == (
             'not_available', None)
-        assert self.compat.lookup('DES_decrypt3') == (
-            'not_available', None)
-        assert self.compat.lookup('DES_ecb3_encrypt') == (
-            'not_available', None)
-        assert self.compat.lookup('DES_ede3_cbc_encrypt') == (
-            'not_available', None)
-        assert self.compat.lookup('DES_ede3_cfb64_encrypt') == (
-            'not_available', None)
-        assert self.compat.lookup('DES_ede3_cfb_encrypt') == (
-            'not_available', None)
-        assert self.compat.lookup('DES_ede3_ofb64_encrypt') == (
-            'not_available', None)
-        assert self.compat.lookup('DES_encrypt1') == (
-            'not_available', None)
+        assert self.compat.lookup('DES_decrypt3') == ('requirements', 'CRYPT_TDES_Encrypt + CRYPT_TDES_Decrypt')
+        assert self.compat.lookup('DES_ecb3_encrypt') == ('requirements', 'CRYPT_TDES_Encrypt + CRYPT_TDES_Decrypt')
+        assert self.compat.lookup('DES_ede3_cbc_encrypt') == ('partial', 'CRYPT_CIPHER_TDES_CBC + CRYPT_EAL_CipherNewCtx + CRYPT_EAL_CipherInit + CRYPT_EAL_CipherUpdate + CRYPT_EAL_CipherFinal')
+        assert self.compat.lookup('DES_ede3_cfb64_encrypt') == ('partial', 'CRYPT_CIPHER_TDES_CFB + CRYPT_EAL_CipherNewCtx + CRYPT_EAL_CipherInit + CRYPT_EAL_CipherUpdate + CRYPT_EAL_CipherFinal')
+        assert self.compat.lookup('DES_ede3_cfb_encrypt') == ('partial', 'CRYPT_CIPHER_TDES_CFB + CRYPT_EAL_CipherNewCtx + CRYPT_EAL_CipherInit + CRYPT_EAL_CipherUpdate + CRYPT_EAL_CipherFinal')
+        assert self.compat.lookup('DES_ede3_ofb64_encrypt') == ('partial', 'CRYPT_CIPHER_TDES_OFB + CRYPT_EAL_CipherNewCtx + CRYPT_EAL_CipherInit + CRYPT_EAL_CipherUpdate + CRYPT_EAL_CipherFinal')
+        assert self.compat.lookup('DES_encrypt1') == ('requirements', 'CRYPT_DES_Encrypt + CRYPT_DES_Decrypt')
         assert self.compat.lookup('DES_encrypt2') == (
             'not_available', None)
-        assert self.compat.lookup('DES_encrypt3') == (
-            'not_available', None)
+        assert self.compat.lookup('DES_encrypt3') == ('requirements', 'CRYPT_TDES_Encrypt + CRYPT_TDES_Decrypt')
         assert self.compat.lookup('DES_fcrypt') == (
             'not_available', None)
 
     def test_batch_072_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
-        assert self.compat.lookup('DES_is_weak_key') == (
-            'not_available', None)
-        assert self.compat.lookup('DES_key_sched') == (
-            'not_available', None)
-        assert self.compat.lookup('DES_ncbc_encrypt') == (
-            'not_available', None)
-        assert self.compat.lookup('DES_ofb64_encrypt') == (
-            'not_available', None)
+        assert self.compat.lookup('DES_is_weak_key') == ('requirements', 'CRYPT_DES_CheckWeakKey')
+        assert self.compat.lookup('DES_key_sched') == ('requirements', 'CRYPT_DES_SetCryptKey + CRYPT_DES_KeyValidityCheck + CRYPT_DES_SetKeyOddParity + CRYPT_DES_CheckWeakKey')
+        assert self.compat.lookup('DES_ncbc_encrypt') == ('partial', 'CRYPT_CIPHER_DES_CBC + CRYPT_EAL_CipherNewCtx + CRYPT_EAL_CipherInit + CRYPT_EAL_CipherUpdate + CRYPT_EAL_CipherFinal')
+        assert self.compat.lookup('DES_ofb64_encrypt') == ('partial', 'CRYPT_CIPHER_DES_OFB + CRYPT_EAL_CipherNewCtx + CRYPT_EAL_CipherInit + CRYPT_EAL_CipherUpdate + CRYPT_EAL_CipherFinal')
         assert self.compat.lookup('DES_options') == (
             'not_available', None)
         assert self.compat.lookup('DES_pcbc_encrypt') == (
@@ -1509,10 +1362,8 @@ class TestHiTLSCompat:
             'not_available', None)
         assert self.compat.lookup('DES_random_key') == (
             'not_available', None)
-        assert self.compat.lookup('DES_set_key') == (
-            'not_available', None)
-        assert self.compat.lookup('DES_set_key_checked') == (
-            'not_available', None)
+        assert self.compat.lookup('DES_set_key') == ('requirements', 'CRYPT_DES_SetCryptKey + CRYPT_DES_KeyValidityCheck + CRYPT_DES_SetKeyOddParity + CRYPT_DES_CheckWeakKey')
+        assert self.compat.lookup('DES_set_key_checked') == ('requirements', 'CRYPT_DES_SetCryptKey + CRYPT_DES_KeyValidityCheck + CRYPT_DES_SetKeyOddParity + CRYPT_DES_CheckWeakKey')
         assert self.compat.lookup('DES_string_to_2keys') == (
             'not_available', None)
         assert self.compat.lookup('DES_string_to_key') == (
@@ -1524,119 +1375,119 @@ class TestHiTLSCompat:
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
         assert self.compat.lookup('BF_cbc_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BF_cfb64_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BF_decrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BF_ecb_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BF_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BF_ofb64_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BF_options') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('BF_set_key') == (
-            'not_available', None)
+            'requirements', None)
 
     def test_batch_074_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
         assert self.compat.lookup('Camellia_cbc_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('Camellia_cfb128_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('Camellia_cfb1_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('Camellia_cfb8_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('Camellia_ctr128_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('Camellia_decrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('Camellia_ecb_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('Camellia_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('Camellia_ofb128_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('Camellia_set_key') == (
-            'not_available', None)
+            'requirements', None)
 
     def test_batch_075_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
         assert self.compat.lookup('IDEA_cbc_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('IDEA_cfb64_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('IDEA_ecb_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('IDEA_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('IDEA_ofb64_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('IDEA_options') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('IDEA_set_decrypt_key') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('IDEA_set_encrypt_key') == (
-            'not_available', None)
+            'requirements', None)
 
     def test_batch_076_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
         assert self.compat.lookup('RC2_cbc_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('RC2_cfb64_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('RC2_decrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('RC2_ecb_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('RC2_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('RC2_ofb64_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('RC2_set_key') == (
-            'not_available', None)
+            'requirements', None)
 
     def test_batch_077_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
         assert self.compat.lookup('SEED_cbc_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('SEED_cfb128_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('SEED_decrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('SEED_ecb_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('SEED_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('SEED_ofb128_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('SEED_set_key') == (
-            'not_available', None)
+            'requirements', None)
 
     def test_batch_078_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
         assert self.compat.lookup('CAST_cbc_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('CAST_cfb64_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('CAST_decrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('CAST_ecb_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('CAST_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('CAST_ofb64_encrypt') == (
-            'not_available', None)
+            'requirements', None)
         assert self.compat.lookup('CAST_set_key') == (
-            'not_available', None)
+            'requirements', None)
 
     def test_batch_079_truth_entries(self):
         count = self.compat.load()
@@ -1965,12 +1816,13 @@ class TestHiTLSCompat:
             'ASN1_UNIVERSALSTRING_free',
             'ASN1_UNIVERSALSTRING_it',
             'ASN1_UNIVERSALSTRING_new',
-            'ASN1_UNIVERSALSTRING_to_string',
             'ASN1_VISIBLESTRING_free',
             'ASN1_VISIBLESTRING_it',
             'ASN1_VISIBLESTRING_new',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
+        assert self.compat.lookup('ASN1_UNIVERSALSTRING_to_string') == (
+            'requirements', 'BSL_ASN1_ToUtf8String')
 
     def test_batch_097_truth_entries(self):
         count = self.compat.load()
@@ -2196,7 +2048,7 @@ class TestHiTLSCompat:
             'SMIME_write_CMS',
             'SMIME_write_PKCS7',
         ):
-            assert self.compat.lookup(sym) == ('not_available', None)
+            assert self.compat.lookup(sym) == ('requirements', None)
             assert mappings[sym]['analysis_doc'] == (
                 'docs/hitls-compat/hitls_compat_validation_batch_131.md'
             )
@@ -2240,7 +2092,7 @@ class TestHiTLSCompat:
             'SRP_user_pwd_set1_ids',
             'SRP_user_pwd_set_gN',
         ):
-            assert self.compat.lookup(sym) == ('not_available', None)
+            assert self.compat.lookup(sym) == ('requirements', None)
             assert mappings[sym]['analysis_doc'] == (
                 'docs/hitls-compat/hitls_compat_validation_batch_132.md'
             )
@@ -2326,14 +2178,14 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = {
-            'SSL_CTX_SRP_CTX_free': ('not_available', None),
-            'SSL_CTX_SRP_CTX_init': ('not_available', None),
+            'SSL_CTX_SRP_CTX_free': ('requirements', None),
+            'SSL_CTX_SRP_CTX_init': ('requirements', None),
             'SSL_CTX_add1_to_CA_list': ('partial', 'HITLS_CFG_AddCAIndication'),
             'SSL_CTX_add_client_CA': ('partial', 'HITLS_CFG_AddCAIndication'),
             'SSL_CTX_add_client_custom_ext': ('available', 'HITLS_CFG_AddCustomExtension'),
             'SSL_CTX_add_custom_ext': ('available', 'HITLS_CFG_AddCustomExtension'),
             'SSL_CTX_add_server_custom_ext': ('available', 'HITLS_CFG_AddCustomExtension'),
-            'SSL_CTX_add_session': ('not_available', None),
+            'SSL_CTX_add_session': ('requirements', 'SESSMGR_InsertSession'),
             'SSL_CTX_callback_ctrl': ('not_available', None),
             'SSL_CTX_clear_options': ('partial', 'HITLS_CFG_SetRenegotiationSupport / HITLS_CFG_SetSessionTicketSupport / HITLS_CFG_SetVersionForbid / HITLS_CFG_SetExtendedMasterSecretSupport / HITLS_CFG_SetPostHandshakeAuthSupport / HITLS_CFG_SetDtlsCookieExchangeSupport (call with false)'),
             'SSL_CTX_config': ('not_available', None),
@@ -2924,11 +2776,11 @@ class TestHiTLSCompat:
         expected = {
             'UTF8_getc': ('not_available', None),
             'UTF8_putc': ('not_available', None),
-            'WHIRLPOOL': ('not_available', None),
-            'WHIRLPOOL_BitUpdate': ('not_available', None),
-            'WHIRLPOOL_Final': ('not_available', None),
-            'WHIRLPOOL_Init': ('not_available', None),
-            'WHIRLPOOL_Update': ('not_available', None),
+            'WHIRLPOOL': ('requirements', None),
+            'WHIRLPOOL_BitUpdate': ('requirements', None),
+            'WHIRLPOOL_Final': ('requirements', None),
+            'WHIRLPOOL_Init': ('requirements', None),
+            'WHIRLPOOL_Update': ('requirements', None),
             'X509V3_EXT_CRL_add_conf': ('not_available', None),
             'X509V3_EXT_CRL_add_nconf': ('not_available', None),
             'X509V3_EXT_REQ_add_conf': ('not_available', None),
@@ -3125,7 +2977,7 @@ class TestHiTLSCompat:
                 'partial', 'BSL_ERR_RegErrStackLog + BSL_ERR_OutputErrorStack'
             ),
             'ERR_func_error_string': ('not_available', None),
-            'ERR_raise': ('not_available', None),
+            'ERR_raise': ('requirements', 'BSL_ERR_PushError'),
             'ERR_PACK': ('not_available', None),
         }
         for sym, expected_lookup in expected.items():
@@ -3181,14 +3033,20 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = {
-            'CRYPTO_cleanup_all_ex_data': ('partial', 'No-op; drop call'),
-            'CRYPTO_num_locks': (
-                'partial', 'No-op compatibility constant; drop call'
+            'CRYPTO_cleanup_all_ex_data': (
+                'available', 'No replacement required; remove call (OpenSSL >= 1.1.0)'
             ),
-            'CRYPTO_THREADID_set_numeric': ('partial', 'No-op; drop call'),
-            'CRYPTO_set_locking_callback': ('partial', 'No-op; drop call'),
+            'CRYPTO_num_locks': (
+                'partial', 'Refactor legacy locking code; preserve constant 1 when used (OpenSSL >= 1.1.0)'
+            ),
+            'CRYPTO_THREADID_set_numeric': (
+                'available', 'No replacement required; remove call (OpenSSL >= 1.1.0)'
+            ),
+            'CRYPTO_set_locking_callback': (
+                'available', 'No replacement required; remove call (OpenSSL >= 1.1.0)'
+            ),
             'CRYPTO_get_locking_callback': (
-                'partial', 'No-op compatibility macro; always absent'
+                'partial', 'Refactor legacy locking code; preserve constant NULL when used (OpenSSL >= 1.1.0)'
             ),
             'sk_PKCS7_SIGNER_INFO_num': ('not_available', None),
             'sk_SSL_CIPHER_num': (
@@ -3405,8 +3263,36 @@ class TestHiTLSCompat:
             'EC_POINT_set_compressed_coordinates_GF2m',
             'EC_POINT_set_compressed_coordinates_GFp', 'EC_POINT_set_to_infinity',
         )
+        expected_available = {
+            'EC_GROUP_clear_free': ('requirements', 'ECC_FreePara'),
+            'EC_GROUP_dup': ('requirements', 'ECC_DupPara'),
+            'EC_GROUP_get0_cofactor': ('requirements', 'ECC_GetParaH'),
+            'EC_GROUP_get0_generator': ('requirements', 'ECC_GetGFromPara'),
+            'EC_GROUP_get0_order': ('requirements', 'ECC_GetParaRawN'),
+            'EC_GROUP_get_cofactor': ('requirements', 'ECC_GetParaH'),
+            'EC_GROUP_get_degree': ('requirements', 'ECC_ParaBits'),
+            'EC_GROUP_get_order': ('requirements', 'ECC_GetParaN'),
+            'EC_GROUP_order_bits': ('requirements', 'ECC_GetParaRawN + BN_Bits'),
+            'EC_POINT_add': ('requirements', 'ECC_PointAddAffine'),
+            'EC_POINT_clear_free': ('requirements', 'ECC_FreePoint'),
+            'EC_POINT_cmp': ('requirements', 'ECC_PointCmp'),
+            'EC_POINT_copy': ('requirements', 'ECC_CopyPoint'),
+            'EC_POINT_dup': ('requirements', 'ECC_DupPoint'),
+            'EC_POINT_free': ('requirements', 'ECC_FreePoint'),
+            'EC_POINT_get_affine_coordinates': ('requirements', 'ECC_GetPoint2Bn'),
+            'EC_POINT_get_affine_coordinates_GFp': ('requirements', 'ECC_GetPoint2Bn'),
+            'EC_POINT_mul': ('requirements', 'ECC_PointMul + ECC_PointMulAdd'),
+            'EC_POINT_oct2point': ('requirements', 'ECC_DecodePoint'),
+            'EC_GROUP_get_curve_GF2m': ('requirements', None),
+            'EC_GROUP_new_curve_GF2m': ('requirements', None),
+            'EC_GROUP_set_curve_GF2m': ('requirements', None),
+            'EC_POINT_get_affine_coordinates_GF2m': ('requirements', None),
+            'EC_POINT_set_affine_coordinates_GF2m': ('requirements', None),
+            'EC_POINT_set_compressed_coordinates_GF2m': ('requirements', None),
+        }
         for sym in expected:
-            assert self.compat.lookup(sym) == ('not_available', None)
+            assert self.compat.lookup(sym) == expected_available.get(
+                sym, ('not_available', None))
             assert mappings[sym]['analysis_doc'] == (
                 'docs/hitls-compat/hitls_compat_validation_batch_149.md'
             )
@@ -3431,7 +3317,8 @@ class TestHiTLSCompat:
             'EC_get_builtin_curves',
         )
         for sym in expected:
-            assert self.compat.lookup(sym) == ('not_available', None)
+            status = 'requirements' if sym == 'EC_GF2m_simple_method' else 'not_available'
+            assert self.compat.lookup(sym) == (status, None)
             assert mappings[sym]['analysis_doc'] == (
                 'docs/hitls-compat/hitls_compat_validation_batch_150.md'
             )
@@ -4261,7 +4148,7 @@ class TestHiTLSCompat:
         assert all(sym.startswith('OSSL_CMP_') for sym in expected)
 
         for sym in expected:
-            assert self.compat.lookup(sym) == ('not_available', None)
+            assert self.compat.lookup(sym) == ('requirements', None)
             assert os.path.exists(os.path.join(
                 os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
             ))
@@ -4366,10 +4253,11 @@ class TestHiTLSCompat:
             )
 
         statuses = {mappings[sym]['status'] for sym in expected}
-        assert statuses == {'available', 'partial', 'not_available'}
+        assert statuses == {'available', 'not_available', 'partial', 'requirements'}
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 15
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 19
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 74
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 73
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'requirements') == 1
 
     def test_batch_162_truth_entries(self):
         count = self.compat.load()
@@ -4588,7 +4476,7 @@ class TestHiTLSCompat:
             or sym.startswith('OSSL_CRMF_CERTTEMPLATE_')
             for sym in expected
         )
-        assert all(self.compat.lookup(sym) == ('not_available', None) for sym in expected)
+        assert all(self.compat.lookup(sym) == ('requirements', None) for sym in expected)
 
     def test_batch_170_truth_entries(self):
         count = self.compat.load()
@@ -4604,7 +4492,7 @@ class TestHiTLSCompat:
             or sym.startswith('OSSL_CRMF_SINGLEPUBINFO_')
             for sym in expected
         )
-        assert all(self.compat.lookup(sym) == ('not_available', None) for sym in expected)
+        assert all(self.compat.lookup(sym) == ('requirements', None) for sym in expected)
 
     def test_batch_171_truth_entries(self):
         count = self.compat.load()
@@ -4617,7 +4505,7 @@ class TestHiTLSCompat:
             sym.startswith('OSSL_CRMF_MSGS_') or sym in {'OSSL_CRMF_pbm_new', 'OSSL_CRMF_pbmp_new'}
             for sym in expected
         )
-        assert all(self.compat.lookup(sym) == ('not_available', None) for sym in expected)
+        assert all(self.compat.lookup(sym) == ('requirements', None) for sym in expected)
 
     def test_batch_172_truth_entries(self):
         count = self.compat.load()
@@ -4630,7 +4518,7 @@ class TestHiTLSCompat:
             sym.startswith('OSSL_CRMF_MSG_get0_') or sym.startswith('OSSL_CRMF_MSG_set1_')
             for sym in expected
         )
-        assert all(self.compat.lookup(sym) == ('not_available', None) for sym in expected)
+        assert all(self.compat.lookup(sym) == ('requirements', None) for sym in expected)
 
     def test_batch_173_truth_entries(self):
         count = self.compat.load()
@@ -4640,7 +4528,7 @@ class TestHiTLSCompat:
                     if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_173.md']
         assert len(expected) == 13
         assert all(sym.startswith('OSSL_CRMF_MSG_') for sym in expected)
-        assert all(self.compat.lookup(sym) == ('not_available', None) for sym in expected)
+        assert all(self.compat.lookup(sym) == ('requirements', None) for sym in expected)
 
     def test_batch_174_truth_entries(self):
         count = self.compat.load()
@@ -4712,7 +4600,10 @@ class TestHiTLSCompat:
                     if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_180.md']
         assert len(expected) == 33
         assert all(sym.startswith('RSA_meth_') for sym in expected)
-        assert all(self.compat.lookup(sym) == ('not_available', None) for sym in expected)
+        requirements = {'RSA_meth_get_multi_prime_keygen', 'RSA_meth_set_multi_prime_keygen'}
+        for sym in expected:
+            status = 'requirements' if sym in requirements else 'not_available'
+            assert self.compat.lookup(sym) == (status, None)
 
     def test_batch_181_truth_entries(self):
         count = self.compat.load()
@@ -4849,7 +4740,8 @@ class TestHiTLSCompat:
         assert all(sym.startswith('SSL_CTX_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 16
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 14
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 25
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 14
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'requirements') == 11
 
     def test_batch_194_truth_entries(self):
         count = self.compat.load()
@@ -4861,7 +4753,8 @@ class TestHiTLSCompat:
         assert all(sym.startswith('SSL_get_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 4
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 6
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 26
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 22
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'requirements') == 4
 
     def test_batch_195_truth_entries(self):
         count = self.compat.load()
@@ -4873,7 +4766,8 @@ class TestHiTLSCompat:
         assert all(sym.startswith('SSL_set_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 17
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 6
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 13
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 11
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'requirements') == 2
 
     def test_batch_196_truth_entries(self):
         count = self.compat.load()
@@ -4944,7 +4838,8 @@ class TestHiTLSCompat:
         assert all(sym.startswith('CMS_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 12
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 116
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 76
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'requirements') == 40
 
     def test_batch_202_truth_entries(self):
         count = self.compat.load()
@@ -4979,8 +4874,9 @@ class TestHiTLSCompat:
         assert len(expected) == 80
         assert all(sym.startswith('d2i_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 7
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 73
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 9
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 69
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'requirements') == 2
 
     def test_batch_205_truth_entries(self):
         count = self.compat.load()
@@ -5062,9 +4958,9 @@ class TestHiTLSCompat:
                     if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_211.md']
         assert len(expected) == 22
         assert all(sym.startswith('ASYNC_') for sym in expected)
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 0
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 22
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 7
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 13
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 2
 
     def test_batch_212_truth_entries(self):
         count = self.compat.load()
@@ -5158,8 +5054,9 @@ class TestHiTLSCompat:
         assert len(expected) == 15
         assert all(sym.startswith('i2d_OCSP_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 0
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 15
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 2
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 11
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'requirements') == 2
 
     def test_batch_220_truth_entries(self):
         count = self.compat.load()
@@ -5374,9 +5271,10 @@ class TestHiTLSCompat:
                     if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_235.md']
         assert len(expected) == 137
         assert all(sym.startswith('OCSP_') for sym in expected)
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 0
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 137
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 8
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 34
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 93
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'requirements') == 2
 
     def test_batch_236_truth_entries(self):
         count = self.compat.load()
@@ -5388,7 +5286,8 @@ class TestHiTLSCompat:
         assert all(sym.startswith('TS_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 0
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 155
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 0
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'requirements') == 155
 
     def test_batch_237_truth_entries(self):
         count = self.compat.load()
@@ -5400,7 +5299,8 @@ class TestHiTLSCompat:
         assert all(sym.startswith('PKCS7_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 9
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 72
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 59
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'requirements') == 13
 
     def test_batch_238_truth_entries(self):
         count = self.compat.load()
@@ -5452,8 +5352,8 @@ class TestHiTLSCompat:
         assert len(expected) == 69
         assert all(sym.startswith('X509_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 14
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 55
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 15
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 54
 
     def test_batch_242_truth_entries(self):
         count = self.compat.load()
@@ -5467,8 +5367,9 @@ class TestHiTLSCompat:
             'EVP_bf_', 'EVP_cast5_', 'EVP_idea_', 'EVP_seed_'
         )) for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 0
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 92
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 18
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 1
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'requirements') == 73
 
     def test_batch_243_truth_entries(self):
         count = self.compat.load()
@@ -5482,7 +5383,8 @@ class TestHiTLSCompat:
         )) for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 47
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 8
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 5
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'requirements') == 3
 
     def test_batch_244_truth_entries(self):
         count = self.compat.load()
@@ -5493,8 +5395,9 @@ class TestHiTLSCompat:
         assert len(expected) == 64
         assert all(sym.startswith('EVP_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 21
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 43
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 22
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 37
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'requirements') == 5
 
     def test_batch_245_truth_entries(self):
         count = self.compat.load()
@@ -5506,7 +5409,8 @@ class TestHiTLSCompat:
         assert all(sym.startswith('SSL_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 28
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 63
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 53
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'requirements') == 10
 
     def test_batch_246_truth_entries(self):
         count = self.compat.load()
@@ -5518,7 +5422,8 @@ class TestHiTLSCompat:
         assert all(sym.startswith('PKCS12') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 38
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 55
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 48
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'requirements') == 7
 
     def test_batch_247_truth_entries(self):
         count = self.compat.load()
@@ -5530,7 +5435,8 @@ class TestHiTLSCompat:
         assert all(sym.startswith('CRYPTO_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 49
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 50
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 29
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'requirements') == 21
 
     def test_batch_248_truth_entries(self):
         count = self.compat.load()
@@ -5554,7 +5460,8 @@ class TestHiTLSCompat:
         assert all(sym.startswith('RSA_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 32
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 45
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 40
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'requirements') == 5
 
     def test_batch_250_truth_entries(self):
         count = self.compat.load()
@@ -5588,9 +5495,9 @@ class TestHiTLSCompat:
                     if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_252.md']
         assert len(expected) == 80
         assert all(sym.startswith(('ERR_', 'CONF_', 'NCONF_', 'OBJ_')) for sym in expected)
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 5
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 7
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 9
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 66
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 64
 
     def test_batch_253_truth_entries(self):
         count = self.compat.load()
@@ -5602,7 +5509,8 @@ class TestHiTLSCompat:
         assert all(sym.startswith(('CT_', 'CTLOG_', 'SCT_')) for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 0
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 54
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 0
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'requirements') == 54
 
     def test_batch_254_truth_entries(self):
         count = self.compat.load()
@@ -5653,7 +5561,8 @@ class TestHiTLSCompat:
         )) for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 1
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 15
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 45
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 32
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'requirements') == 13
 
     def test_batch_258_truth_entries(self):
         count = self.compat.load()
@@ -5776,9 +5685,9 @@ class TestHiTLSCompat:
         assert len(expected) == 136
         assert all(sym.startswith(('SSL_', 'SSL_CTX_', 'SSL_SESSION_', 'DTLS', 'TLS1_'))
                    for sym in expected)
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 1
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 62
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 74
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 73
 
     def test_batch_265_truth_entries(self):
         count = self.compat.load()
@@ -5793,9 +5702,10 @@ class TestHiTLSCompat:
                        'RSA_get_ex_new_index', 'RSAerr', 'SSLerr'}
             for sym in expected
         )
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 1
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 52
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 86
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 5
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 54
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 68
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'requirements') == 12
 
     def test_batch_266_truth_entries(self):
         count = self.compat.load()
@@ -5814,9 +5724,10 @@ class TestHiTLSCompat:
             }
             for sym in expected
         )
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 9
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 45
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 2
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 16
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 33
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'requirements') == 3
 
     def test_batch_267_truth_entries(self):
         count = self.compat.load()
@@ -5832,7 +5743,8 @@ class TestHiTLSCompat:
         )
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 8
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 36
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 27
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'requirements') == 9
 
     def test_batch_268_truth_entries(self):
         count = self.compat.load()
@@ -5858,7 +5770,8 @@ class TestHiTLSCompat:
         assert len(expected) == 105
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 4
-        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 101
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 48
+        assert sum(1 for sym in expected if mappings[sym]['status'] == 'requirements') == 53
 
     def test_partial_with_null_hitls(self):
         """Partial entries with null hitls should return ('partial', None)."""
@@ -5891,7 +5804,7 @@ class TestProductionDataInvariants:
 
     def test_all_statuses_valid(self):
         mapping = self.compat.get_all_mappings()
-        valid = {'available', 'partial', 'not_available'}
+        valid = {'available', 'partial', 'requirements', 'not_available'}
         for sym, entry in mapping.items():
             assert entry['status'] in valid, f"{sym}: invalid status '{entry['status']}'"
 
@@ -5965,4 +5878,5 @@ class TestProductionDataInvariants:
             'not_available': ctr['not_available'],
             'partial': ctr['partial'],
             'available': ctr['available'],
+            'requirements': ctr['requirements'],
         }

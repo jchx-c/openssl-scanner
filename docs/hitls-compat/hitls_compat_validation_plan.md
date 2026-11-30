@@ -6,11 +6,38 @@ Context:
 - Boundary: scanner core keeps generic HiTLS compatibility semantics; no HM-specific classification enters the truth library.
 
 Current state:
+- Requirement status separated on 2026-11-30:
+  - All `1013` interfaces with `required_capability` references use `requirements`: `238` public API exposure requests and `775` implementation requests.
+  - Reports count requirements separately and exclude them from replacement ratios. Backlog task status remains `pending`.
+  - Current inventory: `7208`; coverage: `{'not_available': 4309, 'partial': 1619, 'requirements': 1013, 'available': 267}`.
+- Supported capabilities and implementation gaps refreshed on 2026-11-30:
+  - Source revision: `e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6`.
+  - Corrected `127` OCSP, ASYNC, DES/3DES and BLAKE2s mappings: `36` available, `91` partial with explicit contract differences.
+  - Public API exposure backlog: `238` OpenSSL interfaces, `168` internal functions; includes `18` newly verified internal operations.
+  - `missing_capabilities` groups `775` dependent interfaces into `12` reviewed implementation gaps: CMP/CRMF, timestamps, CT, DANE, SRP, CMS envelopes/S-MIME, binary-field ECC, multi-prime RSA, secure heap, OCB, legacy ciphers and legacy digests.
+  - Backlog schema `2` separates `public_api_exposure` from `implementation` requirements. It does not classify every remaining `not_available` entry as an implementation gap.
+  - Unresolved OCSP/ASYNC/DES contracts no longer claim the entire subsystem is absent.
+  - Inventory at that stage: `7208`; coverage: `{'not_available': 5084, 'partial': 1619, 'available': 505}`.
+- Migration actions added on 2026-11-30:
+  - `13` no-op calls: `available`, `migration_action: remove`, `public_api_status: not_required`.
+  - `3` constant-returning compatibility macros: `partial`, `migration_action: refactor`; preserve dependent logic before removing calls.
+  - `3` initialization calls: `migration_action: replace`; retain initialization responsibilities.
+  - Newly mapped `RAND_cleanup` and `OPENSSL_malloc_init` are empty compatibility macros.
+  - Evidence: OpenSSL `3.5.9-dev`, revision `d930c484a5b2beddde63cd73c7b4fb9efab3ddf0`; per-entry `migration_evidence` records source paths and lines.
+  - Apply OpenSSL 1.1.x/3.x semantics; recheck 1.0.x and vendor variants. Preserve argument side effects for empty functions and shared application locks.
+  - Inventory at that stage: `7208`; coverage: `{'not_available': 5211, 'partial': 1528, 'available': 469}`.
+  - These actions add no HiTLS public API requirements.
+- Internal capability policy updated on 2026-11-30:
+  - `220` interfaces with verified internal implementations moved to `available`.
+  - `153` internal functions require public exposure or wrappers; requirements and source evidence are in `src/openssl_scanner/data/hitls_required_capabilities.json`.
+  - `public_api_status: needs_exposure` records pending public API work.
+  - coverage before migration actions: `{'not_available': 5218, 'partial': 1532, 'available': 456}`.
+  - Historical batch documents retain their earlier public-API-only conclusions.
 - Inventory refreshed on 2026-04-25:
   - total mapped interfaces: `7206`
   - interfaces with `analysis_doc`: `7206`
   - interfaces still lacking `analysis_doc`: `0`
-  - latest coverage: `{'not_available': 5438, 'partial': 1532, 'available': 236}`
+  - coverage at that date: `{'not_available': 5438, 'partial': 1532, 'available': 236}`
   - current report-side missing-entry inventory against the latest `oh-source` full scan:
     - `0` missing unique symbols
     - `0` missing call-sites
@@ -785,13 +812,16 @@ Planning assumptions:
 - Priority should follow real observed call frequency, not alphabetical order.
 - Within a batch, interfaces should share the same public API surface and semantic comparison dimensions.
 - Same-type interfaces should be aggregated into 50+ interface batches when they share one evidence model and one replacement boundary.
-- Judge from practical replaceability, not just abstract capability.
+- Require concrete source evidence for each replacement capability.
 - `available`:
-  - public openHiTLS APIs can directly map or be compositionally substituted by developers to realize the OpenSSL interface in a practical migration path.
+  - Public APIs provide a practical replacement without an outstanding capability requirement.
+  - Verified OpenSSL no-ops also qualify, with `migration_action: remove` and explicit version/call-site conditions; no HiTLS API is required.
 - `partial`:
   - functionality is mostly present, but public replacement still has meaningful boundary gaps such as missing semantic knobs, duplicate-handling differences, lifecycle mismatches that break straightforward substitution, or subset-only coverage.
+- `requirements`:
+  - A recorded HiTLS capability request is pending: expose an existing internal API or implement missing functionality. `required_capability` links to `hitls_required_capabilities.json`; this status takes precedence over the other compatibility statuses.
 - `not_available`:
-  - public openHiTLS APIs do not provide a practically replaceable path, even if some lower-level capability or internal building block exists.
+  - No replacement is established and no concrete capability requirement is recorded. This status alone does not prove that the underlying implementation is absent.
 - Public multi-call composition alone is not sufficient for `available` unless it remains realistically substitutable for developers.
 - Interfaces that are likely to be "not_available" still deserve validation if they have high real usage, because they materially affect scanner coverage ratios.
 
@@ -2160,6 +2190,7 @@ For every interface:
 4. Decide:
    - `available`
    - `partial`
+   - `requirements`
    - `not_available`
 5. Record:
    - replacement kind
