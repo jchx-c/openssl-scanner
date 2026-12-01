@@ -264,6 +264,12 @@ class CCACompat:
                 lambda symbol, category: symbol.startswith('OCSP_'),
             ),
             (
+                'CMP', '评估并适配 CMP 接口',
+                lambda symbol, category: symbol.startswith((
+                    'OSSL_CMP_', 'd2i_OSSL_CMP_', 'i2d_OSSL_CMP_', 'sk_OSSL_CMP_',
+                )),
+            ),
+            (
                 'ASYNC', '评估并适配异步接口',
                 lambda symbol, category: symbol.startswith('ASYNC_'),
             ),

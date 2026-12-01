@@ -191,8 +191,9 @@ JSON 格式如下；同一接口在不同来源的记录分别保留：
 `OpenSSL Call Sites` 和 `Symbol Summary` 页追加 `CCA Compatibility` 列，
 仅填写兼容性结论。
 旧 JSON 中的 `products` 字段不再使用，应直接删除。
-`Scan Conclusion` 页汇总 CCA 非“接口一致无感知”、OCSP、ASYNC、ENGINE 和
-Provider 加载接口的调用数和去重接口数。Provider 仅统计
+`Scan Conclusion` 页汇总 CCA 非“接口一致无感知”、OCSP、CMP、ASYNC、ENGINE 和
+Provider 加载接口的调用数和去重接口数。CMP 包含 `OSSL_CMP_`、
+`d2i_OSSL_CMP_`、`i2d_OSSL_CMP_` 和 `sk_OSSL_CMP_` 前缀接口。Provider 仅统计
 `OSSL_PROVIDER_load[_ex]` 和 `OSSL_PROVIDER_try_load[_ex]`。
 `--hidden` 使用 JSON 中的编码，只替换新增页的兼容性情况；详细差异描述保持原文。
 调整 JSON 接口顺序或扫描接口子集不会改变编号；重新导入 Excel 会重新生成编码。
