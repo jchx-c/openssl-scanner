@@ -33,6 +33,11 @@ _C_DIRECT_QUERY = (
     '(call_expression function: (identifier) @call_name '
     'arguments: (argument_list) @call_args)'
 )
+_CPP_DLSYM_QUERY = (
+    '((call_expression '
+    'function: (qualified_identifier !scope name: (identifier) @call_name) '
+    'arguments: (argument_list) @call_args) (#eq? @call_name "dlsym"))'
+)
 _RUST_DIRECT_QUERY = (
     '(call_expression function: (identifier) @call_name '
     'arguments: (arguments) @call_args)'
@@ -118,10 +123,10 @@ def _get_lang_runtime(lang: str) -> Tuple[Any, ...]:
 
     parser, language = _init_parser(lang)
     if lang in ('c', 'cpp'):
-        runtime = (
-            parser,
-            Query(language, _C_DIRECT_QUERY),
-        )
+        query = _C_DIRECT_QUERY
+        if lang == 'cpp':
+            query += '\n' + _CPP_DLSYM_QUERY
+        runtime = (parser, Query(language, query))
     elif lang == 'rust':
         runtime = (
             parser,
@@ -417,6 +422,69 @@ def _collect_local_function_names(root_node: Any, lang: str) -> Set[str]:
     return local_functions
 
 
+def _rust_method_receiver(node: Any, method: bytes) -> Any:
+    if node.type != 'call_expression':
+        return None
+    function = node.child_by_field_name('function')
+    arguments = node.child_by_field_name('arguments')
+    if function is not None and function.type == 'generic_function':
+        function = function.child_by_field_name('function')
+    if function is None or function.type != 'field_expression' or arguments is None:
+        return None
+    field = function.child_by_field_name('field')
+    if field is None or field.text != method:
+        return None
+    if any(not child.is_extra for child in arguments.named_children):
+        return None
+    return function.child_by_field_name('value')
+
+
+def _dlsym_symbol(args_node: Any, lang: str) -> Optional[str]:
+    if args_node.has_error:
+        return None
+    args = [node for node in args_node.named_children if not node.is_extra]
+    if len(args) != 2:
+        return None
+
+    name = args[1]
+    while name.type == 'parenthesized_expression':
+        inner = [node for node in name.named_children if not node.is_extra]
+        if len(inner) != 1:
+            return None
+        name = inner[0]
+
+    if lang == 'rust':
+        if name.type == 'type_cast_expression':
+            target = name.child_by_field_name('type')
+            if target is not None and target.type == 'pointer_type':
+                name = name.child_by_field_name('value') or name
+        pointer = _rust_method_receiver(name, b'cast') or name
+        literal = _rust_method_receiver(pointer, b'as_ptr')
+        if literal is None or literal.type != 'string_literal':
+            return None
+        match = re.fullmatch(rb'(?:c"(\w+)"|b"(\w+)\\0")', literal.text)
+        return (match[1] or match[2]).decode('ascii') if match else None
+
+    parts = (name.named_children if name.type == 'concatenated_string'
+             else [name])
+    symbol = []
+    for part in parts:
+        if part.is_extra:
+            continue
+        if part.type == 'raw_string_literal':
+            content = next((child.text for child in part.named_children
+                            if child.type == 'raw_string_content'), b'')
+            match = re.fullmatch(rb'(\w*)', content)
+        elif part.type == 'string_literal':
+            match = re.fullmatch(rb'"(\w*)"', part.text)
+        else:
+            return None
+        if match is None:
+            return None
+        symbol.append(match[1])
+    return b''.join(symbol).decode('ascii') or None
+
+
 def _scan_file_ast(file_path: str, lang: str,
                    openssl_symbols: Set[str],
                    categories: Dict[str, List[str]],
@@ -480,9 +548,11 @@ def _scan_file_ast(file_path: str, lang: str,
             args_node = captured['call_args'][0]
             symbol = _decode_ast_text(name_node.text)
 
-            if symbol not in openssl_symbols:
-                continue
             if symbol in local_functions:
+                continue
+            if symbol == 'dlsym':
+                symbol = _dlsym_symbol(args_node, lang)
+            if symbol is None or symbol not in openssl_symbols:
                 continue
 
             caller = _find_enclosing_function_c(name_node)
@@ -508,9 +578,11 @@ def _scan_file_ast(file_path: str, lang: str,
             args_node = captured['call_args'][0]
             symbol = _decode_ast_text(name_node.text)
 
-            if symbol not in openssl_symbols:
-                continue
             if symbol in local_functions:
+                continue
+            if symbol == 'dlsym':
+                symbol = _dlsym_symbol(args_node, lang)
+            if symbol is None or symbol not in openssl_symbols:
                 continue
 
             caller = _find_enclosing_function_rust(name_node)
@@ -538,7 +610,9 @@ def _scan_file_ast(file_path: str, lang: str,
             symbol = (_decode_ast_text(name_field.text)
                       if name_field else _decode_ast_text(path_node.text))
 
-            if symbol not in openssl_symbols:
+            if symbol == 'dlsym':
+                symbol = _dlsym_symbol(args_node, lang)
+            if symbol is None or symbol not in openssl_symbols:
                 continue
 
             caller = _find_enclosing_function_rust(path_node)

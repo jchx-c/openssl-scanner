@@ -405,6 +405,8 @@ VENDOR_TLS_connect
 | `--recover-parser-diagnostics` 命中补漏 | `call_sites[]` | `extraction_source`, `confidence`, `parser_diagnostic_class` |
 | `--recover-parser-diagnostics` 命中补漏 | `summary` | `fallback_call_sites`, `files_with_fallback_call_sites` |
 
+源码扫描将 `dlsym(handle, "SSL_read")` 这类可静态识别的查找记录为对应的 OpenSSL 符号，保留查找位置和参数。
+
 源码扫描报告不包含二进制运行时的 `Detection` / `dynamic-link` / `dlopen` 列。
 
 ### openHiTLS 兼容性

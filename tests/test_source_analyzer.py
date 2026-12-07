@@ -413,8 +413,12 @@ class TestQueryCaching:
                                           SYMBOL_CATEGORIES)
             assert err1 is None
             assert err2 is None
-            assert len(sites1) == 1
-            assert len(sites2) == 1
+            assert [site.ossl_symbol for site in sites1] == [
+                'SSL_connect', 'SSL_CTX_new',
+            ]
+            assert [site.ossl_symbol for site in sites2] == [
+                'SSL_free', 'SSL_read',
+            ]
             assert query_builds == 1
         finally:
             os.unlink(path1)
@@ -458,7 +462,9 @@ class TestNonUtf8TextSources:
         finally:
             os.unlink(path)
 
-    def test_source_dlsym_string_is_not_reported(self):
+
+class TestDlsym:
+    def test_source_dlsym_reports_the_lookup_location(self):
         code = '''
 void load_lib(void *handle) {
     void *fn = dlsym(handle, "SSL_CTX_new");
@@ -469,11 +475,17 @@ void load_lib(void *handle) {
             sites, err = _scan_file_ast(path, 'c', OSSL_SYMBOLS,
                                          SYMBOL_CATEGORIES)
             assert err is None
-            assert len(sites) == 0
+            assert len(sites) == 1
+            site = sites[0]
+            assert site.ossl_symbol == 'SSL_CTX_new'
+            assert site.category == 'ssl_core'
+            assert site.caller_function == 'load_lib'
+            assert (site.line_number, site.column) == (3, 15)
+            assert site.call_args == '(handle, "SSL_CTX_new")'
         finally:
             os.unlink(path)
 
-    def test_mixed_direct_and_dlsym_reports_only_direct_call(self):
+    def test_mixed_direct_and_dlsym_reports_both(self):
         code = '''
 void setup(void *h) {
     SSL_CTX_new(TLS_method());
@@ -485,9 +497,39 @@ void setup(void *h) {
             sites, err = _scan_file_ast(path, 'c', OSSL_SYMBOLS,
                                          SYMBOL_CATEGORIES)
             assert err is None
-            assert [site.ossl_symbol for site in sites] == ['SSL_CTX_new']
+            assert [site.ossl_symbol for site in sites] == [
+                'SSL_CTX_new', 'EVP_sha256',
+            ]
         finally:
             os.unlink(path)
+
+    @pytest.mark.parametrize(('suffix', 'code'), [
+        ('.c', 'void f() { dlsym(get_handle(), /* name */ ("SSL_" "read")); }'),
+        ('.cpp', 'void f() { ::dlsym(handle, R"sym(SSL_read)sym"); }'),
+        ('.rs', 'fn f() { libc::dlsym(handle, c"SSL_read".as_ptr()); }'),
+        ('.rs', r'fn f() { dlsym(handle, b"SSL_read\0".as_ptr().cast()); }'),
+        ('.rs', r'fn f() { dlsym(handle, b"SSL_read\0".as_ptr() as *const _); }'),
+        ('.rs', r'fn f() { dlsym(handle, b"SSL_read\0".as_ptr().cast::<i8>()); }'),
+    ])
+    def test_constant_symbol_forms(self, tmp_path, suffix, code):
+        path = tmp_path / ('lookup' + suffix)
+        path.write_text(code)
+        sites = SourceAnalyzer(OSSL_SYMBOLS).scan_file(str(path))
+        assert [site.ossl_symbol for site in sites] == ['SSL_read']
+
+    def test_ignores_other_strings_and_runtime_names(self, tmp_path):
+        path = tmp_path / 'lookup.c'
+        path.write_text('''
+void f(void *h, const char *symbol) {
+    // dlsym(h, "SSL_new");
+    log("SSL_read");
+    dlsym(h, "SSL_not_in_catalog");
+    dlsym(h, symbol);
+    dlsym("SSL_read", symbol);
+    dlsym(h, symbol ? "SSL_read" : "SSL_write");
+}
+''')
+        assert SourceAnalyzer(OSSL_SYMBOLS).scan_file(str(path)) == []
 
 
 class TestLocalFunctionFiltering:
