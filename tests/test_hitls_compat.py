@@ -180,12 +180,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in expected.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_001.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '001'
 
     def test_batch_002_truth_entries(self):
         count = self.compat.load()
@@ -231,12 +226,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in expected.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_002.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '002'
 
     def test_batch_003_truth_entries(self):
         count = self.compat.load()
@@ -284,12 +274,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in expected.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_003.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '003'
 
     def test_batch_004_truth_entries(self):
         count = self.compat.load()
@@ -1984,12 +1969,7 @@ class TestHiTLSCompat:
             'AUTHORITY_INFO_ACCESS_new',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_104.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '104'
 
     def test_batch_130_truth_entries(self):
         count = self.compat.load()
@@ -2023,12 +2003,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in expected.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_130.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '130'
 
     def test_batch_131_truth_entries(self):
         count = self.compat.load()
@@ -2049,12 +2024,7 @@ class TestHiTLSCompat:
             'SMIME_write_PKCS7',
         ):
             assert self.compat.lookup(sym) == ('requirements', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_131.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '131'
 
     def test_batch_132_truth_entries(self):
         count = self.compat.load()
@@ -2093,12 +2063,7 @@ class TestHiTLSCompat:
             'SRP_user_pwd_set_gN',
         ):
             assert self.compat.lookup(sym) == ('requirements', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_132.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '132'
 
     def test_batch_133_truth_entries(self):
         count = self.compat.load()
@@ -2121,12 +2086,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in expected.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_133.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '133'
 
     def test_batch_134_truth_entries(self):
         count = self.compat.load()
@@ -2141,12 +2101,7 @@ class TestHiTLSCompat:
             'SSL_COMP_set0_compression_methods',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_134.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '134'
 
     def test_batch_135_truth_entries(self):
         count = self.compat.load()
@@ -2166,12 +2121,7 @@ class TestHiTLSCompat:
             'SSL_CONF_cmd_value_type',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_135.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '135'
 
     def test_batch_136_truth_entries(self):
         count = self.compat.load()
@@ -2198,12 +2148,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in expected.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_136.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '136'
 
     def test_batch_137_truth_entries(self):
         count = self.compat.load()
@@ -2228,12 +2173,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in expected.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_137.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '137'
 
     def test_batch_138_truth_entries(self):
         count = self.compat.load()
@@ -2264,12 +2204,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in expected.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_138.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '138'
 
     def test_batch_139_truth_entries(self):
         count = self.compat.load()
@@ -2293,12 +2228,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in expected.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_139.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '139'
 
     def test_batch_141_truth_entries(self):
         count = self.compat.load()
@@ -2317,12 +2247,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in expected.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_141.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '141'
 
     def test_batch_105_truth_entries(self):
         count = self.compat.load()
@@ -2336,12 +2261,7 @@ class TestHiTLSCompat:
             assert self.compat.lookup(sym) == (
                 'partial', 'HITLS_X509_ExtCtrl(HITLS_X509_EXT_GET_AKI)'
             )
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_105.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '105'
 
     def test_batch_106_truth_entries(self):
         count = self.compat.load()
@@ -2355,12 +2275,7 @@ class TestHiTLSCompat:
             assert self.compat.lookup(sym) == (
                 'partial', 'HITLS_X509_ExtCtrl(HITLS_X509_EXT_GET_BCONS)'
             )
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_106.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '106'
 
     def test_batch_107_truth_entries(self):
         count = self.compat.load()
@@ -2372,12 +2287,7 @@ class TestHiTLSCompat:
             'CERTIFICATEPOLICIES_new',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_107.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '107'
 
     def test_batch_108_truth_entries(self):
         count = self.compat.load()
@@ -2389,12 +2299,7 @@ class TestHiTLSCompat:
             'CRL_DIST_POINTS_new',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_108.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '108'
 
     def test_batch_109_truth_entries(self):
         count = self.compat.load()
@@ -2411,12 +2316,7 @@ class TestHiTLSCompat:
             'DIST_POINT_set_dpname',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_109.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '109'
 
     def test_batch_110_truth_entries(self):
         count = self.compat.load()
@@ -2428,12 +2328,7 @@ class TestHiTLSCompat:
             'GENERAL_NAMES_new',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_110.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '110'
 
     def test_batch_111_truth_entries(self):
         count = self.compat.load()
@@ -2454,12 +2349,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in expected.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_111.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '111'
 
     def test_batch_112_truth_entries(self):
         count = self.compat.load()
@@ -2471,12 +2361,7 @@ class TestHiTLSCompat:
             'GENERAL_SUBTREE_new',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_112.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '112'
 
     def test_batch_113_truth_entries(self):
         count = self.compat.load()
@@ -2488,12 +2373,7 @@ class TestHiTLSCompat:
             'ISSUING_DIST_POINT_new',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_113.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '113'
 
     def test_batch_114_truth_entries(self):
         count = self.compat.load()
@@ -2507,12 +2387,7 @@ class TestHiTLSCompat:
             'NAME_CONSTRAINTS_new',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_114.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '114'
 
     def test_batch_115_truth_entries(self):
         count = self.compat.load()
@@ -2524,12 +2399,7 @@ class TestHiTLSCompat:
             'ASIdOrRange_new',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_115.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '115'
 
     def test_batch_116_truth_entries(self):
         count = self.compat.load()
@@ -2541,12 +2411,7 @@ class TestHiTLSCompat:
             'ASIdentifierChoice_new',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_116.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '116'
 
     def test_batch_117_truth_entries(self):
         count = self.compat.load()
@@ -2558,12 +2423,7 @@ class TestHiTLSCompat:
             'ASIdentifiers_new',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_117.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '117'
 
     def test_batch_118_truth_entries(self):
         count = self.compat.load()
@@ -2575,12 +2435,7 @@ class TestHiTLSCompat:
             'ASRange_new',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_118.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '118'
 
     def test_batch_119_truth_entries(self):
         count = self.compat.load()
@@ -2592,12 +2447,7 @@ class TestHiTLSCompat:
             'POLICY_CONSTRAINTS_new',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_119.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '119'
 
     def test_batch_120_truth_entries(self):
         count = self.compat.load()
@@ -2610,12 +2460,7 @@ class TestHiTLSCompat:
             'POLICY_MAPPING_new',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_120.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '120'
 
     def test_batch_121_truth_entries(self):
         count = self.compat.load()
@@ -2630,12 +2475,7 @@ class TestHiTLSCompat:
             'PROXY_POLICY_new',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_121.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '121'
 
     def test_batch_122_truth_entries(self):
         count = self.compat.load()
@@ -2647,12 +2487,7 @@ class TestHiTLSCompat:
             'SXNETID_new',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_122.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '122'
 
     def test_batch_123_truth_entries(self):
         count = self.compat.load()
@@ -2670,12 +2505,7 @@ class TestHiTLSCompat:
             'SXNET_new',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_123.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '123'
 
     def test_batch_124_truth_entries(self):
         count = self.compat.load()
@@ -2690,12 +2520,7 @@ class TestHiTLSCompat:
             'USERNOTICE_new',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_124.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '124'
 
     def test_batch_125_truth_entries(self):
         count = self.compat.load()
@@ -2710,12 +2535,7 @@ class TestHiTLSCompat:
             'POLICYQUALINFO_new',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_125.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '125'
 
     def test_batch_126_truth_entries(self):
         count = self.compat.load()
@@ -2734,12 +2554,7 @@ class TestHiTLSCompat:
             'X509_ALGOR_set_md',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_126.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '126'
 
     def test_batch_127_truth_entries(self):
         count = self.compat.load()
@@ -2762,12 +2577,7 @@ class TestHiTLSCompat:
             'X509_ATTRIBUTE_set1_object',
         ):
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_127.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '127'
 
     def test_batch_128_truth_entries(self):
         count = self.compat.load()
@@ -2806,12 +2616,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in expected.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_128.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '128'
 
     def test_batch_129_truth_entries(self):
         count = self.compat.load()
@@ -2849,12 +2654,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in expected.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_129.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '129'
 
     def test_batch_142_truth_entries(self):
         count = self.compat.load()
@@ -2901,12 +2701,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in expected.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_142.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '142'
 
     def test_batch_143_truth_entries(self):
         count = self.compat.load()
@@ -2957,12 +2752,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in expected.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_143.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '143'
 
     def test_batch_144_truth_entries(self):
         count = self.compat.load()
@@ -2982,12 +2772,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in expected.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_144.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '144'
 
     def test_batch_145_truth_entries(self):
         count = self.compat.load()
@@ -3021,12 +2806,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in expected.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_145.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '145'
 
     def test_batch_146_truth_entries(self):
         count = self.compat.load()
@@ -3065,12 +2845,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in expected.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_146.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '146'
 
     def test_batch_147_truth_entries(self):
         count = self.compat.load()
@@ -3113,12 +2888,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in expected.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_147.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '147'
 
     def test_batch_148_truth_entries(self):
         count = self.compat.load()
@@ -3153,9 +2923,7 @@ class TestHiTLSCompat:
         }
         for sym in not_available:
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_148.md'
-            )
+            assert mappings[sym]['validation_batch'] == '148'
 
         expected_partial = {
             'EC_KEY_can_sign': ('partial', 'CRYPT_EAL_PkeyGetId'),
@@ -3217,12 +2985,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in expected_partial.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_148.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '148'
 
     def test_batch_149_truth_entries(self):
         count = self.compat.load()
@@ -3293,12 +3056,7 @@ class TestHiTLSCompat:
         for sym in expected:
             assert self.compat.lookup(sym) == expected_available.get(
                 sym, ('not_available', None))
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_149.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '149'
 
     def test_batch_150_truth_entries(self):
         count = self.compat.load()
@@ -3319,12 +3077,7 @@ class TestHiTLSCompat:
         for sym in expected:
             status = 'requirements' if sym == 'EC_GF2m_simple_method' else 'not_available'
             assert self.compat.lookup(sym) == (status, None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_150.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '150'
 
     def test_batch_151_truth_entries(self):
         count = self.compat.load()
@@ -3341,9 +3094,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in available.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_151.md'
-            )
+            assert mappings[sym]['validation_batch'] == '151'
 
         partial = {
             'EVP_CIPHER_CTX_get_params': ('partial', 'CRYPT_EAL_CipherCtrl'),
@@ -3354,9 +3105,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in partial.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_151.md'
-            )
+            assert mappings[sym]['validation_batch'] == '151'
 
         not_available = {
             'EVP_CIPHER_CTX_buf_noconst',
@@ -3387,12 +3136,7 @@ class TestHiTLSCompat:
         }
         for sym in not_available:
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_151.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '151'
 
     def test_batch_152_truth_entries(self):
         count = self.compat.load()
@@ -3413,9 +3157,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in partial.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_152.md'
-            )
+            assert mappings[sym]['validation_batch'] == '152'
 
         not_available = {
             'EVP_CIPHER_asn1_to_param',
@@ -3462,12 +3204,7 @@ class TestHiTLSCompat:
         }
         for sym in not_available:
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_152.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '152'
 
     def test_batch_153_truth_entries(self):
         count = self.compat.load()
@@ -3482,9 +3219,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in available.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_153.md'
-            )
+            assert mappings[sym]['validation_batch'] == '153'
 
         partial = {
             'EVP_MD_CTX_get0_md': ('partial', 'CRYPT_EAL_MdGetId'),
@@ -3492,9 +3227,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in partial.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_153.md'
-            )
+            assert mappings[sym]['validation_batch'] == '153'
 
         not_available = {
             'EVP_MD_CTX_clear_flags',
@@ -3556,12 +3289,7 @@ class TestHiTLSCompat:
         }
         for sym in not_available:
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_153.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '153'
 
     def test_batch_154_truth_entries(self):
         count = self.compat.load()
@@ -3577,9 +3305,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in available.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_154.md'
-            )
+            assert mappings[sym]['validation_batch'] == '154'
 
         partial = {
             'EVP_KDF_CTX_new': (
@@ -3589,9 +3315,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in partial.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_154.md'
-            )
+            assert mappings[sym]['validation_batch'] == '154'
 
         not_available = {
             'EVP_KDF_CTX_get_kdf_size',
@@ -3615,12 +3339,7 @@ class TestHiTLSCompat:
         }
         for sym in not_available:
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_154.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '154'
 
     def test_batch_155_truth_entries(self):
         count = self.compat.load()
@@ -3637,9 +3356,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in available.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_155.md'
-            )
+            assert mappings[sym]['validation_batch'] == '155'
 
         partial = {
             'EVP_MAC_CTX_new': (
@@ -3650,9 +3367,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in partial.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_155.md'
-            )
+            assert mappings[sym]['validation_batch'] == '155'
 
         not_available = {
             'EVP_MAC_CTX_get0_mac',
@@ -3677,12 +3392,7 @@ class TestHiTLSCompat:
         }
         for sym in not_available:
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_155.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '155'
 
     def test_batch_156_truth_entries(self):
         count = self.compat.load()
@@ -3727,12 +3437,7 @@ class TestHiTLSCompat:
         )
         for sym in expected:
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_156.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '156'
 
     def test_batch_157_truth_entries(self):
         count = self.compat.load()
@@ -3764,12 +3469,7 @@ class TestHiTLSCompat:
         )
         for sym in expected:
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_157.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '157'
 
     def test_batch_158_truth_entries(self):
         count = self.compat.load()
@@ -3785,9 +3485,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in available.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_158.md'
-            )
+            assert mappings[sym]['validation_batch'] == '158'
 
         not_available = {
             'EVP_PKEY_CTX_get0_pkey',
@@ -3802,12 +3500,7 @@ class TestHiTLSCompat:
         }
         for sym in not_available:
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_158.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '158'
 
     def test_batch_159_truth_entries(self):
         count = self.compat.load()
@@ -3822,9 +3515,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in available.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_159.md'
-            )
+            assert mappings[sym]['validation_batch'] == '159'
 
         partial = {
             'EVP_PKEY_Q_keygen': (
@@ -3979,9 +3670,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in partial.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_159.md'
-            )
+            assert mappings[sym]['validation_batch'] == '159'
 
         not_available = {
             'EVP_PKEY_add1_attr',
@@ -4128,12 +3817,7 @@ class TestHiTLSCompat:
         }
         for sym in not_available:
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_159.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '159'
 
     def test_batch_160_truth_entries(self):
         count = self.compat.load()
@@ -4142,16 +3826,13 @@ class TestHiTLSCompat:
 
         expected = [
             sym for sym, meta in mappings.items()
-            if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_160.md'
+            if meta.get('validation_batch') == '160'
         ]
         assert len(expected) == 151
         assert all(sym.startswith('OSSL_CMP_') for sym in expected)
 
         for sym in expected:
             assert self.compat.lookup(sym) == ('requirements', None)
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
 
     def test_batch_161_truth_entries(self):
         count = self.compat.load()
@@ -4160,7 +3841,7 @@ class TestHiTLSCompat:
 
         expected = [
             sym for sym, meta in mappings.items()
-            if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_161.md'
+            if meta.get('validation_batch') == '161'
         ]
         assert len(expected) == 108
         assert all(sym.startswith('X509_STORE') for sym in expected)
@@ -4220,9 +3901,7 @@ class TestHiTLSCompat:
         }
         for sym, expected_lookup in available.items():
             assert self.compat.lookup(sym) == expected_lookup
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_161.md'
-            )
+            assert mappings[sym]['validation_batch'] == '161'
 
         partial = {
             'X509_STORE_CTX_cleanup',
@@ -4248,9 +3927,7 @@ class TestHiTLSCompat:
         for sym in partial:
             status, _ = self.compat.lookup(sym)
             assert status == 'partial'
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_161.md'
-            )
+            assert mappings[sym]['validation_batch'] == '161'
 
         statuses = {mappings[sym]['status'] for sym in expected}
         assert statuses == {'available', 'not_available', 'partial', 'requirements'}
@@ -4266,7 +3943,7 @@ class TestHiTLSCompat:
 
         expected = [
             sym for sym, meta in mappings.items()
-            if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_162.md'
+            if meta.get('validation_batch') == '162'
         ]
         assert len(expected) == 94
         assert all(sym.startswith('EVP_PKEY_CTX_') for sym in expected)
@@ -4364,9 +4041,7 @@ class TestHiTLSCompat:
         for sym in partial:
             status, _ = self.compat.lookup(sym)
             assert status == 'partial'
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_162.md'
-            )
+            assert mappings[sym]['validation_batch'] == '162'
 
         not_available = {
             'EVP_PKEY_CTX_add1_tls1_prf_seed',
@@ -4378,9 +4053,7 @@ class TestHiTLSCompat:
         }
         for sym in not_available:
             assert self.compat.lookup(sym) == ('not_available', None)
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_162.md'
-            )
+            assert mappings[sym]['validation_batch'] == '162'
 
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 88
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'not_available') == 6
@@ -4392,7 +4065,7 @@ class TestHiTLSCompat:
 
         expected = [
             sym for sym, meta in mappings.items()
-            if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_163.md'
+            if meta.get('validation_batch') == '163'
         ]
         assert len(expected) == 76
         assert all(sym.startswith('OSSL_PARAM') for sym in expected)
@@ -4400,19 +4073,14 @@ class TestHiTLSCompat:
         for sym in expected:
             status, _ = self.compat.lookup(sym)
             assert status == 'partial'
-            assert mappings[sym]['analysis_doc'] == (
-                'docs/hitls-compat/hitls_compat_validation_batch_163.md'
-            )
-            assert os.path.exists(os.path.join(
-                os.path.dirname(__file__), '..', mappings[sym]['analysis_doc']
-            ))
+            assert mappings[sym]['validation_batch'] == '163'
 
     def test_batch_164_truth_entries(self):
         count = self.compat.load()
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_164.md']
+                    if meta.get('validation_batch') == '164']
         assert len(expected) == 26
         assert all(sym.startswith('OSSL_STORE_INFO_') for sym in expected)
         assert all(self.compat.lookup(sym) == ('not_available', None) for sym in expected)
@@ -4422,7 +4090,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_165.md']
+                    if meta.get('validation_batch') == '165']
         assert len(expected) == 22
         assert all(sym.startswith('OSSL_STORE_LOADER_') for sym in expected)
         assert all(self.compat.lookup(sym) == ('not_available', None) for sym in expected)
@@ -4432,7 +4100,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_166.md']
+                    if meta.get('validation_batch') == '166']
         assert len(expected) == 11
         assert all(sym.startswith('OSSL_STORE_SEARCH_') for sym in expected)
         assert all(self.compat.lookup(sym) == ('not_available', None) for sym in expected)
@@ -4442,7 +4110,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_167.md']
+                    if meta.get('validation_batch') == '167']
         assert len(expected) == 13
         assert all(sym.startswith('OSSL_STORE_') and not sym.startswith('OSSL_STORE_INFO_')
                    and not sym.startswith('OSSL_STORE_LOADER_')
@@ -4454,7 +4122,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_168.md']
+                    if meta.get('validation_batch') == '168']
         assert len(expected) == 3
         assert set(expected) == {
             'OSSL_STORE_do_all_loaders',
@@ -4468,7 +4136,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_169.md']
+                    if meta.get('validation_batch') == '169']
         assert len(expected) == 19
         assert all(
             sym.startswith('OSSL_CRMF_ATTRIBUTETYPEANDVALUE_')
@@ -4483,7 +4151,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_170.md']
+                    if meta.get('validation_batch') == '170']
         assert len(expected) == 13
         assert all(
             sym.startswith('OSSL_CRMF_ENCRYPTEDVALUE_')
@@ -4499,7 +4167,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_171.md']
+                    if meta.get('validation_batch') == '171']
         assert len(expected) == 6
         assert all(
             sym.startswith('OSSL_CRMF_MSGS_') or sym in {'OSSL_CRMF_pbm_new', 'OSSL_CRMF_pbmp_new'}
@@ -4512,7 +4180,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_172.md']
+                    if meta.get('validation_batch') == '172']
         assert len(expected) == 15
         assert all(
             sym.startswith('OSSL_CRMF_MSG_get0_') or sym.startswith('OSSL_CRMF_MSG_set1_')
@@ -4525,7 +4193,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_173.md']
+                    if meta.get('validation_batch') == '173']
         assert len(expected) == 13
         assert all(sym.startswith('OSSL_CRMF_MSG_') for sym in expected)
         assert all(self.compat.lookup(sym) == ('requirements', None) for sym in expected)
@@ -4535,7 +4203,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_174.md']
+                    if meta.get('validation_batch') == '174']
         assert len(expected) == 65
         assert all(sym.startswith('PEM_write_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 38
@@ -4546,7 +4214,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_175.md']
+                    if meta.get('validation_batch') == '175']
         assert len(expected) == 54
         assert all(sym.startswith('PEM_read_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 30
@@ -4557,7 +4225,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_176.md']
+                    if meta.get('validation_batch') == '176']
         assert len(expected) == 41
         assert all(sym.startswith('OSSL_DECODER_') for sym in expected)
         assert all(self.compat.lookup(sym) == ('not_available', None) for sym in expected)
@@ -4567,7 +4235,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_177.md']
+                    if meta.get('validation_batch') == '177']
         assert len(expected) == 38
         assert all(sym.startswith('OSSL_ENCODER_') for sym in expected)
         assert all(self.compat.lookup(sym) == ('not_available', None) for sym in expected)
@@ -4577,7 +4245,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_178.md']
+                    if meta.get('validation_batch') == '178']
         assert len(expected) == 41
         assert all(sym.startswith('ENGINE_get_') for sym in expected)
         assert all(self.compat.lookup(sym) == ('not_available', None) for sym in expected)
@@ -4587,7 +4255,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_179.md']
+                    if meta.get('validation_batch') == '179']
         assert len(expected) == 33
         assert all(sym.startswith('ENGINE_set_') for sym in expected)
         assert all(self.compat.lookup(sym) == ('not_available', None) for sym in expected)
@@ -4597,7 +4265,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_180.md']
+                    if meta.get('validation_batch') == '180']
         assert len(expected) == 33
         assert all(sym.startswith('RSA_meth_') for sym in expected)
         requirements = {'RSA_meth_get_multi_prime_keygen', 'RSA_meth_set_multi_prime_keygen'}
@@ -4610,7 +4278,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_181.md']
+                    if meta.get('validation_batch') == '181']
         assert len(expected) == 27
         assert all(sym.startswith('DSA_meth_') for sym in expected)
         assert all(self.compat.lookup(sym) == ('not_available', None) for sym in expected)
@@ -4620,7 +4288,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_182.md']
+                    if meta.get('validation_batch') == '182']
         assert len(expected) == 30
         assert all(sym.startswith('EVP_RAND_') for sym in expected)
         assert all(self.compat.lookup(sym)[0] == 'partial' for sym in expected)
@@ -4630,7 +4298,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_183.md']
+                    if meta.get('validation_batch') == '183']
         assert len(expected) == 24
         assert all(sym.startswith('OPENSSL_sk_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 19
@@ -4641,7 +4309,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_184.md']
+                    if meta.get('validation_batch') == '184']
         assert len(expected) == 18
         assert all(sym.startswith('OSSL_PROVIDER_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 10
@@ -4652,7 +4320,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_185.md']
+                    if meta.get('validation_batch') == '185']
         assert len(expected) == 17
         assert all(sym.startswith('UI_method_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 8
@@ -4663,7 +4331,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_186.md']
+                    if meta.get('validation_batch') == '186']
         assert len(expected) == 11
         assert all(sym.startswith('OPENSSL_LH_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 0
@@ -4674,7 +4342,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_187.md']
+                    if meta.get('validation_batch') == '187']
         assert len(expected) == 20
         assert all(sym.startswith('ENGINE_register_') for sym in expected)
         assert all(self.compat.lookup(sym) == ('not_available', None) for sym in expected)
@@ -4684,7 +4352,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_188.md']
+                    if meta.get('validation_batch') == '188']
         assert len(expected) == 21
         assert all(sym.startswith('DH_meth_') for sym in expected)
         assert all(self.compat.lookup(sym) == ('not_available', None) for sym in expected)
@@ -4694,7 +4362,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_189.md']
+                    if meta.get('validation_batch') == '189']
         assert len(expected) == 32
         assert all(sym.startswith('ERR_load_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 30
@@ -4705,7 +4373,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_190.md']
+                    if meta.get('validation_batch') == '190']
         assert len(expected) == 23
         assert all(sym.startswith('OSSL_HTTP_') for sym in expected)
         assert all(self.compat.lookup(sym) == ('not_available', None) for sym in expected)
@@ -4715,7 +4383,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_191.md']
+                    if meta.get('validation_batch') == '191']
         assert len(expected) == 20
         assert all(sym.startswith('OSSL_HPKE_') for sym in expected)
         assert all(self.compat.lookup(sym) == ('not_available', None) for sym in expected)
@@ -4725,7 +4393,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_192.md']
+                    if meta.get('validation_batch') == '192']
         assert len(expected) == 37
         assert all(sym.startswith('X509_LOOKUP_') for sym in expected)
         assert all(self.compat.lookup(sym) == ('not_available', None) for sym in expected)
@@ -4735,7 +4403,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_193.md']
+                    if meta.get('validation_batch') == '193']
         assert len(expected) == 55
         assert all(sym.startswith('SSL_CTX_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 16
@@ -4748,7 +4416,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_194.md']
+                    if meta.get('validation_batch') == '194']
         assert len(expected) == 36
         assert all(sym.startswith('SSL_get_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 4
@@ -4761,7 +4429,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_195.md']
+                    if meta.get('validation_batch') == '195']
         assert len(expected) == 36
         assert all(sym.startswith('SSL_set_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 17
@@ -4774,7 +4442,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_196.md']
+                    if meta.get('validation_batch') == '196']
         assert len(expected) == 38
         assert all(sym.startswith('X509_VERIFY_PARAM_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 18
@@ -4785,7 +4453,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_197.md']
+                    if meta.get('validation_batch') == '197']
         assert len(expected) == 52
         assert all(sym.startswith('X509_CRL') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 2
@@ -4797,7 +4465,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_198.md']
+                    if meta.get('validation_batch') == '198']
         assert len(expected) == 18
         assert all(sym.startswith('X509_REVOKED') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 2
@@ -4809,7 +4477,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_199.md']
+                    if meta.get('validation_batch') == '199']
         assert len(expected) == 46
         assert all(sym.startswith('X509_REQ') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -4821,7 +4489,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_200.md']
+                    if meta.get('validation_batch') == '200']
         assert len(expected) == 47
         assert all(sym.startswith('X509_ACERT') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -4833,7 +4501,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_201.md']
+                    if meta.get('validation_batch') == '201']
         assert len(expected) == 128
         assert all(sym.startswith('CMS_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -4846,7 +4514,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_202.md']
+                    if meta.get('validation_batch') == '202']
         assert len(expected) == 21
         assert all(sym.startswith('d2i_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -4858,7 +4526,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_203.md']
+                    if meta.get('validation_batch') == '203']
         assert len(expected) == 22
         assert all(sym.startswith('d2i_ASN1_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -4870,7 +4538,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_204.md']
+                    if meta.get('validation_batch') == '204']
         assert len(expected) == 80
         assert all(sym.startswith('d2i_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -4883,7 +4551,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_205.md']
+                    if meta.get('validation_batch') == '205']
         assert len(expected) == 23
         assert all(sym.startswith('d2i_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -4895,7 +4563,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_206.md']
+                    if meta.get('validation_batch') == '206']
         assert len(expected) == 20
         assert all(sym.startswith('d2i_OSSL_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -4907,7 +4575,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_207.md']
+                    if meta.get('validation_batch') == '207']
         assert len(expected) == 24
         assert all(sym.startswith('d2i_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -4919,7 +4587,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_208.md']
+                    if meta.get('validation_batch') == '208']
         assert len(expected) == 7
         assert all(sym.startswith('d2i_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -4931,7 +4599,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_209.md']
+                    if meta.get('validation_batch') == '209']
         assert len(expected) == 13
         assert all(sym.startswith('d2i_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -4943,7 +4611,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_210.md']
+                    if meta.get('validation_batch') == '210']
         assert len(expected) == 18
         assert all(sym.startswith('d2i_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -4955,7 +4623,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_211.md']
+                    if meta.get('validation_batch') == '211']
         assert len(expected) == 22
         assert all(sym.startswith('ASYNC_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 7
@@ -4967,7 +4635,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_212.md']
+                    if meta.get('validation_batch') == '212']
         assert len(expected) == 34
         assert all(sym.startswith('BIO_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -4979,7 +4647,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_213.md']
+                    if meta.get('validation_batch') == '213']
         assert len(expected) == 152
         assert all(sym.startswith('BIO_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -4991,7 +4659,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_214.md']
+                    if meta.get('validation_batch') == '214']
         assert len(expected) == 12
         assert all(sym.startswith('i2d_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5003,7 +4671,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_215.md']
+                    if meta.get('validation_batch') == '215']
         assert len(expected) == 21
         assert all(sym.startswith('i2d_X509_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5015,7 +4683,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_216.md']
+                    if meta.get('validation_batch') == '216']
         assert len(expected) == 11
         assert all(sym.startswith('i2d_CMS_') or sym.startswith('i2d_PKCS7') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5027,7 +4695,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_217.md']
+                    if meta.get('validation_batch') == '217']
         assert len(expected) == 11
         assert all(sym.startswith('i2d_PKCS8') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5039,7 +4707,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_218.md']
+                    if meta.get('validation_batch') == '218']
         assert len(expected) == 20
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 9
@@ -5050,7 +4718,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_219.md']
+                    if meta.get('validation_batch') == '219']
         assert len(expected) == 15
         assert all(sym.startswith('i2d_OCSP_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5063,7 +4731,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_220.md']
+                    if meta.get('validation_batch') == '220']
         assert len(expected) == 14
         assert all(sym.startswith('i2d_TS_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5075,7 +4743,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_221.md']
+                    if meta.get('validation_batch') == '221']
         assert len(expected) == 22
         assert all(sym.startswith('i2d_ASN1_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5087,7 +4755,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_222.md']
+                    if meta.get('validation_batch') == '222']
         assert len(expected) == 20
         assert all(sym.startswith('i2d_OSSL_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5099,7 +4767,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_223.md']
+                    if meta.get('validation_batch') == '223']
         assert len(expected) == 24
         assert all(sym.startswith('i2d_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5111,7 +4779,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_224.md']
+                    if meta.get('validation_batch') == '224']
         assert len(expected) == 8
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 0
@@ -5122,7 +4790,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_225.md']
+                    if meta.get('validation_batch') == '225']
         assert len(expected) == 5
         assert all(sym.startswith('i2d_ESS_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5134,7 +4802,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_226.md']
+                    if meta.get('validation_batch') == '226']
         assert len(expected) == 3
         assert all(sym.startswith('i2d_NETSCAPE_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5146,7 +4814,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_227.md']
+                    if meta.get('validation_batch') == '227']
         assert len(expected) == 5
         assert all(sym.startswith('i2d_DSA') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5158,7 +4826,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_228.md']
+                    if meta.get('validation_batch') == '228']
         assert len(expected) == 3
         assert set(expected) == {
             'i2d_re_X509_tbs',
@@ -5174,7 +4842,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_229.md']
+                    if meta.get('validation_batch') == '229']
         assert len(expected) == 5
         assert set(expected) == {
             'i2d_PBE2PARAM',
@@ -5192,7 +4860,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_230.md']
+                    if meta.get('validation_batch') == '230']
         assert len(expected) == 13
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 13
@@ -5203,7 +4871,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_231.md']
+                    if meta.get('validation_batch') == '231']
         assert len(expected) == 3
         assert set(expected) == {
             'i2d_PKCS12_BAGS',
@@ -5219,7 +4887,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_232.md']
+                    if meta.get('validation_batch') == '232']
         assert len(expected) == 3
         assert set(expected) == {
             'i2d_GENERAL_NAME',
@@ -5235,7 +4903,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_233.md']
+                    if meta.get('validation_batch') == '233']
         assert len(expected) == 5
         assert set(expected) == {
             'i2d_ISSUER_SIGN_TOOL',
@@ -5253,7 +4921,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_234.md']
+                    if meta.get('validation_batch') == '234']
         assert len(expected) == 2
         assert set(expected) == {
             'i2d_KeyParams',
@@ -5268,7 +4936,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_235.md']
+                    if meta.get('validation_batch') == '235']
         assert len(expected) == 137
         assert all(sym.startswith('OCSP_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 8
@@ -5281,7 +4949,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_236.md']
+                    if meta.get('validation_batch') == '236']
         assert len(expected) == 155
         assert all(sym.startswith('TS_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5294,7 +4962,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_237.md']
+                    if meta.get('validation_batch') == '237']
         assert len(expected) == 81
         assert all(sym.startswith('PKCS7_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5307,7 +4975,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_238.md']
+                    if meta.get('validation_batch') == '238']
         assert len(expected) == 52
         assert all(sym.startswith(('X509_NAME_', 'X509_NAME_ENTRY_', 'X509_EXTENSION_', 'X509_PUBKEY_'))
                    for sym in expected)
@@ -5320,7 +4988,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_239.md']
+                    if meta.get('validation_batch') == '239']
         assert len(expected) == 60
         assert all(sym.startswith((
             'X509_OBJECT_', 'X509_PURPOSE_', 'X509_TRUST_', 'X509_policy_',
@@ -5335,7 +5003,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_240.md']
+                    if meta.get('validation_batch') == '240']
         assert len(expected) == 54
         assert all(sym.startswith(('X509_get_', 'X509_get0_', 'X509_set_', 'X509_check_'))
                    for sym in expected)
@@ -5348,7 +5016,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_241.md']
+                    if meta.get('validation_batch') == '241']
         assert len(expected) == 69
         assert all(sym.startswith('X509_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5360,7 +5028,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_242.md']
+                    if meta.get('validation_batch') == '242']
         assert len(expected) == 92
         assert all(sym.startswith((
             'EVP_aria_', 'EVP_camellia_', 'EVP_des_', 'EVP_rc2_', 'EVP_rc4',
@@ -5376,7 +5044,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_243.md']
+                    if meta.get('validation_batch') == '243']
         assert len(expected) == 55
         assert all(sym.startswith((
             'EVP_aes_', 'EVP_sm4', 'EVP_chacha20', 'EVP_Cipher', 'EVP_Encrypt', 'EVP_Decrypt'
@@ -5391,7 +5059,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_244.md']
+                    if meta.get('validation_batch') == '244']
         assert len(expected) == 64
         assert all(sym.startswith('EVP_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5404,7 +5072,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_245.md']
+                    if meta.get('validation_batch') == '245']
         assert len(expected) == 91
         assert all(sym.startswith('SSL_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5417,7 +5085,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_246.md']
+                    if meta.get('validation_batch') == '246']
         assert len(expected) == 93
         assert all(sym.startswith('PKCS12') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5430,7 +5098,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_247.md']
+                    if meta.get('validation_batch') == '247']
         assert len(expected) == 99
         assert all(sym.startswith('CRYPTO_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5443,7 +5111,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_248.md']
+                    if meta.get('validation_batch') == '248']
         assert len(expected) == 91
         assert all(sym.startswith('OSSL_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5455,7 +5123,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_249.md']
+                    if meta.get('validation_batch') == '249']
         assert len(expected) == 77
         assert all(sym.startswith('RSA_') for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5468,7 +5136,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_250.md']
+                    if meta.get('validation_batch') == '250']
         assert len(expected) == 63
         assert all(sym.startswith(('DH_', 'DSA_')) for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5480,7 +5148,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_251.md']
+                    if meta.get('validation_batch') == '251']
         assert len(expected) == 92
         assert all(sym.startswith(('OPENSSL_', 'UI_')) for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5492,7 +5160,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_252.md']
+                    if meta.get('validation_batch') == '252']
         assert len(expected) == 80
         assert all(sym.startswith(('ERR_', 'CONF_', 'NCONF_', 'OBJ_')) for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 7
@@ -5504,7 +5172,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_253.md']
+                    if meta.get('validation_batch') == '253']
         assert len(expected) == 54
         assert all(sym.startswith(('CT_', 'CTLOG_', 'SCT_')) for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5517,7 +5185,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_254.md']
+                    if meta.get('validation_batch') == '254']
         assert len(expected) == 57
         assert all(sym.startswith(('PEM_', 'PKCS5_', 'PKCS8_')) for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5529,7 +5197,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_255.md']
+                    if meta.get('validation_batch') == '255']
         assert len(expected) == 68
         assert all(sym.startswith(('ENGINE_', 'RAND_', 'COMP_', 'DSO_')) for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5541,7 +5209,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_256.md']
+                    if meta.get('validation_batch') == '256']
         assert len(expected) == 92
         assert all(sym.startswith(('X509v3_', 'ESS_', 'NETSCAPE_', 'NAMING_', 'PROFESSION_', 'X509at_')) for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5553,7 +5221,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_257.md']
+                    if meta.get('validation_batch') == '257']
         assert len(expected) == 61
         assert all(sym.startswith((
             'ECDSA_', 'ECDH_', 'CMAC_', 'HMAC_', 'BUF_', 'TXT_DB_',
@@ -5569,7 +5237,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_258.md']
+                    if meta.get('validation_batch') == '258']
         assert len(expected) == 104
         exact = {
             'BIGNUM_it', 'CBIGNUM_it', 'INT32_it', 'INT64_it', 'LONG_it',
@@ -5594,7 +5262,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_259.md']
+                    if meta.get('validation_batch') == '259']
         assert len(expected) == 22
         assert all(sym.startswith((
             'DTLS_', 'DTLSv1_', 'DTLSv1_2_', 'TLS_', 'TLSv1_', 'TLSv1_1_', 'TLSv1_2_'
@@ -5608,7 +5276,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_260.md']
+                    if meta.get('validation_batch') == '260']
         assert len(expected) == 28
         prefixes = (
             'DHparams_', 'DSAparams_', 'ECParameters_', 'ECPKParameters_',
@@ -5625,7 +5293,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_261.md']
+                    if meta.get('validation_batch') == '261']
         assert len(expected) == 10
         exact = {
             'OpenSSL_version', 'OpenSSL_version_num', 'err_free_strings_int',
@@ -5641,7 +5309,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_262.md']
+                    if meta.get('validation_batch') == '262']
         assert len(expected) == 424
         assert all(sym.startswith(('sk_', 'lh_')) for sym in expected)
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
@@ -5653,7 +5321,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_263.md']
+                    if meta.get('validation_batch') == '263']
         assert len(expected) == 96
         macroish = {
             'ADB_ENTRY', 'EXT_BITSTRING', 'EXT_IA5STRING', 'EXT_UTF8STRING',
@@ -5681,7 +5349,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_264.md']
+                    if meta.get('validation_batch') == '264']
         assert len(expected) == 136
         assert all(sym.startswith(('SSL_', 'SSL_CTX_', 'SSL_SESSION_', 'DTLS', 'TLS1_'))
                    for sym in expected)
@@ -5694,7 +5362,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_265.md']
+                    if meta.get('validation_batch') == '265']
         assert len(expected) == 139
         assert all(
             sym.startswith(('BIO_', 'EVP_', 'ERR_', 'CRYPTO_', 'ENGINE_'))
@@ -5712,7 +5380,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_266.md']
+                    if meta.get('validation_batch') == '266']
         assert len(expected) == 54
         assert all(
             sym.startswith(('X509_', 'PKCS7_', 'PKCS12_', 'OCSP_', 'X509V3_', 'BN_', 'NCONF_', 'CONF_'))
@@ -5734,7 +5402,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_267.md']
+                    if meta.get('validation_batch') == '267']
         assert len(expected) == 44
         assert all(
             sym.startswith(('OPENSSL_', 'OSSL_', 'IMPLEMENT_DYNAMIC_'))
@@ -5751,7 +5419,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_268.md']
+                    if meta.get('validation_batch') == '268']
         assert len(expected) == 75
         assert all(sym.startswith(('SSL_', 'SSL_CTX_', 'SSL_SESSION_'))
                    for sym in expected)
@@ -5766,7 +5434,7 @@ class TestHiTLSCompat:
         assert count == EXPECTED_PRODUCTION_COUNT
         mappings = self.compat.get_all_mappings()
         expected = [sym for sym, meta in mappings.items()
-                    if meta.get('analysis_doc') == 'docs/hitls-compat/hitls_compat_validation_batch_269.md']
+                    if meta.get('validation_batch') == '269']
         assert len(expected) == 105
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'available') == 0
         assert sum(1 for sym in expected if mappings[sym]['status'] == 'partial') == 4
@@ -5839,24 +5507,14 @@ class TestProductionDataInvariants:
         for sym, domain in expected.items():
             assert mapping[sym]['domain'] == domain
 
-    def test_analysis_docs_live_under_hitls_compat_directory(self):
-        repo_root = os.path.join(os.path.dirname(__file__), '..')
+    def test_all_entries_have_validation_batch(self):
         mapping = self.compat.get_all_mappings()
         for sym, entry in mapping.items():
-            doc = entry.get('analysis_doc')
-            assert doc is not None, f"{sym}: missing analysis_doc"
-            assert doc.startswith('docs/hitls-compat/'), (
-                f"{sym}: analysis_doc outside docs/hitls-compat: {doc}")
-            assert os.path.exists(os.path.join(repo_root, doc)), (
-                f"{sym}: analysis_doc path does not exist: {doc}")
+            batch = entry.get('validation_batch')
+            assert batch == 'plan' or (batch and len(batch) == 3 and batch.isdecimal()), sym
 
-    def test_no_top_level_hitls_analysis_docs(self):
-        docs_root = os.path.join(os.path.dirname(__file__), '..', 'docs')
-        top_level = sorted(
-            name for name in os.listdir(docs_root)
-            if name.startswith('hitls_compat') and name.endswith('.md')
-        )
-        assert top_level == []
+    def test_entries_do_not_depend_on_analysis_docs(self):
+        assert all('analysis_doc' not in entry for entry in self.compat.get_all_mappings().values())
 
     def test_total_count(self):
         mapping = self.compat.get_all_mappings()

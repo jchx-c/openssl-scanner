@@ -238,6 +238,53 @@ JSON 格式、字段或编码无效时会报错，不输出兼容性报告。
 未标注该字段的接口尚未按此规则分类。删除结论适用 OpenSSL 1.1.x/3.x；
 1.0.x 和厂商修改版需重新核对。报告替代项会显示删除建议及版本条件。
 
+接口切换指南集中在 [hitls_compat.json](src/openssl_scanner/data/hitls_compat.json)。
+`mapping.<接口>.migration_guide` 给出 OpenSSL 3.0 废弃状态、功能和分场景替换方式。
+每个场景的 `openhitls_declarations` 直接给出替换原型、参数、公开范围和来源头文件。
+场景专用的参数取值见 `parameter_notes`。示例与上游源码快照都在同一 JSON 中。
+源码引用可直接打开上游文件。能确认原版本和行号的引用会保留对应行号。
+`guidance_level: compatibility` 表示按现有接口证据给出基础迁移路径。结合该条目的 `status`、
+`hitls` 和 `notes` 使用。覆盖统计见 `migration_guide.coverage`。
+`validation_batch` 记录历史核查批次。
+`deprecated_in_openssl_3_0` 以 OpenSSL 3.0.0 为基线。`true` 表示 3.0 新增废弃标记，`false`
+表示已核实没有该版本的新增废弃标记。`null` 表示基线不适用或待核实，原因见 `deprecation_evidence`。
+已知的较早废弃版本见 `openssl_deprecated_since`。
+
+#### 运行迁移 demo
+
+从 JSON 查看某个接口的场景、原型、参数和示例，替换命令里的接口名即可。
+
+```bash
+jq --arg api RSA_sign '
+  .migration_guide as $guide
+  | .mapping[$api].migration_guide
+  | {deprecated_in_openssl_3_0, function, scenarios: [.scenarios[]
+      | $guide.scenarios[.id] as $scene
+      | {when: (.when // $scene.when), replacement: (.replacement // $scene.replacement),
+         openhitls_declarations, parameter_notes: ($scene.parameter_notes // []),
+         demo: ($scene.demo | if .upstream_id? then . + $guide.upstream_demos[.upstream_id] else . end)}]}
+' src/openssl_scanner/data/hitls_compat.json
+```
+
+RSA 生成、导入和跨库验签示例保存在 `migration_guide.scenarios.rsa_key_workflow.demo.code`。
+在本仓根目录运行以下命令。需要 `jq`、C 编译器、OpenSSL 3.x 开发包和已构建的 openHiTLS。
+
+```bash
+HITLS_SRC=${HITLS_SRC:-/usr1/cq/openhitls_final/openhitls}
+DEMO_DIR=$(mktemp -d)
+MAP=src/openssl_scanner/data/hitls_compat.json
+jq -r '.migration_guide.scenarios.rsa_key_workflow.demo.code[]' "$MAP" > "$DEMO_DIR/rsa.c"
+cc -std=c11 -Wno-deprecated-declarations \
+  -I"$HITLS_SRC/include/crypto" -I"$HITLS_SRC/include/bsl" \
+  "$DEMO_DIR/rsa.c" -L"$HITLS_SRC/build" -lhitls_crypto -lhitls_bsl -lcrypto -o "$DEMO_DIR/rsa"
+LD_LIBRARY_PATH="$HITLS_SRC/build" "$DEMO_DIR/rsa"
+```
+
+预期输出 `RSA-2048: both libraries verified the signature and rejected the modified digest`。
+独立 BN 示例在 `bn_arithmetic.demo.code`，需要 openHiTLS 内部头文件和构建配置。
+`demo.upstream_id` 对应 `migration_guide.upstream_demos` 中内嵌的上游示例源码和运行目录。
+`demo: null` 表示该场景尚无示例。
+
 ### `-o` 自动识别
 
 `-o` 根据路径自动选择输出模式 — 有扩展名(.xlsx/.json)为文件模式，无扩展名或已存在目录为目录模式：

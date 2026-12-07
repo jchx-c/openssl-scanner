@@ -72,6 +72,16 @@ RECOVERY_COLUMNS = [
     ('parser_diagnostic_class', 28, 'Parser Diagnostic Class'),
 ]
 
+MIGRATION_COLUMN = ('hitls_migration_guide', 65, 'HiTLS Migration Guide')
+
+
+def _migration_reference(hitls_compat: Optional['HiTLSCompat'],
+                         symbol: str, category: str) -> Optional[str]:
+    if hitls_compat is not None and not is_custom_category(category):
+        if hitls_compat.lookup_entry(symbol).get('migration_guide'):
+            return f'#/mapping/{symbol}/migration_guide'
+    return None
+
 
 def _has_fallback_sites(result: SourceScanResult) -> bool:
     return any(cs.extraction_source != 'ast' for cs in result.call_sites)
@@ -142,6 +152,12 @@ class SourceExcelExporter:
         if hitls_compat is not None:
             cols.append(('hitls_status', 15, 'HiTLS Status'))
             cols.append(('hitls_equiv', 30, 'HiTLS Replacement'))
+        include_migration = hitls_compat is not None and any(
+            _migration_reference(hitls_compat, cs.ossl_symbol, cs.category)
+            for cs in result.call_sites
+        )
+        if include_migration:
+            cols.append(MIGRATION_COLUMN)
         cols.extend(COLUMNS[6:])
         if include_recovery:
             cols.extend(RECOVERY_COLUMNS)
@@ -199,6 +215,10 @@ class SourceExcelExporter:
                 ws.cell(row=row_idx, column=next_col, value=h_status)
                 ws.cell(row=row_idx, column=next_col + 1, value=h_equiv or '')
                 next_col += 2
+            if include_migration:
+                guide = _migration_reference(hitls_compat, cs.ossl_symbol, cs.category)
+                ws.cell(row=row_idx, column=next_col, value=guide)
+                next_col += 1
             ws.cell(row=row_idx, column=next_col, value=cs.call_args)
             next_col += 1
             if include_recovery:
@@ -323,6 +343,9 @@ class SourceJsonExporter:
                 entry['hitls_status'] = h_status
                 entry['hitls_equiv'] = h_equiv
                 entry['hitls_replacement'] = h_equiv
+                guide = _migration_reference(hitls_compat, cs.ossl_symbol, cs.category)
+                if guide is not None:
+                    entry['hitls_migration_guide'] = guide
             call_sites.append(entry)
 
         summary = {
@@ -503,6 +526,12 @@ class SourceMergeExporter:
                 project_columns.insert(
                     6, ('cca_compat', 60, 'CCA Compatibility'),
                 )
+            include_migration = hitls_compat is not None and any(
+                _migration_reference(hitls_compat, row[4], row[5]) for row in rows
+            )
+            if include_migration:
+                migration_col = 6 + int(cca_compat is not None)
+                project_columns.insert(migration_col, MIGRATION_COLUMN)
 
             ws_first = wb.create_sheet(title=sheet_name)
             _init_project_sheet(ws_first, project_columns)
@@ -529,6 +558,9 @@ class SourceMergeExporter:
                         list(row_data[:6]) + [conclusion]
                         + list(row_data[6:])
                     )
+                if include_migration:
+                    guide = _migration_reference(hitls_compat, row_data[4], row_data[5])
+                    output_row = output_row[:migration_col] + [guide] + output_row[migration_col:]
                 for col_idx, value in enumerate(output_row, 1):
                     ws.cell(row=row_idx, column=col_idx, value=value)
                 row_idx += 1
@@ -872,6 +904,9 @@ class SourceMergeExporter:
                     cs_entry['hitls_status'] = h_status
                     cs_entry['hitls_equiv'] = h_equiv
                     cs_entry['hitls_replacement'] = h_equiv
+                    guide = _migration_reference(hitls_compat, cs.ossl_symbol, cs.category)
+                    if guide is not None:
+                        cs_entry['hitls_migration_guide'] = guide
                 call_sites.append(cs_entry)
             entry = {
                 'project': name,

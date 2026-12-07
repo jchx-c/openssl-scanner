@@ -4,6 +4,8 @@ import json
 import os
 import sys
 import tempfile
+from collections import Counter
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -55,6 +57,148 @@ def _make_result(target="/test/src"):
         ],
         errors=[],
     )
+
+
+@pytest.mark.parametrize('report', ['json', 'xlsx', 'merge-json', 'merge-xlsx', 'merged-json'])
+def test_migration_guide_points_to_json_entries(tmp_path, report):
+    result = _make_result()
+    result.call_sites = [
+        CallSite(path, 'main.c', caller, i, 1, symbol, category, '()', 'c')
+        for i, (path, caller, symbol, category) in enumerate([
+            ('main.c', 'keygen', 'BN_new', 'crypto_bn'),
+            ('main.c', 'keygen', 'RSA_generate_key_ex', 'crypto_rsa'),
+            ('main.c', 'arithmetic', 'BN_new', 'crypto_bn'),
+            ('other.c', 'keygen', 'BN_new', 'crypto_bn'),
+            ('main.c', '<unknown>', 'BN_new', 'crypto_bn'),
+            ('main.c', '<unknown>', 'DH_new', 'crypto_dh'),
+            ('main.c', 'hash', 'SHA256_Init', 'crypto_hash'),
+            ('main.c', 'tls', 'SSL_CTX_new', 'ssl_core'),
+            ('main.c', 'decode', 'PEM_read_bio_RSAPrivateKey', 'encoding'),
+            ('main.c', 'arithmetic', 'BN_lshift', 'crypto_bn'),
+            ('main.c', 'keygen', 'BN_custom', 'SELF'),
+        ], 1)
+    ]
+    result.unique_symbols = sorted({site.ossl_symbol for site in result.call_sites})
+    result.total_call_sites = len(result.call_sites)
+    compat = HiTLSCompat()
+    compat.load()
+    json_path = tmp_path / 'scan.json'
+    xlsx_path = tmp_path / 'scan.xlsx'
+    merger = SourceMergeExporter()
+
+    if report == 'json':
+        rows = json.loads(SourceJsonExporter().export(result, hitls_compat=compat))['call_sites']
+    elif report == 'merged-json':
+        merger.merge_from_results([('project', result)], str(json_path), hitls_compat=compat)
+        rows = json.loads(json_path.read_text())['projects'][0]['call_sites']
+    else:
+        sheet = 'OpenSSL Call Sites'
+        if report == 'xlsx':
+            SourceExcelExporter().export(result, str(xlsx_path), hitls_compat=compat)
+        else:
+            # Merge older reports containing only the original call-site columns.
+            merged_path = tmp_path / 'merged.xlsx'
+            if report == 'merge-json':
+                SourceJsonExporter().export(result, str(json_path))
+                merger.merge_from_json([str(json_path)], str(merged_path), hitls_compat=compat)
+            else:
+                SourceExcelExporter().export(result, str(xlsx_path))
+                merger.merge([str(xlsx_path)], str(merged_path), hitls_compat=compat)
+            xlsx_path, sheet = merged_path, 'scan'
+        from openssl_scanner import _vendor  # noqa: F401
+        from openpyxl import load_workbook
+        workbook = load_workbook(xlsx_path, read_only=True)
+        try:
+            headers, *values = workbook[sheet].values
+            guide = headers.index('HiTLS Migration Guide')
+            args = headers.index('Call Arguments')
+            assert all(value[args] == '()' for value in values)
+            rows = [{'hitls_migration_guide': value[guide]} for value in values]
+        finally:
+            workbook.close()
+
+    expected = [site.ossl_symbol for site in result.call_sites]
+    expected[10] = None
+    assert [row.get('hitls_migration_guide') for row in rows] == [
+        f'#/mapping/{symbol}/migration_guide' if symbol else None for symbol in expected
+    ]
+
+
+def test_builtin_migration_guide_references_resolve():
+    path = Path(__file__).resolve().parents[1] / 'src/openssl_scanner/data/hitls_compat.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    catalog = data['migration_guide']
+    scenarios = catalog['scenarios']
+    declarations = catalog['openhitls_interfaces']
+    cfb = data['mapping']['AES_cfb1_encrypt']['evidence']
+    assert ('https://github.com/openHiTLS/openhitls/blob/'
+            'd9cc8577a5485085b65f15996194ed6cb5ceeb75/include/crypto/crypt_eal_cipher.h#L102'
+            in cfb['hitls_decl'])
+    assert ('https://github.com/openssl/openssl/blob/openssl-3.0.9/crypto/aes/aes_cfb.c#L35'
+            in cfb['openssl_impl'])
+
+    bn = data['mapping']['BN_bin2bn']['migration_guide']
+    assert bn['deprecated_in_openssl_3_0'] is False
+    assert {'bn_arithmetic', 'rsa_key_workflow'} <= {item['id'] for item in bn['scenarios']}
+    assert declarations['BN_Bin2Bn']['visibility'] == 'internal'
+    bn_choices = {item['id']: item['openhitls_declarations'] for item in bn['scenarios']}
+    assert next(api for api in bn_choices['bn_arithmetic'] if api['name'] == 'BN_Bin2Bn')['visibility'] == 'internal'
+    assert 'CRYPT_EAL_PkeySetPub' in {api['name'] for api in bn_choices['rsa_key_workflow']}
+    assert data['mapping']['RSA_sign']['migration_guide']['deprecated_in_openssl_3_0'] is True
+    assert 'CRYPT_EAL_PkeySignData' in scenarios['rsa_key_workflow']['openhitls_interfaces']
+    rsa = data['mapping']['RSA_sign']['migration_guide']['scenarios']
+    prehashed = {api['name']: api for api in rsa[0]['openhitls_declarations']}
+    params = {param['name']: param for param in prehashed['CRYPT_EAL_PkeySignData']['parameters']}
+    assert params['hash']['direction'] == 'IN'
+    assert params['signLen']['description']
+    assert 'CRYPT_EAL_PkeySignData' not in {api['name'] for api in rsa[1]['openhitls_declarations']}
+    assert data['mapping']['CMS_encrypt']['migration_guide']['scenarios'][0]['openhitls_declarations'] == []
+
+    assert data['mapping']['SSL_CTX_new']['migration_guide']['deprecated_in_openssl_3_0'] is False
+    assert data['mapping']['SSL_get_peer_certificate']['migration_guide']['deprecated_in_openssl_3_0'] is True
+    assert data['mapping']['EVP_DigestSqueeze']['migration_guide']['deprecated_in_openssl_3_0'] is None
+    coverage = catalog['coverage']
+    assert coverage['total'] == len(data['mapping'])
+    levels = Counter()
+    deprecation = Counter()
+    for entry in data['mapping'].values():
+        guide = entry['migration_guide']
+        evidence = entry.get('evidence', {})
+        for key in ('hitls_decl', 'hitls_impl', 'openssl_decl', 'openssl_impl'):
+            assert all(url.startswith('https://') for url in evidence.get(key, []))
+        deprecated = guide['deprecated_in_openssl_3_0']
+        assert deprecated is None or isinstance(deprecated, bool)
+        deprecation[deprecated] += 1
+        levels[guide.get('guidance_level', 'scenario')] += 1
+        assert guide['deprecation_evidence']
+        assert guide['function']
+        assert guide['scenarios']
+        for choice in guide['scenarios']:
+            scenario = scenarios[choice['id']]
+            assert choice.get('when', scenario['when'])
+            assert choice.get('replacement') or scenario.get('replacement')
+            assert all(name in declarations for name in choice.get('openhitls_interfaces', []))
+            inline = choice['openhitls_declarations']
+            assert len({api['name'] for api in inline}) == len(inline)
+            assert all(api['name'] in api['declaration'] for api in inline)
+            for api in inline:
+                assert api['header'].startswith('https://github.com/openHiTLS/openhitls/blob/')
+                if api['name'] in declarations:
+                    assert api['declaration'] == declarations[api['name']]['declaration']
+    assert coverage['scenario'] == levels['scenario']
+    assert coverage['compatibility'] == levels['compatibility']
+    assert coverage['deprecated'] == deprecation[True]
+    assert coverage['not_deprecated_in_3_0'] == deprecation[False]
+    assert coverage['undetermined'] == deprecation[None]
+    for scenario in scenarios.values():
+        assert scenario['demo'] is None or scenario['demo']
+        if scenario['demo'] and 'source_path' in scenario['demo']:
+            stored = catalog['upstream_demos'][scenario['demo']['upstream_id']]
+            assert stored['source_path'] == scenario['demo']['source_path']
+            assert stored['source_path'].startswith('https://github.com/openHiTLS/openhitls/blob/')
+            assert stored['code']
+        for name in scenario['openhitls_interfaces']:
+            assert f'{name}(' in declarations[name]['declaration']
 
 
 class TestExcelWithHiTLS:
@@ -156,6 +300,17 @@ class TestJsonWithHiTLS:
         assert 'hitls_status' not in data['call_sites'][0]
         assert 'hitls_replacement' not in data['call_sites'][0]
         assert 'hitls_coverage' not in data['summary']
+
+    @pytest.mark.parametrize(('symbol', 'replacement'), [
+        ('RSA_sign', 'CRYPT_EAL_PkeySignData'),
+        ('RSA_verify', 'CRYPT_EAL_PkeyVerifyData'),
+    ])
+    def test_rsa_migration_uses_prehashed_api(self, symbol, replacement):
+        compat = HiTLSCompat()
+        compat.load()
+        entry = compat.lookup_entry(symbol)
+        assert entry['hitls'].startswith(f'{replacement}(')
+        assert 'CRYPT_CTRL_SET_RSA_EMSA_PKCSV15' in entry['notes']
 
 
 class TestMergeWithHiTLS:

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "description": "HiTLS requirements: expose existing internal APIs and implement reviewed missing capabilities",
-  "source_tree": "/usr1/cq/openhitls/openhitls",
+  "source_tree": "https://github.com/openHiTLS/openhitls/tree/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6",
   "source_revision": "e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6",
   "mapping_file": "hitls_compat.json",
   "mapping_version": "1.12",
@@ -40,16 +40,16 @@
       "source_evidence": [
         {
           "symbol": "BSL_ASN1_DecodePrimitiveItem",
-          "path": "bsl/asn1/src/bsl_asn1.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/asn1/src/bsl_asn1.c#L422",
           "line": 422
         },
         {
           "symbol": "BSL_DateTimeCheck",
-          "path": "bsl/sal/src/sal_time.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/sal/src/sal_time.c#L376",
           "line": 376
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public one-call equivalent. Previous claim of BSL_ASN1_DecodePrimitiveItem was incorrect (internal to bsl/asn1/src/bsl_asn1.c). Public generic decode via BSL_ASN1_DecodeTemplate exists but requires caller to build a single-item BSL_ASN1_Template; the post-decode conversion (integer extraction, time comparison, text print) has no public helper (BSL_SAL_DateTimeCompare is public but BSL_PRINT_Time is internal). Net: no practical public replacement path.",
       "requirement_type": "public_api_exposure"
     },
@@ -67,16 +67,16 @@
       "source_evidence": [
         {
           "symbol": "BSL_ASN1_DecodePrimitiveItem",
-          "path": "bsl/asn1/src/bsl_asn1.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/asn1/src/bsl_asn1.c#L422",
           "line": 422
         },
         {
           "symbol": "BSL_PRINT_Time",
-          "path": "bsl/print/src/bsl_print.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/print/src/bsl_print.c#L175",
           "line": 175
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public one-call equivalent. Previous claim of BSL_ASN1_DecodePrimitiveItem was incorrect (internal to bsl/asn1/src/bsl_asn1.c). Public generic decode via BSL_ASN1_DecodeTemplate exists but requires caller to build a single-item BSL_ASN1_Template; the post-decode conversion (integer extraction, time comparison, text print) has no public helper (BSL_SAL_DateTimeCompare is public but BSL_PRINT_Time is internal). Net: no practical public replacement path.",
       "requirement_type": "public_api_exposure"
     },
@@ -93,11 +93,11 @@
       "source_evidence": [
         {
           "symbol": "BSL_ASN1_ToUtf8String",
-          "path": "bsl/asn1/src/bsl_asn1.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/asn1/src/bsl_asn1.c#L1640",
           "line": 1640
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public ASN.1 string to UTF-8 conversion helper. BSL_ASN1_ToUtf8String is internal (bsl/asn1/src/bsl_asn1.c) and not exposed through include/bsl/bsl_asn1.h.",
       "requirement_type": "public_api_exposure"
     },
@@ -114,11 +114,11 @@
       "source_evidence": [
         {
           "symbol": "BSL_DateTimeAddDaySecond",
-          "path": "bsl/sal/src/sal_time.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/sal/src/sal_time.c#L227",
           "line": 227
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public equivalent. Previous claim of BSL_DateTimeAddDaySecond / BSL_DateTimeCheck was incorrect (internal to bsl/sal/src/sal_time.c and bsl/asn1/src/bsl_asn1.c). Public API exposes BSL_SAL_UtcTimeToDateConvert and BSL_SAL_DateTimeCompare but no offset-arithmetic helper; a full drop-in replacement requires either a compatibility facade doing offset math by caller or a new public API.",
       "requirement_type": "public_api_exposure"
     },
@@ -136,16 +136,16 @@
       "source_evidence": [
         {
           "symbol": "BSL_ASN1_DecodePrimitiveItem",
-          "path": "bsl/asn1/src/bsl_asn1.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/asn1/src/bsl_asn1.c#L422",
           "line": 422
         },
         {
           "symbol": "BSL_DateTimeCheck",
-          "path": "bsl/sal/src/sal_time.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/sal/src/sal_time.c#L376",
           "line": 376
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public equivalent. Previous claim of BSL_DateTimeAddDaySecond / BSL_DateTimeCheck was incorrect (internal to bsl/sal/src/sal_time.c and bsl/asn1/src/bsl_asn1.c). Public API exposes BSL_SAL_UtcTimeToDateConvert and BSL_SAL_DateTimeCompare but no offset-arithmetic helper; a full drop-in replacement requires either a compatibility facade doing offset math by caller or a new public API.",
       "requirement_type": "public_api_exposure"
     },
@@ -162,11 +162,11 @@
       "source_evidence": [
         {
           "symbol": "BSL_ASN1_DecodePrimitiveItem",
-          "path": "bsl/asn1/src/bsl_asn1.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/asn1/src/bsl_asn1.c#L422",
           "line": 422
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public one-call equivalent. Previous claim of BSL_ASN1_DecodePrimitiveItem was incorrect (internal to bsl/asn1/src/bsl_asn1.c). Public generic decode via BSL_ASN1_DecodeTemplate exists but requires caller to build a single-item BSL_ASN1_Template; the post-decode conversion (integer extraction, time comparison, text print) has no public helper (BSL_SAL_DateTimeCompare is public but BSL_PRINT_Time is internal). Net: no practical public replacement path.",
       "requirement_type": "public_api_exposure"
     },
@@ -183,11 +183,11 @@
       "source_evidence": [
         {
           "symbol": "BSL_ASN1_DecodePrimitiveItem",
-          "path": "bsl/asn1/src/bsl_asn1.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/asn1/src/bsl_asn1.c#L422",
           "line": 422
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public one-call equivalent. Previous claim of BSL_ASN1_DecodePrimitiveItem was incorrect (internal to bsl/asn1/src/bsl_asn1.c). Public generic decode via BSL_ASN1_DecodeTemplate exists but requires caller to build a single-item BSL_ASN1_Template; the post-decode conversion (integer extraction, time comparison, text print) has no public helper (BSL_SAL_DateTimeCompare is public but BSL_PRINT_Time is internal). Net: no practical public replacement path.",
       "requirement_type": "public_api_exposure"
     },
@@ -204,11 +204,11 @@
       "source_evidence": [
         {
           "symbol": "BSL_ASN1_DecodePrimitiveItem",
-          "path": "bsl/asn1/src/bsl_asn1.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/asn1/src/bsl_asn1.c#L422",
           "line": 422
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public one-call equivalent. Previous claim of BSL_ASN1_DecodePrimitiveItem was incorrect (internal to bsl/asn1/src/bsl_asn1.c). Public generic decode via BSL_ASN1_DecodeTemplate exists but requires caller to build a single-item BSL_ASN1_Template; the post-decode conversion (integer extraction, time comparison, text print) has no public helper (BSL_SAL_DateTimeCompare is public but BSL_PRINT_Time is internal). Net: no practical public replacement path.",
       "requirement_type": "public_api_exposure"
     },
@@ -226,16 +226,16 @@
       "source_evidence": [
         {
           "symbol": "BSL_ASN1_DecodePrimitiveItem",
-          "path": "bsl/asn1/src/bsl_asn1.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/asn1/src/bsl_asn1.c#L422",
           "line": 422
         },
         {
           "symbol": "BSL_PRINT_Time",
-          "path": "bsl/print/src/bsl_print.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/print/src/bsl_print.c#L175",
           "line": 175
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public one-call equivalent. Previous claim of BSL_ASN1_DecodePrimitiveItem was incorrect (internal to bsl/asn1/src/bsl_asn1.c). Public generic decode via BSL_ASN1_DecodeTemplate exists but requires caller to build a single-item BSL_ASN1_Template; the post-decode conversion (integer extraction, time comparison, text print) has no public helper (BSL_SAL_DateTimeCompare is public but BSL_PRINT_Time is internal). Net: no practical public replacement path.",
       "requirement_type": "public_api_exposure"
     },
@@ -252,11 +252,11 @@
       "source_evidence": [
         {
           "symbol": "BSL_ASN1_DecodePrimitiveItem",
-          "path": "bsl/asn1/src/bsl_asn1.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/asn1/src/bsl_asn1.c#L422",
           "line": 422
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public one-call equivalent. Previous claim of BSL_ASN1_DecodePrimitiveItem was incorrect (internal to bsl/asn1/src/bsl_asn1.c). Public generic decode via BSL_ASN1_DecodeTemplate exists but requires caller to build a single-item BSL_ASN1_Template; the post-decode conversion (integer extraction, time comparison, text print) has no public helper (BSL_SAL_DateTimeCompare is public but BSL_PRINT_Time is internal). Net: no practical public replacement path.",
       "requirement_type": "public_api_exposure"
     },
@@ -273,11 +273,11 @@
       "source_evidence": [
         {
           "symbol": "BSL_ASN1_ToUtf8String",
-          "path": "bsl/asn1/src/bsl_asn1.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/asn1/src/bsl_asn1.c#L1640",
           "line": 1640
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_096.md",
+      "validation_batch": "096",
       "previous_notes": "openHiTLS does not expose a public UNIVERSALSTRING-to-string helper; the closest UTF-8 conversion helper is internal-only.",
       "requirement_type": "public_api_exposure"
     },
@@ -294,11 +294,11 @@
       "source_evidence": [
         {
           "symbol": "BSL_DateTimeAddDaySecond",
-          "path": "bsl/sal/src/sal_time.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/sal/src/sal_time.c#L227",
           "line": 227
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public equivalent. Previous claim of BSL_DateTimeAddDaySecond / BSL_DateTimeCheck was incorrect (internal to bsl/sal/src/sal_time.c and bsl/asn1/src/bsl_asn1.c). Public API exposes BSL_SAL_UtcTimeToDateConvert and BSL_SAL_DateTimeCompare but no offset-arithmetic helper; a full drop-in replacement requires either a compatibility facade doing offset math by caller or a new public API.",
       "requirement_type": "public_api_exposure"
     },
@@ -316,16 +316,16 @@
       "source_evidence": [
         {
           "symbol": "BSL_ASN1_DecodePrimitiveItem",
-          "path": "bsl/asn1/src/bsl_asn1.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/asn1/src/bsl_asn1.c#L422",
           "line": 422
         },
         {
           "symbol": "BSL_DateTimeCheck",
-          "path": "bsl/sal/src/sal_time.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/sal/src/sal_time.c#L376",
           "line": 376
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public equivalent. Previous claim of BSL_DateTimeAddDaySecond / BSL_DateTimeCheck was incorrect (internal to bsl/sal/src/sal_time.c and bsl/asn1/src/bsl_asn1.c). Public API exposes BSL_SAL_UtcTimeToDateConvert and BSL_SAL_DateTimeCompare but no offset-arithmetic helper; a full drop-in replacement requires either a compatibility facade doing offset math by caller or a new public API.",
       "requirement_type": "public_api_exposure"
     },
@@ -342,11 +342,11 @@
       "source_evidence": [
         {
           "symbol": "BSL_ASN1_DecodePrimitiveItem",
-          "path": "bsl/asn1/src/bsl_asn1.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/asn1/src/bsl_asn1.c#L422",
           "line": 422
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public one-call equivalent. Previous claim of BSL_ASN1_DecodePrimitiveItem was incorrect (internal to bsl/asn1/src/bsl_asn1.c). Public generic decode via BSL_ASN1_DecodeTemplate exists but requires caller to build a single-item BSL_ASN1_Template; the post-decode conversion (integer extraction, time comparison, text print) has no public helper (BSL_SAL_DateTimeCompare is public but BSL_PRINT_Time is internal). Net: no practical public replacement path.",
       "requirement_type": "public_api_exposure"
     },
@@ -364,16 +364,16 @@
       "source_evidence": [
         {
           "symbol": "BSL_ASN1_DecodePrimitiveItem",
-          "path": "bsl/asn1/src/bsl_asn1.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/asn1/src/bsl_asn1.c#L422",
           "line": 422
         },
         {
           "symbol": "BSL_PRINT_Time",
-          "path": "bsl/print/src/bsl_print.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/print/src/bsl_print.c#L175",
           "line": 175
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public one-call equivalent. Previous claim of BSL_ASN1_DecodePrimitiveItem was incorrect (internal to bsl/asn1/src/bsl_asn1.c). Public generic decode via BSL_ASN1_DecodeTemplate exists but requires caller to build a single-item BSL_ASN1_Template; the post-decode conversion (integer extraction, time comparison, text print) has no public helper (BSL_SAL_DateTimeCompare is public but BSL_PRINT_Time is internal). Net: no practical public replacement path.",
       "requirement_type": "public_api_exposure"
     },
@@ -390,11 +390,11 @@
       "source_evidence": [
         {
           "symbol": "RSA_BlindFreeCtx",
-          "path": "crypto/rsa/src/rsa_blinding.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/rsa/src/rsa_blinding.c#L38",
           "line": 38
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_042.md",
+      "validation_batch": "042",
       "previous_notes": "Closest analog is internal RSA_BlindFreeCtx(), but the RSA blinding handle is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -411,11 +411,11 @@
       "source_evidence": [
         {
           "symbol": "RSA_BlindNewCtx",
-          "path": "crypto/rsa/src/rsa_blinding.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/rsa/src/rsa_blinding.c#L27",
           "line": 27
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_042.md",
+      "validation_batch": "042",
       "previous_notes": "Closest analog is internal RSA_BlindNewCtx(), but the RSA blinding handle is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -432,11 +432,11 @@
       "source_evidence": [
         {
           "symbol": "BlindUpdate",
-          "path": "crypto/rsa/src/rsa_blinding.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/rsa/src/rsa_blinding.c#L48",
           "line": 48
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_042.md",
+      "validation_batch": "042",
       "previous_notes": "Closest analog is internal BlindUpdate() over RSA_Blind, but openHiTLS exposes no public blinding-state refresh API.",
       "requirement_type": "public_api_exposure"
     },
@@ -453,11 +453,11 @@
       "source_evidence": [
         {
           "symbol": "OptimizerEnd",
-          "path": "crypto/bn/src/bn_optimizer.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_optimizer.c#L173",
           "line": 173
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_040.md",
+      "validation_batch": "040",
       "previous_notes": "Closest analog is internal OptimizerEnd(), but the BN workspace layer is not part of installed public headers and its frame model does not expose OpenSSL BN_CTX semantics.",
       "requirement_type": "public_api_exposure"
     },
@@ -474,11 +474,11 @@
       "source_evidence": [
         {
           "symbol": "BN_OptimizerDestroy",
-          "path": "crypto/bn/src/bn_optimizer.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_optimizer.c#L50",
           "line": 50
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_005.md",
+      "validation_batch": "005",
       "previous_notes": "Closest analog is internal BN_OptimizerDestroy(), but the BN workspace layer is not part of installed public headers and does not match OpenSSL BN_CTX semantics.",
       "requirement_type": "public_api_exposure"
     },
@@ -495,11 +495,11 @@
       "source_evidence": [
         {
           "symbol": "OptimizerGetBn",
-          "path": "crypto/bn/src/bn_optimizer.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_optimizer.c#L142",
           "line": 142
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_040.md",
+      "validation_batch": "040",
       "previous_notes": "Closest analog is internal OptimizerGetBn(), but the BN workspace layer is not part of installed public headers and requires explicit room sizing instead of OpenSSL BN_CTX_get() semantics.",
       "requirement_type": "public_api_exposure"
     },
@@ -516,11 +516,11 @@
       "source_evidence": [
         {
           "symbol": "BN_OptimizerCreate",
-          "path": "crypto/bn/src/bn_optimizer.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_optimizer.c#L26",
           "line": 26
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_005.md",
+      "validation_batch": "005",
       "previous_notes": "Closest analog is internal BN_OptimizerCreate(), but the BN workspace layer is not part of installed public headers and does not match OpenSSL BN_CTX semantics.",
       "requirement_type": "public_api_exposure"
     },
@@ -538,16 +538,16 @@
       "source_evidence": [
         {
           "symbol": "BN_OptimizerCreate",
-          "path": "crypto/bn/src/bn_optimizer.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_optimizer.c#L26",
           "line": 26
         },
         {
           "symbol": "BN_OptimizerSetLibCtx",
-          "path": "crypto/bn/src/bn_optimizer.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_optimizer.c#L40",
           "line": 40
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_040.md",
+      "validation_batch": "040",
       "previous_notes": "Closest analog is internal BN_OptimizerCreate() plus BN_OptimizerSetLibCtx(), but the BN workspace layer is not part of installed public headers and does not expose OpenSSL BN_CTX object semantics.",
       "requirement_type": "public_api_exposure"
     },
@@ -564,11 +564,11 @@
       "source_evidence": [
         {
           "symbol": "OptimizerStart",
-          "path": "crypto/bn/src/bn_optimizer.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_optimizer.c#L84",
           "line": 84
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_040.md",
+      "validation_batch": "040",
       "previous_notes": "Closest analog is internal OptimizerStart(), but the BN workspace layer is not part of installed public headers and its depth counter does not expose OpenSSL BN_CTX frame semantics publicly.",
       "requirement_type": "public_api_exposure"
     },
@@ -585,11 +585,11 @@
       "source_evidence": [
         {
           "symbol": "BN_CbCtxCall",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L118",
           "line": 118
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_041.md",
+      "validation_batch": "041",
       "previous_notes": "Closest analog is internal BN_CbCtxCall(), but the BN callback layer is not part of installed public headers and its null-callback return contract differs from OpenSSL BN_GENCB_call().",
       "requirement_type": "public_api_exposure"
     },
@@ -606,11 +606,11 @@
       "source_evidence": [
         {
           "symbol": "BN_CbCtxDestroy",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L130",
           "line": 130
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_041.md",
+      "validation_batch": "041",
       "previous_notes": "Closest analog is internal BN_CbCtxDestroy(), but the BN callback layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -627,11 +627,11 @@
       "source_evidence": [
         {
           "symbol": "BN_CbCtxGetArg",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L110",
           "line": 110
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_041.md",
+      "validation_batch": "041",
       "previous_notes": "Closest analog is internal BN_CbCtxGetArg(), but the BN callback layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -648,11 +648,11 @@
       "source_evidence": [
         {
           "symbol": "BN_CbCtxCreate",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L90",
           "line": 90
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_041.md",
+      "validation_batch": "041",
       "previous_notes": "Closest analog is internal BN_CbCtxCreate(), but the BN callback layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -669,11 +669,11 @@
       "source_evidence": [
         {
           "symbol": "BN_CbCtxSet",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L100",
           "line": 100
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_041.md",
+      "validation_batch": "041",
       "previous_notes": "Closest analog is internal BN_CbCtxSet(), but the BN callback layer is not part of installed public headers and openHiTLS has no OpenSSL-style new/old callback mode split.",
       "requirement_type": "public_api_exposure"
     },
@@ -690,11 +690,11 @@
       "source_evidence": [
         {
           "symbol": "BN_CbCtxSet",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L100",
           "line": 100
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_041.md",
+      "validation_batch": "041",
       "previous_notes": "Closest analog is internal BN_CbCtxSet(), but the BN callback layer is not part of installed public headers and openHiTLS has no separate old-style callback mode.",
       "requirement_type": "public_api_exposure"
     },
@@ -711,11 +711,11 @@
       "source_evidence": [
         {
           "symbol": "BN_MontDestroy",
-          "path": "crypto/bn/src/bn_mont.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_mont.c#L310",
           "line": 310
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_051.md",
+      "validation_batch": "051",
       "previous_notes": "Closest analog is internal BN_MontDestroy(), but the BN Montgomery layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -732,11 +732,11 @@
       "source_evidence": [
         {
           "symbol": "BN_MontCreate",
-          "path": "crypto/bn/src/bn_mont.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_mont.c#L337",
           "line": 337
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_051.md",
+      "validation_batch": "051",
       "previous_notes": "Closest analog is internal BN_MontCreate(), but the BN Montgomery layer is not part of installed public headers and requires a modulus at creation time.",
       "requirement_type": "public_api_exposure"
     },
@@ -753,11 +753,11 @@
       "source_evidence": [
         {
           "symbol": "BN_MontCreate",
-          "path": "crypto/bn/src/bn_mont.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_mont.c#L337",
           "line": 337
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_051.md",
+      "validation_batch": "051",
       "previous_notes": "Closest analog is internal BN_MontCreate(mod), but the BN Montgomery layer is not part of installed public headers and does not expose OpenSSL BN_MONT_CTX_set() mutation semantics.",
       "requirement_type": "public_api_exposure"
     },
@@ -774,11 +774,11 @@
       "source_evidence": [
         {
           "symbol": "BN_IsLimb",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L270",
           "line": 270
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_062.md",
+      "validation_batch": "062",
       "previous_notes": "Internal BN_IsLimb() is the closest analogue, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -795,11 +795,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Add",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L53",
           "line": 53
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_049.md",
+      "validation_batch": "049",
       "previous_notes": "Internal BN_Add() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -816,11 +816,11 @@
       "source_evidence": [
         {
           "symbol": "BN_AddLimb",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L76",
           "line": 76
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_049.md",
+      "validation_batch": "049",
       "previous_notes": "Internal BN_AddLimb() exists, but the BN layer is not part of installed public headers and uses the internal BN_UINT model.",
       "requirement_type": "public_api_exposure"
     },
@@ -838,16 +838,16 @@
       "source_evidence": [
         {
           "symbol": "BN_Gcd",
-          "path": "crypto/bn/src/bn_gcd.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_gcd.c#L76",
           "line": 76
         },
         {
           "symbol": "BN_IsOne",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L221",
           "line": 221
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_062.md",
+      "validation_batch": "062",
       "previous_notes": "OpenSSL added BN_are_coprime() in 3.1, but openHiTLS exposes no public coprime helper; internal BN_Gcd() + BN_IsOne() remain inside the non-public BN layer.",
       "requirement_type": "public_api_exposure"
     },
@@ -865,16 +865,16 @@
       "source_evidence": [
         {
           "symbol": "BN_Hex2Bn",
-          "path": "crypto/bn/src/bn_utils.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_utils.c#L351",
           "line": 351
         },
         {
           "symbol": "BN_Dec2Bn",
-          "path": "crypto/bn/src/bn_utils.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_utils.c#L479",
           "line": 479
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_067.md",
+      "validation_batch": "067",
       "previous_notes": "OpenHiTLS exposes internal BN_Hex2Bn()/BN_Dec2Bn(), but no asc2bn-style wrapper and the BN layer is not public.",
       "requirement_type": "public_api_exposure"
     },
@@ -891,11 +891,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Bin2Bn",
-          "path": "crypto/bn/src/bn_utils.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_utils.c#L27",
           "line": 27
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_005.md",
+      "validation_batch": "005",
       "previous_notes": "Internal BN_Bin2Bn exists, but it is outside installed public headers and uses a caller-supplied BN_BigNum object model.",
       "requirement_type": "public_api_exposure"
     },
@@ -912,11 +912,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Bn2Bin",
-          "path": "crypto/bn/src/bn_utils.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_utils.c#L77",
           "line": 77
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_005.md",
+      "validation_batch": "005",
       "previous_notes": "Internal BN_Bn2Bin exists, but it is outside installed public headers and uses a length in/out parameter contract instead of OpenSSL's return-count API.",
       "requirement_type": "public_api_exposure"
     },
@@ -933,11 +933,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Bn2BinFixZero",
-          "path": "crypto/bn/src/bn_utils.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_utils.c#L112",
           "line": 112
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_039.md",
+      "validation_batch": "039",
       "previous_notes": "Internal BN_Bn2BinFixZero() provides padded big-endian export, but crypto/bn/include/crypt_bn.h is not installed from openHiTLS; no public BigNum API is exposed.",
       "requirement_type": "public_api_exposure"
     },
@@ -954,11 +954,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Bn2Dec",
-          "path": "crypto/bn/src/bn_utils.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_utils.c#L603",
           "line": 603
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_048.md",
+      "validation_batch": "048",
       "previous_notes": "Internal BN_Bn2Dec() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -975,11 +975,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Bn2Hex",
-          "path": "crypto/bn/src/bn_utils.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_utils.c#L399",
           "line": 399
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_048.md",
+      "validation_batch": "048",
       "previous_notes": "Internal BN_Bn2Hex() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -996,11 +996,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Bn2BinFixZero",
-          "path": "crypto/bn/src/bn_utils.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_utils.c#L112",
           "line": 112
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_067.md",
+      "validation_batch": "067",
       "previous_notes": "OpenHiTLS exposes only internal big-endian BN_Bn2Bin()/BN_Bn2BinFixZero(), not a little-endian pad helper.",
       "requirement_type": "public_api_exposure"
     },
@@ -1017,11 +1017,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Bn2BinFixZero",
-          "path": "crypto/bn/src/bn_utils.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_utils.c#L112",
           "line": 112
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_048.md",
+      "validation_batch": "048",
       "previous_notes": "openHiTLS exposes internal BN_Bn2Bin()/BN_Bn2BinFixZero(), but no native-endian export helper and the BN layer is not public.",
       "requirement_type": "public_api_exposure"
     },
@@ -1038,11 +1038,11 @@
       "source_evidence": [
         {
           "symbol": "BN_PrimeCheck",
-          "path": "crypto/bn/src/bn_prime.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_prime.c#L441",
           "line": 441
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_055.md",
+      "validation_batch": "055",
       "previous_notes": "Internal BN_PrimeCheck() exists, but the BN layer is not part of installed public headers and still depends on internal BN_Optimizer and BN_CbCtx.",
       "requirement_type": "public_api_exposure"
     },
@@ -1059,11 +1059,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Zeroize",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L257",
           "line": 257
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_067.md",
+      "validation_batch": "067",
       "previous_notes": "Internal BN_Zeroize() is the closest analogue, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1080,11 +1080,11 @@
       "source_evidence": [
         {
           "symbol": "BN_ClrBit",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L343",
           "line": 343
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_050.md",
+      "validation_batch": "050",
       "previous_notes": "Internal BN_ClrBit() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1101,11 +1101,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Destroy",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L46",
           "line": 46
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_005.md",
+      "validation_batch": "005",
       "previous_notes": "Internal BN_Destroy() also cleanses data before release, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1122,11 +1122,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Cmp",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L33",
           "line": 33
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_039.md",
+      "validation_batch": "039",
       "previous_notes": "Internal BN_Cmp() exists, but crypto/bn/include/crypt_bn.h is not installed from openHiTLS; no public BigNum compare API is exposed.",
       "requirement_type": "public_api_exposure"
     },
@@ -1143,11 +1143,11 @@
       "source_evidence": [
         {
           "symbol": "BN_SwapWithMask",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L945",
           "line": 945
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_063.md",
+      "validation_batch": "063",
       "previous_notes": "Internal BN_SwapWithMask() exists, but the BN layer is not part of installed public headers and the helper contracts differ from OpenSSL BN_consttime_swap().",
       "requirement_type": "public_api_exposure"
     },
@@ -1164,11 +1164,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Copy",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L180",
           "line": 180
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_044.md",
+      "validation_batch": "044",
       "previous_notes": "Internal BN_Copy() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1185,11 +1185,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Dec2Bn",
-          "path": "crypto/bn/src/bn_utils.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_utils.c#L479",
           "line": 479
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_047.md",
+      "validation_batch": "047",
       "previous_notes": "Internal BN_Dec2Bn() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1206,11 +1206,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Div",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L404",
           "line": 404
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_054.md",
+      "validation_batch": "054",
       "previous_notes": "Internal BN_Div() exists, but the BN layer is not part of installed public headers and depends on internal BN_Optimizer instead of public BN_CTX.",
       "requirement_type": "public_api_exposure"
     },
@@ -1227,11 +1227,11 @@
       "source_evidence": [
         {
           "symbol": "BN_DivLimb",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L472",
           "line": 472
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_054.md",
+      "validation_batch": "054",
       "previous_notes": "Internal BN_DivLimb() exists, but the BN layer is not part of installed public headers and uses the internal BN_UINT model.",
       "requirement_type": "public_api_exposure"
     },
@@ -1248,11 +1248,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Dup",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L198",
           "line": 198
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_044.md",
+      "validation_batch": "044",
       "previous_notes": "Internal BN_Dup() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1269,11 +1269,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Destroy",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L46",
           "line": 46
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_005.md",
+      "validation_batch": "005",
       "previous_notes": "Internal BN_Destroy() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1290,11 +1290,11 @@
       "source_evidence": [
         {
           "symbol": "BnMontDec",
-          "path": "crypto/bn/src/bn_mont.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_mont.c#L763",
           "line": 763
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_052.md",
+      "validation_batch": "052",
       "previous_notes": "Internal BnMontDec() exists, but the BN Montgomery layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1311,11 +1311,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Gcd",
-          "path": "crypto/bn/src/bn_gcd.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_gcd.c#L76",
           "line": 76
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_065.md",
+      "validation_batch": "065",
       "previous_notes": "Internal BN_Gcd() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1332,11 +1332,11 @@
       "source_evidence": [
         {
           "symbol": "BN_GenPrime",
-          "path": "crypto/bn/src/bn_prime.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_prime.c#L529",
           "line": 529
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_055.md",
+      "validation_batch": "055",
       "previous_notes": "Internal BN_GenPrime() exists, but the BN layer is not part of installed public headers and still depends on internal BN_Optimizer and BN_CbCtx.",
       "requirement_type": "public_api_exposure"
     },
@@ -1353,11 +1353,11 @@
       "source_evidence": [
         {
           "symbol": "BN_GenPrime",
-          "path": "crypto/bn/src/bn_prime.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_prime.c#L529",
           "line": 529
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_055.md",
+      "validation_batch": "055",
       "previous_notes": "Internal BN_GenPrime() exists, but the BN layer is not part of installed public headers and its parameter contract does not match OpenSSL BN_generate_prime_ex().",
       "requirement_type": "public_api_exposure"
     },
@@ -1374,11 +1374,11 @@
       "source_evidence": [
         {
           "symbol": "BN_GenPrime",
-          "path": "crypto/bn/src/bn_prime.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_prime.c#L529",
           "line": 529
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_055.md",
+      "validation_batch": "055",
       "previous_notes": "Internal BN_GenPrime() exists, but the BN layer is not part of installed public headers and its parameter contract does not match OpenSSL BN_generate_prime_ex2().",
       "requirement_type": "public_api_exposure"
     },
@@ -1395,11 +1395,11 @@
       "source_evidence": [
         {
           "symbol": "BN_IsFlag",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L248",
           "line": 248
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_045.md",
+      "validation_batch": "045",
       "previous_notes": "Internal BN_IsFlag() can answer specific flag checks, but the BN layer is not part of installed public headers and there is no public BN_get_flags()-style masked flag getter.",
       "requirement_type": "public_api_exposure"
     },
@@ -1416,11 +1416,11 @@
       "source_evidence": [
         {
           "symbol": "BN_GetRfcConstPrime",
-          "path": "crypto/bn/src/bn_const.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_const.c#L353",
           "line": 353
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_060.md",
+      "validation_batch": "060",
       "previous_notes": "Internal BN_GetRfcConstPrime() can return the RFC2409 1024-bit group, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1437,11 +1437,11 @@
       "source_evidence": [
         {
           "symbol": "BN_GetRfcConstPrime",
-          "path": "crypto/bn/src/bn_const.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_const.c#L353",
           "line": 353
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_060.md",
+      "validation_batch": "060",
       "previous_notes": "Internal BN_GetRfcConstPrime() can return the RFC3526 1536-bit group, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1458,11 +1458,11 @@
       "source_evidence": [
         {
           "symbol": "BN_GetRfcConstPrime",
-          "path": "crypto/bn/src/bn_const.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_const.c#L353",
           "line": 353
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_060.md",
+      "validation_batch": "060",
       "previous_notes": "Internal BN_GetRfcConstPrime() can return the RFC3526 2048-bit group, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1479,11 +1479,11 @@
       "source_evidence": [
         {
           "symbol": "BN_GetRfcConstPrime",
-          "path": "crypto/bn/src/bn_const.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_const.c#L353",
           "line": 353
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_060.md",
+      "validation_batch": "060",
       "previous_notes": "Internal BN_GetRfcConstPrime() can return the RFC3526 3072-bit group, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1500,11 +1500,11 @@
       "source_evidence": [
         {
           "symbol": "BN_GetRfcConstPrime",
-          "path": "crypto/bn/src/bn_const.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_const.c#L353",
           "line": 353
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_060.md",
+      "validation_batch": "060",
       "previous_notes": "Internal BN_GetRfcConstPrime() can return the RFC3526 4096-bit group, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1521,11 +1521,11 @@
       "source_evidence": [
         {
           "symbol": "BN_GetRfcConstPrime",
-          "path": "crypto/bn/src/bn_const.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_const.c#L353",
           "line": 353
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_061.md",
+      "validation_batch": "061",
       "previous_notes": "Internal BN_GetRfcConstPrime() can return the RFC3526 6144-bit group, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1542,11 +1542,11 @@
       "source_evidence": [
         {
           "symbol": "BN_GetRfcConstPrime",
-          "path": "crypto/bn/src/bn_const.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_const.c#L353",
           "line": 353
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_061.md",
+      "validation_batch": "061",
       "previous_notes": "Internal BN_GetRfcConstPrime() can return the RFC3526 8192-bit group, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1563,11 +1563,11 @@
       "source_evidence": [
         {
           "symbol": "BN_GetLimb",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L297",
           "line": 297
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_044.md",
+      "validation_batch": "044",
       "previous_notes": "Internal BN_GetLimb() exists, but the BN layer is not part of installed public headers and returns the internal BN_UINT model.",
       "requirement_type": "public_api_exposure"
     },
@@ -1584,11 +1584,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Hex2Bn",
-          "path": "crypto/bn/src/bn_utils.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_utils.c#L351",
           "line": 351
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_047.md",
+      "validation_batch": "047",
       "previous_notes": "Internal BN_Hex2Bn() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1605,11 +1605,11 @@
       "source_evidence": [
         {
           "symbol": "BN_GetBit",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L310",
           "line": 310
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_063.md",
+      "validation_batch": "063",
       "previous_notes": "Internal BN_GetBit() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1626,11 +1626,11 @@
       "source_evidence": [
         {
           "symbol": "BN_IsNegative",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L230",
           "line": 230
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_045.md",
+      "validation_batch": "045",
       "previous_notes": "Internal BN_IsNegative() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1647,11 +1647,11 @@
       "source_evidence": [
         {
           "symbol": "BN_IsOdd",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L239",
           "line": 239
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_063.md",
+      "validation_batch": "063",
       "previous_notes": "Internal BN_IsOdd() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1668,11 +1668,11 @@
       "source_evidence": [
         {
           "symbol": "BN_IsOne",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L221",
           "line": 221
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_045.md",
+      "validation_batch": "045",
       "previous_notes": "Internal BN_IsOne() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1689,11 +1689,11 @@
       "source_evidence": [
         {
           "symbol": "BN_PrimeCheck",
-          "path": "crypto/bn/src/bn_prime.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_prime.c#L441",
           "line": 441
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_055.md",
+      "validation_batch": "055",
       "previous_notes": "Internal BN_PrimeCheck() exists, but the BN layer is not part of installed public headers and its parameter contract does not match deprecated OpenSSL BN_is_prime().",
       "requirement_type": "public_api_exposure"
     },
@@ -1710,11 +1710,11 @@
       "source_evidence": [
         {
           "symbol": "BN_PrimeCheck",
-          "path": "crypto/bn/src/bn_prime.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_prime.c#L441",
           "line": 441
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_055.md",
+      "validation_batch": "055",
       "previous_notes": "Internal BN_PrimeCheck() exists, but the BN layer is not part of installed public headers and still depends on internal BN_Optimizer and BN_CbCtx.",
       "requirement_type": "public_api_exposure"
     },
@@ -1731,11 +1731,11 @@
       "source_evidence": [
         {
           "symbol": "BN_PrimeCheck",
-          "path": "crypto/bn/src/bn_prime.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_prime.c#L441",
           "line": 441
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_066.md",
+      "validation_batch": "066",
       "previous_notes": "Internal BN_PrimeCheck() exists, but the BN layer is not part of installed public headers and there is no fasttest-specific public helper.",
       "requirement_type": "public_api_exposure"
     },
@@ -1752,11 +1752,11 @@
       "source_evidence": [
         {
           "symbol": "BN_PrimeCheck",
-          "path": "crypto/bn/src/bn_prime.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_prime.c#L441",
           "line": 441
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_066.md",
+      "validation_batch": "066",
       "previous_notes": "Internal BN_PrimeCheck() exists, but the BN layer is not part of installed public headers and there is no fasttest-specific public helper.",
       "requirement_type": "public_api_exposure"
     },
@@ -1773,11 +1773,11 @@
       "source_evidence": [
         {
           "symbol": "BN_IsLimb",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L270",
           "line": 270
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_063.md",
+      "validation_batch": "063",
       "previous_notes": "Internal BN_IsLimb() is the closest analogue, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1794,11 +1794,11 @@
       "source_evidence": [
         {
           "symbol": "BN_IsZero",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L212",
           "line": 212
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_045.md",
+      "validation_batch": "045",
       "previous_notes": "Internal BN_IsZero() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1815,11 +1815,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Bin2Bn",
-          "path": "crypto/bn/src/bn_utils.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_utils.c#L27",
           "line": 27
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_047.md",
+      "validation_batch": "047",
       "previous_notes": "No matching little-endian parse helper is exposed in openHiTLS BN APIs; only internal big-endian BN_Bin2Bn() is provided.",
       "requirement_type": "public_api_exposure"
     },
@@ -1836,11 +1836,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Lshift",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L899",
           "line": 899
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_050.md",
+      "validation_batch": "050",
       "previous_notes": "Internal BN_Lshift() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1857,11 +1857,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Lshift",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L899",
           "line": 899
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_050.md",
+      "validation_batch": "050",
       "previous_notes": "Internal BN_Lshift() can approximate a 1-bit shift via n=1, but the BN layer is not part of installed public headers and there is no dedicated BN_lshift1()-style public helper.",
       "requirement_type": "public_api_exposure"
     },
@@ -1878,11 +1878,11 @@
       "source_evidence": [
         {
           "symbol": "BN_MaskBit",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L364",
           "line": 364
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_065.md",
+      "validation_batch": "065",
       "previous_notes": "Internal BN_MaskBit() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1899,11 +1899,11 @@
       "source_evidence": [
         {
           "symbol": "BN_ModAdd",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L655",
           "line": 655
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_064.md",
+      "validation_batch": "064",
       "previous_notes": "Internal BN_ModAdd() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -1920,11 +1920,11 @@
       "source_evidence": [
         {
           "symbol": "BN_ModAddQuick",
-          "path": "crypto/bn/src/bn_nistmod.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_nistmod.c#L852",
           "line": 852
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_064.md",
+      "validation_batch": "064",
       "previous_notes": "Internal BN_ModAddQuick() exists only in the optimized NIST/ECC path, but the BN layer is not public and the contract is narrower than OpenSSL BN_mod_add_quick().",
       "requirement_type": "public_api_exposure"
     },
@@ -1941,11 +1941,11 @@
       "source_evidence": [
         {
           "symbol": "BN_ModExp",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L812",
           "line": 812
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_039.md",
+      "validation_batch": "039",
       "previous_notes": "Internal BN_ModExp() exists, but crypto/bn/include/crypt_bn.h is not installed from openHiTLS; no public modular-exponent BigNum API is exposed.",
       "requirement_type": "public_api_exposure"
     },
@@ -1962,11 +1962,11 @@
       "source_evidence": [
         {
           "symbol": "BN_MontExpMul",
-          "path": "crypto/bn/src/bn_mont.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_mont.c#L661",
           "line": 661
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_053.md",
+      "validation_batch": "053",
       "previous_notes": "Internal BN_MontExpMul() is the closest analogue, but the BN Montgomery layer is not part of installed public headers and the helper stays internal.",
       "requirement_type": "public_api_exposure"
     },
@@ -1983,11 +1983,11 @@
       "source_evidence": [
         {
           "symbol": "BN_MontExp",
-          "path": "crypto/bn/src/bn_mont.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_mont.c#L289",
           "line": 289
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_052.md",
+      "validation_batch": "052",
       "previous_notes": "Internal BN_MontExp() exists, but the BN Montgomery layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -2005,16 +2005,16 @@
       "source_evidence": [
         {
           "symbol": "BN_MontExp",
-          "path": "crypto/bn/src/bn_mont.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_mont.c#L289",
           "line": 289
         },
         {
           "symbol": "BN_SetFlag",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L166",
           "line": 166
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_052.md",
+      "validation_batch": "052",
       "previous_notes": "Internal BN_MontExpConsttime() exists, but the BN Montgomery layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -2032,16 +2032,16 @@
       "source_evidence": [
         {
           "symbol": "BN_MontExp",
-          "path": "crypto/bn/src/bn_mont.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_mont.c#L289",
           "line": 289
         },
         {
           "symbol": "BN_SetFlag",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L166",
           "line": 166
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_053.md",
+      "validation_batch": "053",
       "previous_notes": "Internal BN_MontExpMul() is the closest analogue, but it is not public and does not match OpenSSL x2 semantics across two potentially different moduli.",
       "requirement_type": "public_api_exposure"
     },
@@ -2058,11 +2058,11 @@
       "source_evidence": [
         {
           "symbol": "BN_MontExp",
-          "path": "crypto/bn/src/bn_mont.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_mont.c#L289",
           "line": 289
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_053.md",
+      "validation_batch": "053",
       "previous_notes": "openHiTLS exposes internal BN_MontExp(), but no word-base Montgomery exponentiation helper; the BN Montgomery layer is not public.",
       "requirement_type": "public_api_exposure"
     },
@@ -2079,11 +2079,11 @@
       "source_evidence": [
         {
           "symbol": "BN_ModExp",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L812",
           "line": 812
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_064.md",
+      "validation_batch": "064",
       "previous_notes": "Internal BN_ModExp() exists, but the BN layer is not public and there is no separate simple-mod-exp helper analogous to BN_mod_exp_simple().",
       "requirement_type": "public_api_exposure"
     },
@@ -2100,11 +2100,11 @@
       "source_evidence": [
         {
           "symbol": "BN_ModInv",
-          "path": "crypto/bn/src/bn_gcd.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_gcd.c#L215",
           "line": 215
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_064.md",
+      "validation_batch": "064",
       "previous_notes": "Internal BN_ModInv() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -2122,16 +2122,16 @@
       "source_evidence": [
         {
           "symbol": "BN_Lshift",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L899",
           "line": 899
         },
         {
           "symbol": "BN_Mod",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L528",
           "line": 528
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_064.md",
+      "validation_batch": "064",
       "previous_notes": "No dedicated BN_mod_lshift() helper is exposed in openHiTLS BN sources; only internal BN_Lshift() + BN_Mod() building blocks exist behind the non-public BN layer.",
       "requirement_type": "public_api_exposure"
     },
@@ -2149,16 +2149,16 @@
       "source_evidence": [
         {
           "symbol": "BN_Lshift",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L899",
           "line": 899
         },
         {
           "symbol": "BN_Mod",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L528",
           "line": 528
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_064.md",
+      "validation_batch": "064",
       "previous_notes": "No dedicated BN_mod_lshift1() helper is exposed in openHiTLS BN sources; only internal BN_Lshift() + BN_Mod() building blocks exist behind the non-public BN layer.",
       "requirement_type": "public_api_exposure"
     },
@@ -2176,16 +2176,16 @@
       "source_evidence": [
         {
           "symbol": "BN_Lshift",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L899",
           "line": 899
         },
         {
           "symbol": "BN_Mod",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L528",
           "line": 528
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_064.md",
+      "validation_batch": "064",
       "previous_notes": "No dedicated BN_mod_lshift1_quick() helper is exposed in openHiTLS BN sources; only internal BN_Lshift() + BN_Mod() building blocks exist behind the non-public BN layer.",
       "requirement_type": "public_api_exposure"
     },
@@ -2203,16 +2203,16 @@
       "source_evidence": [
         {
           "symbol": "BN_Lshift",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L899",
           "line": 899
         },
         {
           "symbol": "BN_Mod",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L528",
           "line": 528
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_064.md",
+      "validation_batch": "064",
       "previous_notes": "No dedicated BN_mod_lshift_quick() helper is exposed in openHiTLS BN sources; only internal BN_Lshift() + BN_Mod() building blocks exist behind the non-public BN layer.",
       "requirement_type": "public_api_exposure"
     },
@@ -2229,11 +2229,11 @@
       "source_evidence": [
         {
           "symbol": "BN_ModMul",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L684",
           "line": 684
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_064.md",
+      "validation_batch": "064",
       "previous_notes": "Internal BN_ModMul() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -2250,11 +2250,11 @@
       "source_evidence": [
         {
           "symbol": "MontMulCore",
-          "path": "crypto/bn/src/bn_mont.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_mont.c#L709",
           "line": 709
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_052.md",
+      "validation_batch": "052",
       "previous_notes": "Internal MontMulCore() exists, but the BN Montgomery layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -2271,11 +2271,11 @@
       "source_evidence": [
         {
           "symbol": "BN_ModSqr",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L712",
           "line": 712
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_064.md",
+      "validation_batch": "064",
       "previous_notes": "Internal BN_ModSqr() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -2292,11 +2292,11 @@
       "source_evidence": [
         {
           "symbol": "BN_ModSqrt",
-          "path": "crypto/bn/src/bn_sqrt.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_sqrt.c#L297",
           "line": 297
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_067.md",
+      "validation_batch": "067",
       "previous_notes": "Internal BN_ModSqrt() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -2313,11 +2313,11 @@
       "source_evidence": [
         {
           "symbol": "BN_ModSub",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L626",
           "line": 626
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_064.md",
+      "validation_batch": "064",
       "previous_notes": "Internal BN_ModSub() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -2334,11 +2334,11 @@
       "source_evidence": [
         {
           "symbol": "BN_ModSubQuick",
-          "path": "crypto/bn/src/bn_nistmod.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_nistmod.c#L871",
           "line": 871
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_064.md",
+      "validation_batch": "064",
       "previous_notes": "Internal BN_ModSubQuick() exists only in the optimized NIST/ECC path, but the BN layer is not public and the contract is narrower than OpenSSL BN_mod_sub_quick().",
       "requirement_type": "public_api_exposure"
     },
@@ -2355,11 +2355,11 @@
       "source_evidence": [
         {
           "symbol": "BN_ModLimb",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L579",
           "line": 579
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_054.md",
+      "validation_batch": "054",
       "previous_notes": "Internal BN_ModLimb() exists, but the BN layer is not part of installed public headers and uses the internal BN_UINT model.",
       "requirement_type": "public_api_exposure"
     },
@@ -2376,11 +2376,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Mul",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L219",
           "line": 219
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_049.md",
+      "validation_batch": "049",
       "previous_notes": "Internal BN_Mul() exists, but the BN layer is not part of installed public headers and depends on internal BN_Optimizer instead of OpenSSL BN_CTX.",
       "requirement_type": "public_api_exposure"
     },
@@ -2397,11 +2397,11 @@
       "source_evidence": [
         {
           "symbol": "BN_MulLimb",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L280",
           "line": 280
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_049.md",
+      "validation_batch": "049",
       "previous_notes": "Internal BN_MulLimb() exists, but the BN layer is not part of installed public headers and uses the internal BN_UINT model.",
       "requirement_type": "public_api_exposure"
     },
@@ -2418,11 +2418,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Create",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L26",
           "line": 26
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_005.md",
+      "validation_batch": "005",
       "previous_notes": "Internal BN_Create(bits) exists, but the BN layer is not part of installed public headers and requires explicit size allocation unlike BN_new().",
       "requirement_type": "public_api_exposure"
     },
@@ -2439,11 +2439,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Mod",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L528",
           "line": 528
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_067.md",
+      "validation_batch": "067",
       "previous_notes": "OpenHiTLS has internal NIST reduction helpers, but no public BN_nist_mod_* family and no one-to-one analogue for 192 outside the non-public BN layer.",
       "requirement_type": "public_api_exposure"
     },
@@ -2461,16 +2461,16 @@
       "source_evidence": [
         {
           "symbol": "ModNistP224",
-          "path": "crypto/bn/src/bn_nistmod.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_nistmod.c#L577",
           "line": 577
         },
         {
           "symbol": "BN_Mod",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L528",
           "line": 528
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_067.md",
+      "validation_batch": "067",
       "previous_notes": "OpenHiTLS has internal NIST reduction helpers, but no public BN_nist_mod_* family; the closest path stays in non-public BN internals.",
       "requirement_type": "public_api_exposure"
     },
@@ -2488,16 +2488,16 @@
       "source_evidence": [
         {
           "symbol": "ModNistP256",
-          "path": "crypto/bn/src/bn_nistmod.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_nistmod.c#L481",
           "line": 481
         },
         {
           "symbol": "BN_Mod",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L528",
           "line": 528
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_067.md",
+      "validation_batch": "067",
       "previous_notes": "OpenHiTLS has internal NIST reduction helpers, but no public BN_nist_mod_* family; the closest path stays in non-public BN internals.",
       "requirement_type": "public_api_exposure"
     },
@@ -2515,16 +2515,16 @@
       "source_evidence": [
         {
           "symbol": "ModNistP384",
-          "path": "crypto/bn/src/bn_nistmod.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_nistmod.c#L313",
           "line": 313
         },
         {
           "symbol": "BN_Mod",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L528",
           "line": 528
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_067.md",
+      "validation_batch": "067",
       "previous_notes": "OpenHiTLS has internal NIST reduction helpers, but no public BN_nist_mod_* family; the closest path stays in non-public BN internals.",
       "requirement_type": "public_api_exposure"
     },
@@ -2542,16 +2542,16 @@
       "source_evidence": [
         {
           "symbol": "ModNistP521",
-          "path": "crypto/bn/src/bn_nistmod.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_nistmod.c#L354",
           "line": 354
         },
         {
           "symbol": "BN_Mod",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L528",
           "line": 528
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_067.md",
+      "validation_batch": "067",
       "previous_notes": "OpenHiTLS has internal NIST reduction helpers, but no public BN_nist_mod_* family; the closest path stays in non-public BN internals.",
       "requirement_type": "public_api_exposure"
     },
@@ -2568,11 +2568,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Mod",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L528",
           "line": 528
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_054.md",
+      "validation_batch": "054",
       "previous_notes": "Internal BN_Mod() exists, but the BN layer is not part of installed public headers and there is no separate nnmod-specific public helper.",
       "requirement_type": "public_api_exposure"
     },
@@ -2589,11 +2589,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Bits",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L389",
           "line": 389
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_039.md",
+      "validation_batch": "039",
       "previous_notes": "Internal BN_Bits() exists, but crypto/bn/include/crypt_bn.h is not installed from openHiTLS; no public bit-length BigNum API is exposed.",
       "requirement_type": "public_api_exposure"
     },
@@ -2610,11 +2610,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Bytes",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L398",
           "line": 398
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_005.md",
+      "validation_batch": "005",
       "previous_notes": "Internal BN_Bytes() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -2631,11 +2631,11 @@
       "source_evidence": [
         {
           "symbol": "BN_SetLimb",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L279",
           "line": 279
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_266.md",
+      "validation_batch": "266",
       "previous_notes": "Current openHiTLS installed public headers do not expose a BIGNUM API family.",
       "requirement_type": "public_api_exposure"
     },
@@ -2652,11 +2652,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Bn2Hex",
-          "path": "crypto/bn/src/bn_utils.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_utils.c#L399",
           "line": 399
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_048.md",
+      "validation_batch": "048",
       "previous_notes": "openHiTLS has public UIO write APIs, but no public BN object formatter analogous to BN_print(). Internal BN_Bn2Hex() alone is not sufficient because the BN layer is not public.",
       "requirement_type": "public_api_exposure"
     },
@@ -2673,11 +2673,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Bn2Hex",
-          "path": "crypto/bn/src/bn_utils.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_utils.c#L399",
           "line": 399
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_048.md",
+      "validation_batch": "048",
       "previous_notes": "openHiTLS has FILE-backed UIO support, but no public BN object formatter analogous to BN_print_fp(). Internal BN_Bn2Hex() alone is not sufficient because the BN layer is not public.",
       "requirement_type": "public_api_exposure"
     },
@@ -2695,16 +2695,16 @@
       "source_evidence": [
         {
           "symbol": "BN_Rand",
-          "path": "crypto/bn/src/bn_rand.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_rand.c#L79",
           "line": 79
         },
         {
           "symbol": "BN_RandEx",
-          "path": "crypto/bn/src/bn_rand.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_rand.c#L84",
           "line": 84
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_046.md",
+      "validation_batch": "046",
       "previous_notes": "Internal BN_Rand()/BN_RandEx() exist, but the BN layer is not part of installed public headers and openHiTLS does not expose OpenSSL-style private/public BN RNG separation.",
       "requirement_type": "public_api_exposure"
     },
@@ -2721,11 +2721,11 @@
       "source_evidence": [
         {
           "symbol": "BN_RandEx",
-          "path": "crypto/bn/src/bn_rand.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_rand.c#L84",
           "line": 84
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_046.md",
+      "validation_batch": "046",
       "previous_notes": "Internal BN_RandEx() exists, but the BN layer is not part of installed public headers and openHiTLS does not expose OpenSSL-style private/public BN RNG separation or strength semantics.",
       "requirement_type": "public_api_exposure"
     },
@@ -2743,16 +2743,16 @@
       "source_evidence": [
         {
           "symbol": "BN_RandRange",
-          "path": "crypto/bn/src/bn_rand.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_rand.c#L142",
           "line": 142
         },
         {
           "symbol": "BN_RandRangeEx",
-          "path": "crypto/bn/src/bn_rand.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_rand.c#L147",
           "line": 147
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_066.md",
+      "validation_batch": "066",
       "previous_notes": "Internal BN_RandRange()/BN_RandRangeEx() exist, but the BN layer is not public and there is no OpenSSL-style private/public BN RNG separation.",
       "requirement_type": "public_api_exposure"
     },
@@ -2769,11 +2769,11 @@
       "source_evidence": [
         {
           "symbol": "BN_RandRangeEx",
-          "path": "crypto/bn/src/bn_rand.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_rand.c#L147",
           "line": 147
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_066.md",
+      "validation_batch": "066",
       "previous_notes": "Internal BN_RandRangeEx() exists, but the BN layer is not public and there is no OpenSSL-style private/public BN RNG separation or strength contract.",
       "requirement_type": "public_api_exposure"
     },
@@ -2790,11 +2790,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Rand",
-          "path": "crypto/bn/src/bn_rand.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_rand.c#L79",
           "line": 79
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_046.md",
+      "validation_batch": "046",
       "previous_notes": "Internal BN_Rand() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -2811,11 +2811,11 @@
       "source_evidence": [
         {
           "symbol": "BN_RandEx",
-          "path": "crypto/bn/src/bn_rand.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_rand.c#L84",
           "line": 84
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_046.md",
+      "validation_batch": "046",
       "previous_notes": "Internal BN_RandEx() exists, but the BN layer is not part of installed public headers and OpenSSL strength semantics are not exposed at the BN API level.",
       "requirement_type": "public_api_exposure"
     },
@@ -2832,11 +2832,11 @@
       "source_evidence": [
         {
           "symbol": "BN_RandRange",
-          "path": "crypto/bn/src/bn_rand.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_rand.c#L142",
           "line": 142
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_046.md",
+      "validation_batch": "046",
       "previous_notes": "Internal BN_RandRange() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -2853,11 +2853,11 @@
       "source_evidence": [
         {
           "symbol": "BN_RandRangeEx",
-          "path": "crypto/bn/src/bn_rand.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_rand.c#L147",
           "line": 147
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_046.md",
+      "validation_batch": "046",
       "previous_notes": "Internal BN_RandRangeEx() exists, but the BN layer is not part of installed public headers and OpenSSL strength semantics are not exposed at the BN API level.",
       "requirement_type": "public_api_exposure"
     },
@@ -2874,11 +2874,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Rshift",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L876",
           "line": 876
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_050.md",
+      "validation_batch": "050",
       "previous_notes": "Internal BN_Rshift() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -2895,11 +2895,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Rshift",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L876",
           "line": 876
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_050.md",
+      "validation_batch": "050",
       "previous_notes": "Internal BN_Rshift() can approximate a 1-bit shift via n=1, but the BN layer is not part of installed public headers and there is no dedicated BN_rshift1()-style public helper.",
       "requirement_type": "public_api_exposure"
     },
@@ -2916,11 +2916,11 @@
       "source_evidence": [
         {
           "symbol": "BN_SecBits",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L432",
           "line": 432
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_062.md",
+      "validation_batch": "062",
       "previous_notes": "Internal BN_SecBits() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -2937,11 +2937,11 @@
       "source_evidence": [
         {
           "symbol": "BN_SetBit",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L324",
           "line": 324
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_050.md",
+      "validation_batch": "050",
       "previous_notes": "Internal BN_SetBit() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -2958,11 +2958,11 @@
       "source_evidence": [
         {
           "symbol": "BN_SetFlag",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L166",
           "line": 166
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_045.md",
+      "validation_batch": "045",
       "previous_notes": "Internal BN_SetFlag() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -2979,11 +2979,11 @@
       "source_evidence": [
         {
           "symbol": "BN_SetSign",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L139",
           "line": 139
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_045.md",
+      "validation_batch": "045",
       "previous_notes": "openHiTLS mutates the sign field internally, but exposes no public BN_set_negative()-style helper on BigNum objects.",
       "requirement_type": "public_api_exposure"
     },
@@ -3000,11 +3000,11 @@
       "source_evidence": [
         {
           "symbol": "BN_SetLimb",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L279",
           "line": 279
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_005.md",
+      "validation_batch": "005",
       "previous_notes": "Internal BN_SetLimb() exists, but the BN layer is not part of installed public headers and uses the internal BN_UINT model.",
       "requirement_type": "public_api_exposure"
     },
@@ -3021,11 +3021,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Sqr",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L312",
           "line": 312
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_065.md",
+      "validation_batch": "065",
       "previous_notes": "Internal BN_Sqr() exists, but the BN layer is not part of installed public headers and depends on internal BN_Optimizer instead of public BN_CTX.",
       "requirement_type": "public_api_exposure"
     },
@@ -3042,11 +3042,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Sub",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L127",
           "line": 127
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_049.md",
+      "validation_batch": "049",
       "previous_notes": "Internal BN_Sub() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -3063,11 +3063,11 @@
       "source_evidence": [
         {
           "symbol": "BN_SubLimb",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L149",
           "line": 149
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_049.md",
+      "validation_batch": "049",
       "previous_notes": "Internal BN_SubLimb() exists, but the BN layer is not part of installed public headers and uses the internal BN_UINT model.",
       "requirement_type": "public_api_exposure"
     },
@@ -3084,11 +3084,11 @@
       "source_evidence": [
         {
           "symbol": "BnMontEnc",
-          "path": "crypto/bn/src/bn_mont.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_mont.c#L754",
           "line": 754
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_052.md",
+      "validation_batch": "052",
       "previous_notes": "Internal BnMontEnc() exists, but the BN Montgomery layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -3105,11 +3105,11 @@
       "source_evidence": [
         {
           "symbol": "UAdd",
-          "path": "crypto/bn/src/bn_ucal.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_ucal.c#L70",
           "line": 70
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_065.md",
+      "validation_batch": "065",
       "previous_notes": "Internal UAdd() exists, but it lives in private bn_ucal helpers and is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -3126,11 +3126,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Cmp",
-          "path": "crypto/bn/src/bn_operation.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_operation.c#L33",
           "line": 33
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_063.md",
+      "validation_batch": "063",
       "previous_notes": "Internal BN_Cmp() is the closest analogue, but the BN layer is not part of installed public headers and there is no separate unsigned-compare helper.",
       "requirement_type": "public_api_exposure"
     },
@@ -3147,11 +3147,11 @@
       "source_evidence": [
         {
           "symbol": "USub",
-          "path": "crypto/bn/src/bn_ucal.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_ucal.c#L24",
           "line": 24
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_065.md",
+      "validation_batch": "065",
       "previous_notes": "Internal USub() exists, but it lives in private bn_ucal helpers and is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -3168,11 +3168,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Zeroize",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L257",
           "line": 257
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_266.md",
+      "validation_batch": "266",
       "previous_notes": "Current openHiTLS installed public headers do not expose a BIGNUM API family.",
       "requirement_type": "public_api_exposure"
     },
@@ -3189,11 +3189,11 @@
       "source_evidence": [
         {
           "symbol": "BN_Zeroize",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L257",
           "line": 257
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_065.md",
+      "validation_batch": "065",
       "previous_notes": "Internal BN_Zeroize() exists, but the BN layer is not part of installed public headers.",
       "requirement_type": "public_api_exposure"
     },
@@ -3210,11 +3210,11 @@
       "source_evidence": [
         {
           "symbol": "BSL_SAL_AtomicAdd",
-          "path": "bsl/sal/src/sal_atomic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/sal/src/sal_atomic.c#L20",
           "line": 20
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_247.md",
+      "validation_batch": "247",
       "previous_notes": "No public generic atomic helper surface in openHiTLS installed headers; internal SAL atomic helpers are not part of the public API.",
       "requirement_type": "public_api_exposure"
     },
@@ -3232,11 +3232,11 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DES_SetKeyOddParity",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L689",
           "line": 689
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_071.md",
+      "validation_batch": "071",
       "previous_notes": "openHiTLS has no public DES/3DES cipher IDs or cipher contexts; CRYPT_CTRL_DES_NOKEYCHECK alone does not provide a usable DES API surface."
     },
     "DES_decrypt3": {
@@ -3254,16 +3254,16 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_TDES_Encrypt",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L778",
           "line": 778
         },
         {
           "symbol": "CRYPT_TDES_Decrypt",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L817",
           "line": 817
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_071.md",
+      "validation_batch": "071",
       "previous_notes": "openHiTLS has no public DES/3DES cipher IDs or cipher contexts; CRYPT_CTRL_DES_NOKEYCHECK alone does not provide a usable DES API surface."
     },
     "DES_ecb3_encrypt": {
@@ -3281,16 +3281,16 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_TDES_Encrypt",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L778",
           "line": 778
         },
         {
           "symbol": "CRYPT_TDES_Decrypt",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L817",
           "line": 817
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_071.md",
+      "validation_batch": "071",
       "previous_notes": "openHiTLS has no public DES/3DES cipher IDs or cipher contexts; CRYPT_CTRL_DES_NOKEYCHECK alone does not provide a usable DES API surface."
     },
     "DES_ecb_encrypt": {
@@ -3308,16 +3308,16 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DES_Encrypt",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L702",
           "line": 702
         },
         {
           "symbol": "CRYPT_DES_Decrypt",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L739",
           "line": 739
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_069.md",
+      "validation_batch": "069",
       "previous_notes": "DES/3DES is not supported in openHiTLS; no DES cipher IDs appear in CRYPT_CIPHER_AlgId and no DES crypto directory is present."
     },
     "DES_encrypt1": {
@@ -3335,16 +3335,16 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DES_Encrypt",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L702",
           "line": 702
         },
         {
           "symbol": "CRYPT_DES_Decrypt",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L739",
           "line": 739
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_071.md",
+      "validation_batch": "071",
       "previous_notes": "openHiTLS has no public DES/3DES cipher IDs or cipher contexts; CRYPT_CTRL_DES_NOKEYCHECK alone does not provide a usable DES API surface."
     },
     "DES_encrypt3": {
@@ -3362,16 +3362,16 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_TDES_Encrypt",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L778",
           "line": 778
         },
         {
           "symbol": "CRYPT_TDES_Decrypt",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L817",
           "line": 817
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_071.md",
+      "validation_batch": "071",
       "previous_notes": "openHiTLS has no public DES/3DES cipher IDs or cipher contexts; CRYPT_CTRL_DES_NOKEYCHECK alone does not provide a usable DES API surface."
     },
     "DES_is_weak_key": {
@@ -3388,11 +3388,11 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DES_CheckWeakKey",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L642",
           "line": 642
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_072.md",
+      "validation_batch": "072",
       "previous_notes": "openHiTLS has no public DES/3DES cipher IDs or cipher contexts; CRYPT_CTRL_DES_NOKEYCHECK alone does not provide a usable DES API surface."
     },
     "DES_key_sched": {
@@ -3412,26 +3412,26 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DES_SetCryptKey",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L577",
           "line": 577
         },
         {
           "symbol": "CRYPT_DES_KeyValidityCheck",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L679",
           "line": 679
         },
         {
           "symbol": "CRYPT_DES_SetKeyOddParity",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L689",
           "line": 689
         },
         {
           "symbol": "CRYPT_DES_CheckWeakKey",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L642",
           "line": 642
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_072.md",
+      "validation_batch": "072",
       "previous_notes": "openHiTLS has no public DES/3DES cipher IDs or cipher contexts; CRYPT_CTRL_DES_NOKEYCHECK alone does not provide a usable DES API surface."
     },
     "DES_set_key": {
@@ -3451,26 +3451,26 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DES_SetCryptKey",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L577",
           "line": 577
         },
         {
           "symbol": "CRYPT_DES_KeyValidityCheck",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L679",
           "line": 679
         },
         {
           "symbol": "CRYPT_DES_SetKeyOddParity",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L689",
           "line": 689
         },
         {
           "symbol": "CRYPT_DES_CheckWeakKey",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L642",
           "line": 642
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_072.md",
+      "validation_batch": "072",
       "previous_notes": "openHiTLS has no public DES/3DES cipher IDs or cipher contexts; CRYPT_CTRL_DES_NOKEYCHECK alone does not provide a usable DES API surface."
     },
     "DES_set_key_checked": {
@@ -3490,26 +3490,26 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DES_SetCryptKey",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L577",
           "line": 577
         },
         {
           "symbol": "CRYPT_DES_KeyValidityCheck",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L679",
           "line": 679
         },
         {
           "symbol": "CRYPT_DES_SetKeyOddParity",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L689",
           "line": 689
         },
         {
           "symbol": "CRYPT_DES_CheckWeakKey",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L642",
           "line": 642
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_072.md",
+      "validation_batch": "072",
       "previous_notes": "openHiTLS has no public DES/3DES cipher IDs or cipher contexts; CRYPT_CTRL_DES_NOKEYCHECK alone does not provide a usable DES API surface."
     },
     "DES_set_key_unchecked": {
@@ -3527,16 +3527,16 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DES_Ctrl",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L886",
           "line": 886
         },
         {
           "symbol": "CRYPT_DES_SetCryptKey",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L577",
           "line": 577
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_069.md",
+      "validation_batch": "069",
       "previous_notes": "DES/3DES is not supported in openHiTLS; no DES cipher IDs appear in CRYPT_CIPHER_AlgId and no DES crypto directory is present."
     },
     "DES_set_odd_parity": {
@@ -3553,11 +3553,11 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DES_SetKeyOddParity",
-          "path": "crypto/tdes/src/crypt_tdes.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/tdes/src/crypt_tdes.c#L689",
           "line": 689
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_069.md",
+      "validation_batch": "069",
       "previous_notes": "DES/3DES is not supported in openHiTLS; no DES cipher IDs appear in CRYPT_CIPHER_AlgId and no DES crypto directory is present."
     },
     "DSA_bits": {
@@ -3573,11 +3573,11 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DSA_GetBits",
-          "path": "crypto/dsa/src/dsa_core.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/dsa/src/dsa_core.c#L356",
           "line": 356
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public key-print helper in openHiTLS install. CRYPT_EAL_PrintPubkey / CRYPT_EAL_PrintPrikey live in crypto/codecskey/src/crypt_codecskey_print.c and are not exposed through include/crypto/; the related CRYPT_EAL_GetRsaPssPara is also internal.",
       "requirement_type": "public_api_exposure"
     },
@@ -3594,11 +3594,11 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DSA_FreeCtx",
-          "path": "crypto/dsa/src/dsa_core.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/dsa/src/dsa_core.c#L157",
           "line": 157
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public key-print helper in openHiTLS install. CRYPT_EAL_PrintPubkey / CRYPT_EAL_PrintPrikey live in crypto/codecskey/src/crypt_codecskey_print.c and are not exposed through include/crypto/; the related CRYPT_EAL_GetRsaPssPara is also internal.",
       "requirement_type": "public_api_exposure"
     },
@@ -3615,11 +3615,11 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DSA_Gen",
-          "path": "crypto/dsa/src/dsa_core.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/dsa/src/dsa_core.c#L752",
           "line": 752
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public key-print helper in openHiTLS install. CRYPT_EAL_PrintPubkey / CRYPT_EAL_PrintPrikey live in crypto/codecskey/src/crypt_codecskey_print.c and are not exposed through include/crypto/; the related CRYPT_EAL_GetRsaPssPara is also internal.",
       "requirement_type": "public_api_exposure"
     },
@@ -3637,16 +3637,16 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DSA_Ctrl",
-          "path": "crypto/dsa/src/dsa_core.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/dsa/src/dsa_core.c#L1628",
           "line": 1628
         },
         {
           "symbol": "CryptDsaFips1864GenParams",
-          "path": "crypto/dsa/src/dsa_core.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/dsa/src/dsa_core.c#L1568",
           "line": 1568
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public key-print helper in openHiTLS install. CRYPT_EAL_PrintPubkey / CRYPT_EAL_PrintPrikey live in crypto/codecskey/src/crypt_codecskey_print.c and are not exposed through include/crypto/; the related CRYPT_EAL_GetRsaPssPara is also internal.",
       "requirement_type": "public_api_exposure"
     },
@@ -3663,11 +3663,11 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DSA_GetPara",
-          "path": "crypto/dsa/src/dsa_core.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/dsa/src/dsa_core.c#L296",
           "line": 296
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public key-print helper in openHiTLS install. CRYPT_EAL_PrintPubkey / CRYPT_EAL_PrintPrikey live in crypto/codecskey/src/crypt_codecskey_print.c and are not exposed through include/crypto/; the related CRYPT_EAL_GetRsaPssPara is also internal.",
       "requirement_type": "public_api_exposure"
     },
@@ -3685,16 +3685,16 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DSA_GetPrvKey",
-          "path": "crypto/dsa/src/dsa_core.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/dsa/src/dsa_core.c#L482",
           "line": 482
         },
         {
           "symbol": "CRYPT_DSA_GetPubKey",
-          "path": "crypto/dsa/src/dsa_core.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/dsa/src/dsa_core.c#L503",
           "line": 503
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public key-print helper in openHiTLS install. CRYPT_EAL_PrintPubkey / CRYPT_EAL_PrintPrikey live in crypto/codecskey/src/crypt_codecskey_print.c and are not exposed through include/crypto/; the related CRYPT_EAL_GetRsaPssPara is also internal.",
       "requirement_type": "public_api_exposure"
     },
@@ -3711,11 +3711,11 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DSA_GetPara",
-          "path": "crypto/dsa/src/dsa_core.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/dsa/src/dsa_core.c#L296",
           "line": 296
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public key-print helper in openHiTLS install. CRYPT_EAL_PrintPubkey / CRYPT_EAL_PrintPrikey live in crypto/codecskey/src/crypt_codecskey_print.c and are not exposed through include/crypto/; the related CRYPT_EAL_GetRsaPssPara is also internal.",
       "requirement_type": "public_api_exposure"
     },
@@ -3732,11 +3732,11 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DSA_GetPara",
-          "path": "crypto/dsa/src/dsa_core.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/dsa/src/dsa_core.c#L296",
           "line": 296
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public key-print helper in openHiTLS install. CRYPT_EAL_PrintPubkey / CRYPT_EAL_PrintPrikey live in crypto/codecskey/src/crypt_codecskey_print.c and are not exposed through include/crypto/; the related CRYPT_EAL_GetRsaPssPara is also internal.",
       "requirement_type": "public_api_exposure"
     },
@@ -3753,11 +3753,11 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DSA_GetPrvKey",
-          "path": "crypto/dsa/src/dsa_core.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/dsa/src/dsa_core.c#L482",
           "line": 482
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public key-print helper in openHiTLS install. CRYPT_EAL_PrintPubkey / CRYPT_EAL_PrintPrikey live in crypto/codecskey/src/crypt_codecskey_print.c and are not exposed through include/crypto/; the related CRYPT_EAL_GetRsaPssPara is also internal.",
       "requirement_type": "public_api_exposure"
     },
@@ -3774,11 +3774,11 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DSA_GetPubKey",
-          "path": "crypto/dsa/src/dsa_core.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/dsa/src/dsa_core.c#L503",
           "line": 503
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public key-print helper in openHiTLS install. CRYPT_EAL_PrintPubkey / CRYPT_EAL_PrintPrikey live in crypto/codecskey/src/crypt_codecskey_print.c and are not exposed through include/crypto/; the related CRYPT_EAL_GetRsaPssPara is also internal.",
       "requirement_type": "public_api_exposure"
     },
@@ -3795,11 +3795,11 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DSA_GetPara",
-          "path": "crypto/dsa/src/dsa_core.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/dsa/src/dsa_core.c#L296",
           "line": 296
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public key-print helper in openHiTLS install. CRYPT_EAL_PrintPubkey / CRYPT_EAL_PrintPrikey live in crypto/codecskey/src/crypt_codecskey_print.c and are not exposed through include/crypto/; the related CRYPT_EAL_GetRsaPssPara is also internal.",
       "requirement_type": "public_api_exposure"
     },
@@ -3816,11 +3816,11 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DSA_NewCtx",
-          "path": "crypto/dsa/src/dsa_core.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/dsa/src/dsa_core.c#L36",
           "line": 36
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public key-print helper in openHiTLS install. CRYPT_EAL_PrintPubkey / CRYPT_EAL_PrintPrikey live in crypto/codecskey/src/crypt_codecskey_print.c and are not exposed through include/crypto/; the related CRYPT_EAL_GetRsaPssPara is also internal.",
       "requirement_type": "public_api_exposure"
     },
@@ -3837,11 +3837,11 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DSA_GetSecBits",
-          "path": "crypto/dsa/src/dsa_core.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/dsa/src/dsa_core.c#L1153",
           "line": 1153
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public key-print helper in openHiTLS install. CRYPT_EAL_PrintPubkey / CRYPT_EAL_PrintPrikey live in crypto/codecskey/src/crypt_codecskey_print.c and are not exposed through include/crypto/; the related CRYPT_EAL_GetRsaPssPara is also internal.",
       "requirement_type": "public_api_exposure"
     },
@@ -3859,16 +3859,16 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DSA_SetPrvKey",
-          "path": "crypto/dsa/src/dsa_core.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/dsa/src/dsa_core.c#L385",
           "line": 385
         },
         {
           "symbol": "CRYPT_DSA_SetPubKey",
-          "path": "crypto/dsa/src/dsa_core.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/dsa/src/dsa_core.c#L434",
           "line": 434
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public key-print helper in openHiTLS install. CRYPT_EAL_PrintPubkey / CRYPT_EAL_PrintPrikey live in crypto/codecskey/src/crypt_codecskey_print.c and are not exposed through include/crypto/; the related CRYPT_EAL_GetRsaPssPara is also internal.",
       "requirement_type": "public_api_exposure"
     },
@@ -3885,11 +3885,11 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DSA_SetPara",
-          "path": "crypto/dsa/src/dsa_core.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/dsa/src/dsa_core.c#L270",
           "line": 270
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public key-print helper in openHiTLS install. CRYPT_EAL_PrintPubkey / CRYPT_EAL_PrintPrikey live in crypto/codecskey/src/crypt_codecskey_print.c and are not exposed through include/crypto/; the related CRYPT_EAL_GetRsaPssPara is also internal.",
       "requirement_type": "public_api_exposure"
     },
@@ -3906,11 +3906,11 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DSA_SignData",
-          "path": "crypto/dsa/src/dsa_core.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/dsa/src/dsa_core.c#L945",
           "line": 945
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public key-print helper in openHiTLS install. CRYPT_EAL_PrintPubkey / CRYPT_EAL_PrintPrikey live in crypto/codecskey/src/crypt_codecskey_print.c and are not exposed through include/crypto/; the related CRYPT_EAL_GetRsaPssPara is also internal.",
       "requirement_type": "public_api_exposure"
     },
@@ -3927,11 +3927,11 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DSA_GetSignLen",
-          "path": "crypto/dsa/src/dsa_core.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/dsa/src/dsa_core.c#L369",
           "line": 369
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public key-print helper in openHiTLS install. CRYPT_EAL_PrintPubkey / CRYPT_EAL_PrintPrikey live in crypto/codecskey/src/crypt_codecskey_print.c and are not exposed through include/crypto/; the related CRYPT_EAL_GetRsaPssPara is also internal.",
       "requirement_type": "public_api_exposure"
     },
@@ -3948,11 +3948,11 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DSA_Ctrl",
-          "path": "crypto/dsa/src/dsa_core.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/dsa/src/dsa_core.c#L1628",
           "line": 1628
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public key-print helper in openHiTLS install. CRYPT_EAL_PrintPubkey / CRYPT_EAL_PrintPrikey live in crypto/codecskey/src/crypt_codecskey_print.c and are not exposed through include/crypto/; the related CRYPT_EAL_GetRsaPssPara is also internal.",
       "requirement_type": "public_api_exposure"
     },
@@ -3969,11 +3969,11 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_DSA_VerifyData",
-          "path": "crypto/dsa/src/dsa_core.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/dsa/src/dsa_core.c#L1072",
           "line": 1072
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public key-print helper in openHiTLS install. CRYPT_EAL_PrintPubkey / CRYPT_EAL_PrintPrikey live in crypto/codecskey/src/crypt_codecskey_print.c and are not exposed through include/crypto/; the related CRYPT_EAL_GetRsaPssPara is also internal.",
       "requirement_type": "public_api_exposure"
     },
@@ -3990,11 +3990,11 @@
       "source_evidence": [
         {
           "symbol": "ECC_FreePara",
-          "path": "crypto/ecc/src/ecc_lite.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/ecc/src/ecc_lite.c#L715",
           "line": 715
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_149.md",
+      "validation_batch": "149",
       "previous_notes": "No low-level EC group/point API; use CRYPT_EAL_Pkey* with curve paraId",
       "requirement_type": "public_api_exposure"
     },
@@ -4011,11 +4011,11 @@
       "source_evidence": [
         {
           "symbol": "ECC_DupPara",
-          "path": "crypto/ecc/src/ecc.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/ecc/src/ecc.c#L293",
           "line": 293
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_149.md",
+      "validation_batch": "149",
       "previous_notes": "No low-level EC group/point API; use CRYPT_EAL_Pkey* with curve paraId",
       "requirement_type": "public_api_exposure"
     },
@@ -4032,11 +4032,11 @@
       "source_evidence": [
         {
           "symbol": "ECC_FreePara",
-          "path": "crypto/ecc/src/ecc_lite.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/ecc/src/ecc_lite.c#L715",
           "line": 715
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public ECC group/parameter destructor. Previous claim of ECC_FreePara was incorrect: that function is internal (crypto/ecc/ not installed). Public EC lifecycle management goes through CRYPT_EAL_PkeyFreeCtx on a CRYPT_EAL_PkeyCtx object, not a standalone group.",
       "requirement_type": "public_api_exposure"
     },
@@ -4053,11 +4053,11 @@
       "source_evidence": [
         {
           "symbol": "ECC_GetParaH",
-          "path": "crypto/ecc/src/ecc.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/ecc/src/ecc.c#L315",
           "line": 315
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_149.md",
+      "validation_batch": "149",
       "previous_notes": "No low-level EC group/point API; use CRYPT_EAL_Pkey* with curve paraId",
       "requirement_type": "public_api_exposure"
     },
@@ -4074,11 +4074,11 @@
       "source_evidence": [
         {
           "symbol": "ECC_GetGFromPara",
-          "path": "crypto/ecc/src/ecc.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/ecc/src/ecc.c#L245",
           "line": 245
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_149.md",
+      "validation_batch": "149",
       "previous_notes": "No low-level EC group/point API; use CRYPT_EAL_Pkey* with curve paraId",
       "requirement_type": "public_api_exposure"
     },
@@ -4095,11 +4095,11 @@
       "source_evidence": [
         {
           "symbol": "ECC_GetParaRawN",
-          "path": "crypto/ecc/src/ecc.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/ecc/src/ecc.c#L338",
           "line": 338
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_149.md",
+      "validation_batch": "149",
       "previous_notes": "No low-level EC group/point API; use CRYPT_EAL_Pkey* with curve paraId",
       "requirement_type": "public_api_exposure"
     },
@@ -4116,11 +4116,11 @@
       "source_evidence": [
         {
           "symbol": "ECC_GetParaH",
-          "path": "crypto/ecc/src/ecc.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/ecc/src/ecc.c#L315",
           "line": 315
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_149.md",
+      "validation_batch": "149",
       "previous_notes": "No low-level EC group/point API; use CRYPT_EAL_Pkey* with curve paraId",
       "requirement_type": "public_api_exposure"
     },
@@ -4137,11 +4137,11 @@
       "source_evidence": [
         {
           "symbol": "ECC_ParaBits",
-          "path": "crypto/ecc/src/ecc.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/ecc/src/ecc.c#L306",
           "line": 306
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_149.md",
+      "validation_batch": "149",
       "previous_notes": "No low-level EC group/point API; use CRYPT_EAL_Pkey* with curve paraId",
       "requirement_type": "public_api_exposure"
     },
@@ -4158,11 +4158,11 @@
       "source_evidence": [
         {
           "symbol": "ECC_GetParaN",
-          "path": "crypto/ecc/src/ecc.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/ecc/src/ecc.c#L329",
           "line": 329
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_149.md",
+      "validation_batch": "149",
       "previous_notes": "No low-level EC group/point API; use CRYPT_EAL_Pkey* with curve paraId",
       "requirement_type": "public_api_exposure"
     },
@@ -4180,16 +4180,16 @@
       "source_evidence": [
         {
           "symbol": "ECC_GetParaRawN",
-          "path": "crypto/ecc/src/ecc.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/ecc/src/ecc.c#L338",
           "line": 338
         },
         {
           "symbol": "BN_Bits",
-          "path": "crypto/bn/src/bn_basic.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/src/bn_basic.c#L389",
           "line": 389
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_149.md",
+      "validation_batch": "149",
       "previous_notes": "No low-level EC group/point API; use CRYPT_EAL_Pkey* with curve paraId",
       "requirement_type": "public_api_exposure"
     },
@@ -4206,11 +4206,11 @@
       "source_evidence": [
         {
           "symbol": "ECC_PointAddAffine",
-          "path": "crypto/ecc/src/ecc.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/ecc/src/ecc.c#L467",
           "line": 467
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_149.md",
+      "validation_batch": "149",
       "previous_notes": "No low-level EC group/point API; use CRYPT_EAL_Pkey* with curve paraId",
       "requirement_type": "public_api_exposure"
     },
@@ -4227,11 +4227,11 @@
       "source_evidence": [
         {
           "symbol": "ECC_FreePoint",
-          "path": "crypto/ecc/src/ecc.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/ecc/src/ecc.c#L84",
           "line": 84
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_149.md",
+      "validation_batch": "149",
       "previous_notes": "No low-level EC group/point API; use CRYPT_EAL_Pkey* with curve paraId",
       "requirement_type": "public_api_exposure"
     },
@@ -4248,11 +4248,11 @@
       "source_evidence": [
         {
           "symbol": "ECC_PointCmp",
-          "path": "crypto/ecc/src/ecp_simple.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/ecc/src/ecp_simple.c#L278",
           "line": 278
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_149.md",
+      "validation_batch": "149",
       "previous_notes": "No low-level EC group/point API; use CRYPT_EAL_Pkey* with curve paraId",
       "requirement_type": "public_api_exposure"
     },
@@ -4269,11 +4269,11 @@
       "source_evidence": [
         {
           "symbol": "ECC_CopyPoint",
-          "path": "crypto/ecc/src/ecc.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/ecc/src/ecc.c#L100",
           "line": 100
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_149.md",
+      "validation_batch": "149",
       "previous_notes": "No low-level EC group/point API; use CRYPT_EAL_Pkey* with curve paraId",
       "requirement_type": "public_api_exposure"
     },
@@ -4290,11 +4290,11 @@
       "source_evidence": [
         {
           "symbol": "ECC_DupPoint",
-          "path": "crypto/ecc/src/ecc.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/ecc/src/ecc.c#L119",
           "line": 119
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_149.md",
+      "validation_batch": "149",
       "previous_notes": "No low-level EC group/point API; use CRYPT_EAL_Pkey* with curve paraId",
       "requirement_type": "public_api_exposure"
     },
@@ -4311,11 +4311,11 @@
       "source_evidence": [
         {
           "symbol": "ECC_FreePoint",
-          "path": "crypto/ecc/src/ecc.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/ecc/src/ecc.c#L84",
           "line": 84
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_149.md",
+      "validation_batch": "149",
       "previous_notes": "No low-level EC group/point API; use CRYPT_EAL_Pkey* with curve paraId",
       "requirement_type": "public_api_exposure"
     },
@@ -4332,11 +4332,11 @@
       "source_evidence": [
         {
           "symbol": "ECC_GetPoint2Bn",
-          "path": "crypto/ecc/src/ecc.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/ecc/src/ecc.c#L214",
           "line": 214
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_149.md",
+      "validation_batch": "149",
       "previous_notes": "No low-level EC group/point API; use CRYPT_EAL_Pkey* with curve paraId",
       "requirement_type": "public_api_exposure"
     },
@@ -4353,11 +4353,11 @@
       "source_evidence": [
         {
           "symbol": "ECC_GetPoint2Bn",
-          "path": "crypto/ecc/src/ecc.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/ecc/src/ecc.c#L214",
           "line": 214
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_149.md",
+      "validation_batch": "149",
       "previous_notes": "No low-level EC group/point API; use CRYPT_EAL_Pkey* with curve paraId",
       "requirement_type": "public_api_exposure"
     },
@@ -4375,16 +4375,16 @@
       "source_evidence": [
         {
           "symbol": "ECC_PointMul",
-          "path": "crypto/ecc/src/ecc.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/ecc/src/ecc.c#L276",
           "line": 276
         },
         {
           "symbol": "ECC_PointMulAdd",
-          "path": "crypto/ecc/src/ecc.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/ecc/src/ecc.c#L262",
           "line": 262
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_149.md",
+      "validation_batch": "149",
       "previous_notes": "No low-level EC group/point API; use CRYPT_EAL_Pkey* with curve paraId",
       "requirement_type": "public_api_exposure"
     },
@@ -4401,11 +4401,11 @@
       "source_evidence": [
         {
           "symbol": "ECC_NewPoint",
-          "path": "crypto/ecc/src/ecc.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/ecc/src/ecc.c#L60",
           "line": 60
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public ECC point constructor. Previous claim of ECC_NewPoint was incorrect: that function is internal (crypto/ecc/ not installed). Public EC point handling is opaque, hidden behind CRYPT_EAL_PkeyCtx operations.",
       "requirement_type": "public_api_exposure"
     },
@@ -4422,11 +4422,11 @@
       "source_evidence": [
         {
           "symbol": "ECC_DecodePoint",
-          "path": "crypto/ecc/src/ecc_lite.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/ecc/src/ecc_lite.c#L517",
           "line": 517
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_149.md",
+      "validation_batch": "149",
       "previous_notes": "No low-level EC group/point API; use CRYPT_EAL_Pkey* with curve paraId",
       "requirement_type": "public_api_exposure"
     },
@@ -4443,11 +4443,11 @@
       "source_evidence": [
         {
           "symbol": "BSL_ERR_PushError",
-          "path": "bsl/err/src/err.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/err/src/err.c#L158",
           "line": 158
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_144.md",
+      "validation_batch": "144",
       "previous_notes": "No public error-raise helper exists; the internal push helper is not part of the public API surface.",
       "requirement_type": "public_api_exposure"
     },
@@ -4464,11 +4464,11 @@
       "source_evidence": [
         {
           "symbol": "BSL_OBJ_GetOidNameFromCID",
-          "path": "bsl/obj/src/bsl_obj.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/obj/src/bsl_obj.c#L542",
           "line": 542
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_035.md",
+      "validation_batch": "035",
       "previous_notes": "openHiTLS does not expose a public short-name lookup by CID. The closest public APIs return CID or OID; name lookup exists only in internal code.",
       "requirement_type": "public_api_exposure"
     },
@@ -4486,11 +4486,11 @@
       "source_evidence": [
         {
           "symbol": "OcspResponderIdFree",
-          "path": "pki/ocsp/src/hitls_ocsp_certid.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/pki/ocsp/src/hitls_ocsp_certid.c#L278",
           "line": 278
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_235.md",
+      "validation_batch": "235",
       "previous_notes": "No OCSP implementation in openHiTLS"
     },
     "OCSP_id_issuer_cmp": {
@@ -4507,11 +4507,11 @@
       "source_evidence": [
         {
           "symbol": "OcspCertIdIssuerMatch",
-          "path": "pki/ocsp/src/hitls_ocsp_certid.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/pki/ocsp/src/hitls_ocsp_certid.c#L198",
           "line": 198
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_235.md",
+      "validation_batch": "235",
       "previous_notes": "No OCSP implementation in openHiTLS"
     },
     "OPENSSL_LH_delete": {
@@ -4528,16 +4528,16 @@
       "source_evidence": [
         {
           "symbol": "BSL_HASH_At",
-          "path": "bsl/hash/src/bsl_hash.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/hash/src/bsl_hash.c#L656",
           "line": 656
         },
         {
           "symbol": "BSL_HASH_Erase",
-          "path": "bsl/hash/src/bsl_hash.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/hash/src/bsl_hash.c#L704",
           "line": 704
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public generic hash-table API in openHiTLS install. BSL_HASH_* is internal (used by provider registry and obj cid tables) and not exposed through include/bsl/.",
       "requirement_type": "public_api_exposure"
     },
@@ -4557,26 +4557,26 @@
       "source_evidence": [
         {
           "symbol": "BSL_HASH_IterBegin",
-          "path": "bsl/hash/src/bsl_hash.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/hash/src/bsl_hash.c#L764",
           "line": 764
         },
         {
           "symbol": "BSL_HASH_IterEnd",
-          "path": "bsl/hash/src/bsl_hash.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/hash/src/bsl_hash.c#L769",
           "line": 769
         },
         {
           "symbol": "BSL_HASH_IterNext",
-          "path": "bsl/hash/src/bsl_hash.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/hash/src/bsl_hash.c#L774",
           "line": 774
         },
         {
           "symbol": "BSL_HASH_IterValue",
-          "path": "bsl/hash/src/bsl_hash.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/hash/src/bsl_hash.c#L784",
           "line": 784
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public generic hash-table API in openHiTLS install. BSL_HASH_* is internal (used by provider registry and obj cid tables) and not exposed through include/bsl/.",
       "requirement_type": "public_api_exposure"
     },
@@ -4596,26 +4596,26 @@
       "source_evidence": [
         {
           "symbol": "BSL_HASH_IterBegin",
-          "path": "bsl/hash/src/bsl_hash.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/hash/src/bsl_hash.c#L764",
           "line": 764
         },
         {
           "symbol": "BSL_HASH_IterEnd",
-          "path": "bsl/hash/src/bsl_hash.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/hash/src/bsl_hash.c#L769",
           "line": 769
         },
         {
           "symbol": "BSL_HASH_IterNext",
-          "path": "bsl/hash/src/bsl_hash.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/hash/src/bsl_hash.c#L774",
           "line": 774
         },
         {
           "symbol": "BSL_HASH_IterValue",
-          "path": "bsl/hash/src/bsl_hash.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/hash/src/bsl_hash.c#L784",
           "line": 784
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public generic hash-table API in openHiTLS install. BSL_HASH_* is internal (used by provider registry and obj cid tables) and not exposed through include/bsl/.",
       "requirement_type": "public_api_exposure"
     },
@@ -4632,11 +4632,11 @@
       "source_evidence": [
         {
           "symbol": "BSL_HASH_Clear",
-          "path": "bsl/hash/src/bsl_hash.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/hash/src/bsl_hash.c#L728",
           "line": 728
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public generic hash-table API in openHiTLS install. BSL_HASH_* is internal (used by provider registry and obj cid tables) and not exposed through include/bsl/.",
       "requirement_type": "public_api_exposure"
     },
@@ -4653,11 +4653,11 @@
       "source_evidence": [
         {
           "symbol": "BSL_HASH_Destroy",
-          "path": "bsl/hash/src/bsl_hash.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/hash/src/bsl_hash.c#L752",
           "line": 752
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public generic hash-table API in openHiTLS install. BSL_HASH_* is internal (used by provider registry and obj cid tables) and not exposed through include/bsl/.",
       "requirement_type": "public_api_exposure"
     },
@@ -4674,11 +4674,11 @@
       "source_evidence": [
         {
           "symbol": "BSL_HASH_Put",
-          "path": "bsl/hash/src/bsl_hash.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/hash/src/bsl_hash.c#L650",
           "line": 650
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public generic hash-table API in openHiTLS install. BSL_HASH_* is internal (used by provider registry and obj cid tables) and not exposed through include/bsl/.",
       "requirement_type": "public_api_exposure"
     },
@@ -4695,11 +4695,11 @@
       "source_evidence": [
         {
           "symbol": "BSL_HASH_Create",
-          "path": "bsl/hash/src/bsl_hash.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/hash/src/bsl_hash.c#L509",
           "line": 509
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public generic hash-table API in openHiTLS install. BSL_HASH_* is internal (used by provider registry and obj cid tables) and not exposed through include/bsl/.",
       "requirement_type": "public_api_exposure"
     },
@@ -4716,11 +4716,11 @@
       "source_evidence": [
         {
           "symbol": "BSL_HASH_Size",
-          "path": "bsl/hash/src/bsl_hash.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/hash/src/bsl_hash.c#L699",
           "line": 699
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public generic hash-table API in openHiTLS install. BSL_HASH_* is internal (used by provider registry and obj cid tables) and not exposed through include/bsl/.",
       "requirement_type": "public_api_exposure"
     },
@@ -4737,11 +4737,11 @@
       "source_evidence": [
         {
           "symbol": "BSL_HASH_At",
-          "path": "bsl/hash/src/bsl_hash.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/hash/src/bsl_hash.c#L656",
           "line": 656
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public generic hash-table API in openHiTLS install. BSL_HASH_* is internal (used by provider registry and obj cid tables) and not exposed through include/bsl/.",
       "requirement_type": "public_api_exposure"
     },
@@ -4758,11 +4758,11 @@
       "source_evidence": [
         {
           "symbol": "BSL_HASH_CodeCalcStr",
-          "path": "bsl/hash/src/bsl_hash.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/bsl/hash/src/bsl_hash.c#L495",
           "line": 495
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public generic hash-table API in openHiTLS install. BSL_HASH_* is internal (used by provider registry and obj cid tables) and not exposed through include/bsl/.",
       "requirement_type": "public_api_exposure"
     },
@@ -4779,11 +4779,11 @@
       "source_evidence": [
         {
           "symbol": "HITLS_PKCS12_CalMac",
-          "path": "pki/pkcs12/src/hitls_pkcs12_util.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/pki/pkcs12/src/hitls_pkcs12_util.c#L645",
           "line": 645
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_246.md",
+      "validation_batch": "246",
       "previous_notes": "No public standalone PKCS12 KDF/PBE/encrypt-decrypt helper; internal HITLS_PKCS12_KDF and related helpers are not installed APIs.",
       "requirement_type": "public_api_exposure"
     },
@@ -4800,11 +4800,11 @@
       "source_evidence": [
         {
           "symbol": "HITLS_PKCS12_KDF",
-          "path": "pki/pkcs12/src/hitls_pkcs12_util.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/pki/pkcs12/src/hitls_pkcs12_util.c#L422",
           "line": 422
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_246.md",
+      "validation_batch": "246",
       "previous_notes": "No public standalone PKCS12 KDF/PBE/encrypt-decrypt helper; internal HITLS_PKCS12_KDF and related helpers are not installed APIs.",
       "requirement_type": "public_api_exposure"
     },
@@ -4821,11 +4821,11 @@
       "source_evidence": [
         {
           "symbol": "HITLS_PKCS12_KDF",
-          "path": "pki/pkcs12/src/hitls_pkcs12_util.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/pki/pkcs12/src/hitls_pkcs12_util.c#L422",
           "line": 422
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_246.md",
+      "validation_batch": "246",
       "previous_notes": "No public standalone PKCS12 KDF/PBE/encrypt-decrypt helper; internal HITLS_PKCS12_KDF and related helpers are not installed APIs.",
       "requirement_type": "public_api_exposure"
     },
@@ -4842,11 +4842,11 @@
       "source_evidence": [
         {
           "symbol": "HITLS_PKCS12_KDF",
-          "path": "pki/pkcs12/src/hitls_pkcs12_util.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/pki/pkcs12/src/hitls_pkcs12_util.c#L422",
           "line": 422
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_246.md",
+      "validation_batch": "246",
       "previous_notes": "No public standalone PKCS12 KDF/PBE/encrypt-decrypt helper; internal HITLS_PKCS12_KDF and related helpers are not installed APIs.",
       "requirement_type": "public_api_exposure"
     },
@@ -4863,11 +4863,11 @@
       "source_evidence": [
         {
           "symbol": "HITLS_PKCS12_KDF",
-          "path": "pki/pkcs12/src/hitls_pkcs12_util.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/pki/pkcs12/src/hitls_pkcs12_util.c#L422",
           "line": 422
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_246.md",
+      "validation_batch": "246",
       "previous_notes": "No public standalone PKCS12 KDF/PBE/encrypt-decrypt helper; internal HITLS_PKCS12_KDF and related helpers are not installed APIs.",
       "requirement_type": "public_api_exposure"
     },
@@ -4884,11 +4884,11 @@
       "source_evidence": [
         {
           "symbol": "HITLS_PKCS12_KDF",
-          "path": "pki/pkcs12/src/hitls_pkcs12_util.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/pki/pkcs12/src/hitls_pkcs12_util.c#L422",
           "line": 422
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_246.md",
+      "validation_batch": "246",
       "previous_notes": "No public standalone PKCS12 KDF/PBE/encrypt-decrypt helper; internal HITLS_PKCS12_KDF and related helpers are not installed APIs.",
       "requirement_type": "public_api_exposure"
     },
@@ -4905,11 +4905,11 @@
       "source_evidence": [
         {
           "symbol": "HITLS_PKCS12_KDF",
-          "path": "pki/pkcs12/src/hitls_pkcs12_util.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/pki/pkcs12/src/hitls_pkcs12_util.c#L422",
           "line": 422
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_246.md",
+      "validation_batch": "246",
       "previous_notes": "No public standalone PKCS12 KDF/PBE/encrypt-decrypt helper; internal HITLS_PKCS12_KDF and related helpers are not installed APIs.",
       "requirement_type": "public_api_exposure"
     },
@@ -4926,11 +4926,11 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_EAL_GetRsaPssPara",
-          "path": "crypto/codecskey/src/crypt_codecskey_local.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/codecskey/src/crypt_codecskey_local.c#L61",
           "line": 61
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public key-print helper in openHiTLS install. CRYPT_EAL_PrintPubkey / CRYPT_EAL_PrintPrikey live in crypto/codecskey/src/crypt_codecskey_print.c and are not exposed through include/crypto/; the related CRYPT_EAL_GetRsaPssPara is also internal.",
       "requirement_type": "public_api_exposure"
     },
@@ -4947,11 +4947,11 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_EAL_PrintPrikey",
-          "path": "crypto/codecskey/src/crypt_codecskey_print.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/codecskey/src/crypt_codecskey_print.c#L312",
           "line": 312
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public key-print helper in openHiTLS install. CRYPT_EAL_PrintPubkey / CRYPT_EAL_PrintPrikey live in crypto/codecskey/src/crypt_codecskey_print.c and are not exposed through include/crypto/; the related CRYPT_EAL_GetRsaPssPara is also internal.",
       "requirement_type": "public_api_exposure"
     },
@@ -4968,11 +4968,11 @@
       "source_evidence": [
         {
           "symbol": "CRYPT_EAL_PrintPrikey",
-          "path": "crypto/codecskey/src/crypt_codecskey_print.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/codecskey/src/crypt_codecskey_print.c#L312",
           "line": 312
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] No public key-print helper in openHiTLS install. CRYPT_EAL_PrintPubkey / CRYPT_EAL_PrintPrikey live in crypto/codecskey/src/crypt_codecskey_print.c and are not exposed through include/crypto/; the related CRYPT_EAL_GetRsaPssPara is also internal.",
       "requirement_type": "public_api_exposure"
     },
@@ -4989,11 +4989,11 @@
       "source_evidence": [
         {
           "symbol": "SESSMGR_InsertSession",
-          "path": "tls/feature/session/src/session_mgr.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/tls/feature/session/src/session_mgr.c#L255",
           "line": 255
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_136.md",
+      "validation_batch": "136",
       "previous_notes": "Session cache insertion API is not exposed directly",
       "requirement_type": "public_api_exposure"
     },
@@ -5010,11 +5010,11 @@
       "source_evidence": [
         {
           "symbol": "SESS_GetHostName",
-          "path": "tls/feature/session/src/session.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/tls/feature/session/src/session.c#L388",
           "line": 388
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_024.md",
+      "validation_batch": "024",
       "previous_notes": "openHiTLS has an internal SESS_GetHostName helper, but no installed public session-hostname accessor. Public host APIs operate on HITLS_Ctx verification parameters instead.",
       "requirement_type": "public_api_exposure"
     },
@@ -5031,11 +5031,11 @@
       "source_evidence": [
         {
           "symbol": "SESS_GetPeerCert",
-          "path": "tls/feature/session/src/session.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/tls/feature/session/src/session.c#L451",
           "line": 451
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_024.md",
+      "validation_batch": "024",
       "previous_notes": "openHiTLS has an internal SESS_GetPeerCert helper and a public context-scoped HITLS_GetPeerCertificate, but no public session-scoped certificate getter.",
       "requirement_type": "public_api_exposure"
     },
@@ -5052,11 +5052,11 @@
       "source_evidence": [
         {
           "symbol": "SESS_GetTicket",
-          "path": "tls/feature/session/src/session.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/tls/feature/session/src/session.c#L642",
           "line": 642
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_024.md",
+      "validation_batch": "024",
       "previous_notes": "openHiTLS keeps a raw-ticket getter only in the internal SESS_* layer. The public session API only exposes HITLS_SESS_HasTicket as a boolean predicate.",
       "requirement_type": "public_api_exposure"
     },
@@ -5073,11 +5073,11 @@
       "source_evidence": [
         {
           "symbol": "SESS_GetStartTime",
-          "path": "tls/feature/session/src/session.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/tls/feature/session/src/session.c#L466",
           "line": 466
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_024.md",
+      "validation_batch": "024",
       "previous_notes": "openHiTLS has an internal SESS_GetStartTime helper, but no installed public accessor for session start/creation time.",
       "requirement_type": "public_api_exposure"
     },
@@ -5094,11 +5094,11 @@
       "source_evidence": [
         {
           "symbol": "SESS_SetHostName",
-          "path": "tls/feature/session/src/session.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/tls/feature/session/src/session.c#L364",
           "line": 364
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_024.md",
+      "validation_batch": "024",
       "previous_notes": "openHiTLS has an internal SESS_SetHostName helper, but the public HITLS_SetHost path configures verification parameters on a context, not on a session object.",
       "requirement_type": "public_api_exposure"
     },
@@ -5115,11 +5115,11 @@
       "source_evidence": [
         {
           "symbol": "SESS_SetStartTime",
-          "path": "tls/feature/session/src/session.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/tls/feature/session/src/session.c#L481",
           "line": 481
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_024.md",
+      "validation_batch": "024",
       "previous_notes": "openHiTLS has an internal SESS_SetStartTime helper, but there is no installed public session API for mutating start time.",
       "requirement_type": "public_api_exposure"
     },
@@ -5137,11 +5137,11 @@
       "source_evidence": [
         {
           "symbol": "OcspParseBasicResp",
-          "path": "pki/ocsp/src/hitls_ocsp_response.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/pki/ocsp/src/hitls_ocsp_response.c#L2337",
           "line": 2337
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_204.md",
+      "validation_batch": "204",
       "previous_notes": "No practical public replacement path exists in openHiTLS for this typed d2i object family."
     },
     "d2i_OCSP_CERTID": {
@@ -5158,11 +5158,11 @@
       "source_evidence": [
         {
           "symbol": "OcspParseCertId",
-          "path": "pki/ocsp/src/hitls_ocsp_common.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/pki/ocsp/src/hitls_ocsp_common.c#L94",
           "line": 94
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_204.md",
+      "validation_batch": "204",
       "previous_notes": "No practical public replacement path exists in openHiTLS for this typed d2i object family."
     },
     "i2d_CMS_ContentInfo": {
@@ -5178,11 +5178,11 @@
       "source_evidence": [
         {
           "symbol": "HITLS_CMS_GenBuff",
-          "path": "pki/cms/src/hitls_cms_common.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/pki/cms/src/hitls_cms_common.c#L246",
           "line": 246
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] openHiTLS has no public \"encode pre-built CMS to DER\" helper equivalent to OpenSSL i2d_CMS_ContentInfo. Public CMS API (include/pki/hitls_pki_cms.h) offers only ParseBuff/ParseFile for decode and DataSign/DataVerify/DataInit+DataUpdate+DataFinal as streaming sign/verify pipelines that couple signing with encoding. HITLS_CMS_GenBuff / HITLS_CMS_GenFile live only in openHiTLS sdv test code (testcode/sdv/testcase/pki/cms/) and are not exposed.",
       "requirement_type": "public_api_exposure"
     },
@@ -5199,11 +5199,11 @@
       "source_evidence": [
         {
           "symbol": "HITLS_CMS_GenBuff",
-          "path": "pki/cms/src/hitls_cms_common.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/pki/cms/src/hitls_cms_common.c#L246",
           "line": 246
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] openHiTLS has no public \"encode pre-built CMS to DER\" helper equivalent to OpenSSL i2d_CMS_ContentInfo. Public CMS API (include/pki/hitls_pki_cms.h) offers only ParseBuff/ParseFile for decode and DataSign/DataVerify/DataInit+DataUpdate+DataFinal as streaming sign/verify pipelines that couple signing with encoding. HITLS_CMS_GenBuff / HITLS_CMS_GenFile live only in openHiTLS sdv test code (testcode/sdv/testcase/pki/cms/) and are not exposed.",
       "requirement_type": "public_api_exposure"
     },
@@ -5221,11 +5221,11 @@
       "source_evidence": [
         {
           "symbol": "OcspEncodeBasicResp",
-          "path": "pki/ocsp/src/hitls_ocsp_response.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/pki/ocsp/src/hitls_ocsp_response.c#L1831",
           "line": 1831
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_219.md",
+      "validation_batch": "219",
       "previous_notes": "Per-type DER codec not in openHiTLS; use BSL_ASN1 template API"
     },
     "i2d_OCSP_CERTID": {
@@ -5242,11 +5242,11 @@
       "source_evidence": [
         {
           "symbol": "OcspEncodeCertId",
-          "path": "pki/ocsp/src/hitls_ocsp_common.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/pki/ocsp/src/hitls_ocsp_common.c#L155",
           "line": 155
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_219.md",
+      "validation_batch": "219",
       "previous_notes": "Per-type DER codec not in openHiTLS; use BSL_ASN1 template API"
     },
     "i2d_PKCS7": {
@@ -5262,11 +5262,11 @@
       "source_evidence": [
         {
           "symbol": "HITLS_CMS_GenBuff",
-          "path": "pki/cms/src/hitls_cms_common.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/pki/cms/src/hitls_cms_common.c#L246",
           "line": 246
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] openHiTLS has no public \"encode pre-built CMS to DER\" helper equivalent to OpenSSL i2d_CMS_ContentInfo. Public CMS API (include/pki/hitls_pki_cms.h) offers only ParseBuff/ParseFile for decode and DataSign/DataVerify/DataInit+DataUpdate+DataFinal as streaming sign/verify pipelines that couple signing with encoding. HITLS_CMS_GenBuff / HITLS_CMS_GenFile live only in openHiTLS sdv test code (testcode/sdv/testcase/pki/cms/) and are not exposed.",
       "requirement_type": "public_api_exposure"
     },
@@ -5283,11 +5283,11 @@
       "source_evidence": [
         {
           "symbol": "HITLS_CMS_GenBuff",
-          "path": "pki/cms/src/hitls_cms_common.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/pki/cms/src/hitls_cms_common.c#L246",
           "line": 246
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] openHiTLS has no public \"encode pre-built CMS to DER\" helper equivalent to OpenSSL i2d_CMS_ContentInfo. Public CMS API (include/pki/hitls_pki_cms.h) offers only ParseBuff/ParseFile for decode and DataSign/DataVerify/DataInit+DataUpdate+DataFinal as streaming sign/verify pipelines that couple signing with encoding. HITLS_CMS_GenBuff / HITLS_CMS_GenFile live only in openHiTLS sdv test code (testcode/sdv/testcase/pki/cms/) and are not exposed.",
       "requirement_type": "public_api_exposure"
     },
@@ -5304,11 +5304,11 @@
       "source_evidence": [
         {
           "symbol": "HITLS_CMS_GenBuff",
-          "path": "pki/cms/src/hitls_cms_common.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/pki/cms/src/hitls_cms_common.c#L246",
           "line": 246
         }
       ],
-      "analysis_doc": "docs/hitls-compat/hitls_compat_validation_batch_269.md",
+      "validation_batch": "269",
       "previous_notes": "[absent] openHiTLS has no public \"encode pre-built CMS to DER\" helper equivalent to OpenSSL i2d_CMS_ContentInfo. Public CMS API (include/pki/hitls_pki_cms.h) offers only ParseBuff/ParseFile for decode and DataSign/DataVerify/DataInit+DataUpdate+DataFinal as streaming sign/verify pipelines that couple signing with encoding. HITLS_CMS_GenBuff / HITLS_CMS_GenFile live only in openHiTLS sdv test code (testcode/sdv/testcase/pki/cms/) and are not exposed.",
       "requirement_type": "public_api_exposure"
     }
@@ -5549,7 +5549,7 @@
       ],
       "source_evidence": [
         {
-          "path": "pki/CMakeLists.txt",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/pki/CMakeLists.txt#L52",
           "line": 52,
           "finding": "PKI builds X.509, CMS, PKCS12 and OCSP modules; no CMP/CRMF implementation or protocol registration was found in the reviewed source."
         }
@@ -5721,7 +5721,7 @@
       ],
       "source_evidence": [
         {
-          "path": "pki/CMakeLists.txt",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/pki/CMakeLists.txt#L52",
           "line": 52,
           "finding": "No TSA/TSP transaction or timestamp-token module was found; ASN.1 time utilities and CMS signatures alone do not implement the protocol."
         }
@@ -5792,7 +5792,7 @@
       ],
       "source_evidence": [
         {
-          "path": "pki/CMakeLists.txt",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/pki/CMakeLists.txt#L52",
           "line": 52,
           "finding": "No CT log, SCT verification or CT policy implementation was found in the PKI/TLS modules."
         }
@@ -5821,7 +5821,7 @@
       ],
       "source_evidence": [
         {
-          "path": "include/tls/hitls_cert.h",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/include/tls/hitls_cert.h#L22",
           "line": 22,
           "finding": "TLS certificate APIs and X.509 validation exist, but no DANE/TLSA policy integration was found in the reviewed source."
         }
@@ -5886,7 +5886,7 @@
       ],
       "source_evidence": [
         {
-          "path": "auth/CMakeLists.txt",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/auth/CMakeLists.txt#L52",
           "line": 52,
           "finding": "No SRP verifier, SRP exchange or TLS-SRP implementation was found; other PAKE protocols cannot replace its wire contract."
         }
@@ -5968,7 +5968,7 @@
       ],
       "source_evidence": [
         {
-          "path": "pki/cms/src/hitls_cms_common.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/pki/cms/src/hitls_cms_common.c#L212",
           "line": 212,
           "finding": "CMS content dispatch handles SignedData and rejects other content types; no recipient/envelope or S/MIME MIME layer was found."
         }
@@ -6012,12 +6012,12 @@
       ],
       "source_evidence": [
         {
-          "path": "include/crypto/crypt_algid.h",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/include/crypto/crypt_algid.h#L244",
           "line": 244,
           "finding": "The registered ECC curves and BN/ECC operations are prime-field based; no GF(2^m) implementation was found."
         },
         {
-          "path": "crypto/bn/include/crypt_bn.h",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/bn/include/crypt_bn.h#L726",
           "line": 726,
           "finding": "The registered ECC curves and BN/ECC operations are prime-field based; no GF(2^m) implementation was found."
         }
@@ -6041,7 +6041,7 @@
       ],
       "source_evidence": [
         {
-          "path": "crypto/codecskey/src/crypt_codecskey_utils.c",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/codecskey/src/crypt_codecskey_utils.c#L527",
           "line": 527,
           "finding": "The decoder explicitly rejects multi-prime keys because the current RSA key representation supports only p and q."
         }
@@ -6075,7 +6075,7 @@
       ],
       "source_evidence": [
         {
-          "path": "include/bsl/bsl_sal.h",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/include/bsl/bsl_sal.h#L283",
           "line": 283,
           "finding": "SAL has clear/free and allocator callbacks, but no built-in secure heap, secure allocation registry or locking allocator was found."
         }
@@ -6105,12 +6105,12 @@
       ],
       "source_evidence": [
         {
-          "path": "include/crypto/crypt_algid.h",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/include/crypto/crypt_algid.h#L155",
           "line": 155,
           "finding": "AES and other AEAD modes exist, but no OCB mode implementation or cipher registration was found."
         },
         {
-          "path": "crypto/CMakeLists.txt",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/CMakeLists.txt#L64",
           "line": 64,
           "finding": "AES and other AEAD modes exist, but no OCB mode implementation or cipher registration was found."
         }
@@ -6261,12 +6261,12 @@
       ],
       "source_evidence": [
         {
-          "path": "include/crypto/crypt_algid.h",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/include/crypto/crypt_algid.h#L155",
           "line": 155,
           "finding": "Built-in cipher registration covers AES, SM4, DES/TDES and ChaCha20; no implementations/registration for these cipher families were found. Entropy SEED_POOL identifiers are unrelated to the SEED cipher."
         },
         {
-          "path": "crypto/CMakeLists.txt",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/CMakeLists.txt#L64",
           "line": 64,
           "finding": "Built-in cipher registration covers AES, SM4, DES/TDES and ChaCha20; no implementations/registration for these cipher families were found. Entropy SEED_POOL identifiers are unrelated to the SEED cipher."
         }
@@ -6304,12 +6304,12 @@
       ],
       "source_evidence": [
         {
-          "path": "include/crypto/crypt_algid.h",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/include/crypto/crypt_algid.h#L81",
           "line": 81,
           "finding": "Registered digests include MD5, SHA families, SM3 and BLAKE2s-256; no implementations/registration for the listed digest families were found."
         },
         {
-          "path": "crypto/CMakeLists.txt",
+          "path": "https://github.com/openHiTLS/openhitls/blob/e6c7ca5edab2595d3fab3ea9b49137e2ad1068f6/crypto/CMakeLists.txt#L95",
           "line": 95,
           "finding": "Registered digests include MD5, SHA families, SM3 and BLAKE2s-256; no implementations/registration for the listed digest families were found."
         }
