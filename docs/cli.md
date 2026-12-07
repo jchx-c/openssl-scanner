@@ -340,6 +340,7 @@ VENDOR_TLS_connect
 | 条件 | 追加列 |
 |------|--------|
 | `--hitls-compat` | HiTLS Status, HiTLS Replacement |
+| `--hitls-compat` 且存在迁移指南 | HiTLS Migration Guide, HiTLS Declarations |
 | `--recover-parser-diagnostics` 命中补漏 | Extraction Source, Confidence, Parser Diagnostic Class |
 
 **"Symbol Summary"** - 去重后的符号统计，每个符号一行：
@@ -397,6 +398,7 @@ VENDOR_TLS_connect
 | 条件 | 位置 | 字段 |
 |------|------|------|
 | `--hitls-compat` | `call_sites[]` | `hitls_status`, `hitls_equiv`, `hitls_replacement` |
+| `--hitls-compat` 且存在迁移指南 | `call_sites[]` | `hitls_migration_guide`, `openhitls_declarations`（有声明时） |
 | `--hitls-compat` | `summary` | `hitls_coverage`, `hitls_direct_replace_ratio`, `hitls_direct_or_partial_replace_ratio` |
 | `--recover-parser-diagnostics` 命中补漏 | `call_sites[]` | `extraction_source`, `confidence`, `parser_diagnostic_class` |
 | `--recover-parser-diagnostics` 命中补漏 | `summary` | `fallback_call_sites`, `files_with_fallback_call_sites` |

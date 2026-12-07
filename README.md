@@ -241,6 +241,8 @@ JSON 格式、字段或编码无效时会报错，不输出兼容性报告。
 接口切换指南集中在 [hitls_compat.json](src/openssl_scanner/data/hitls_compat.json)。
 `mapping.<接口>.migration_guide` 给出 OpenSSL 3.0 废弃状态、功能和分场景替换方式。
 每个场景的 `openhitls_declarations` 直接给出替换原型、参数、公开范围和来源头文件。
+运行 `./scan source <源码路径> --hitls-compat -o report.xlsx`，在 `OpenSSL Call Sites`
+的 `HiTLS Declarations` 列查看原型。JSON 报告的 `call_sites[].openhitls_declarations` 还包含参数和头文件链接。
 场景专用的参数取值见 `parameter_notes`。示例与上游源码快照都在同一 JSON 中。
 源码引用可直接打开上游文件。能确认原版本和行号的引用会保留对应行号。
 `guidance_level: compatibility` 表示按现有接口证据给出基础迁移路径。结合该条目的 `status`、

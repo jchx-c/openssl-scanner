@@ -60,7 +60,7 @@ def _make_result(target="/test/src"):
 
 
 @pytest.mark.parametrize('report', ['json', 'xlsx', 'merge-json', 'merge-xlsx', 'merged-json'])
-def test_migration_guide_points_to_json_entries(tmp_path, report):
+def test_reports_show_migration_guides_and_declarations(tmp_path, report):
     result = _make_result()
     result.call_sites = [
         CallSite(path, 'main.c', caller, i, 1, symbol, category, '()', 'c')
@@ -111,9 +111,14 @@ def test_migration_guide_points_to_json_entries(tmp_path, report):
         try:
             headers, *values = workbook[sheet].values
             guide = headers.index('HiTLS Migration Guide')
+            declarations = headers.index('HiTLS Declarations')
             args = headers.index('Call Arguments')
             assert all(value[args] == '()' for value in values)
-            rows = [{'hitls_migration_guide': value[guide]} for value in values]
+            rows = [
+                {'hitls_migration_guide': value[guide],
+                 'openhitls_declarations': value[declarations]}
+                for value in values
+            ]
         finally:
             workbook.close()
 
@@ -122,6 +127,18 @@ def test_migration_guide_points_to_json_entries(tmp_path, report):
     assert [row.get('hitls_migration_guide') for row in rows] == [
         f'#/mapping/{symbol}/migration_guide' if symbol else None for symbol in expected
     ]
+    declarations = rows[0]['openhitls_declarations']
+    if report in ('json', 'merged-json'):
+        by_name = {entry['name']: entry for entry in declarations}
+        assert by_name['BN_Create']['scenario'] == 'bn_arithmetic'
+        assert by_name['BN_Create']['visibility'] == 'internal'
+        assert by_name['BN_Create']['parameters'][0]['name'] == 'bits'
+        assert by_name['CRYPT_EAL_PkeySetPara']['scenario'] == 'rsa_key_workflow'
+    else:
+        assert '[internal] BN_BigNum *BN_Create(uint32_t bits);' in declarations
+        assert 'rsa_key_workflow' in declarations
+        assert 'CRYPT_EAL_PkeySetPara(' in declarations
+    assert not rows[10].get('openhitls_declarations')
 
 
 def test_builtin_migration_guide_references_resolve():
