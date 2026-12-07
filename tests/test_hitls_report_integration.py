@@ -76,6 +76,8 @@ def test_reports_show_migration_guides_and_declarations(tmp_path, report):
             ('main.c', 'decode', 'PEM_read_bio_RSAPrivateKey', 'encoding'),
             ('main.c', 'arithmetic', 'BN_lshift', 'crypto_bn'),
             ('main.c', 'keygen', 'BN_custom', 'SELF'),
+            ('main.c', 'random', 'RAND_bytes', 'crypto_rand'),
+            ('main.c', 'encrypt', 'CMS_encrypt', 'crypto_cms'),
         ], 1)
     ]
     result.unique_symbols = sorted({site.ossl_symbol for site in result.call_sites})
@@ -124,19 +126,29 @@ def test_reports_show_migration_guides_and_declarations(tmp_path, report):
 
     expected = [site.ossl_symbol for site in result.call_sites]
     expected[10] = None
-    assert [row.get('hitls_migration_guide') for row in rows] == [
-        f'#/mapping/{symbol}/migration_guide' if symbol else None for symbol in expected
-    ]
     declarations = rows[0]['openhitls_declarations']
+    rand = rows[expected.index('RAND_bytes')]
+    cms = rows[expected.index('CMS_encrypt')]
     if report in ('json', 'merged-json'):
+        assert [row.get('hitls_migration_guide') for row in rows] == [
+            f'#/mapping/{symbol}/migration_guide' if symbol else None for symbol in expected
+        ]
+        assert '用已初始化的 CRYPT_EAL_Randbytes' in rand['hitls_migration_advice']['scenarios'][0]['replacement']
+        assert '保留现有功能路径' in cms['hitls_migration_advice']['scenarios'][0]['replacement']
+        assert 'no built-in implementation' in cms['hitls_migration_advice']['notes']
         by_name = {entry['name']: entry for entry in declarations}
         assert by_name['BN_Create']['scenario'] == 'bn_arithmetic'
         assert by_name['BN_Create']['visibility'] == 'internal'
         assert by_name['BN_Create']['parameters'][0]['name'] == 'bits'
         assert by_name['CRYPT_EAL_PkeySetPara']['scenario'] == 'rsa_key_workflow'
     else:
+        assert '通过全局或库上下文' in rand['hitls_migration_guide']
+        assert '用已初始化的 CRYPT_EAL_Randbytes' in rand['hitls_migration_guide']
+        assert '#/mapping/' not in rand['hitls_migration_guide']
+        assert '保留现有功能路径' in cms['hitls_migration_guide']
+        assert 'no built-in implementation' in cms['hitls_migration_guide']
         assert '[internal] BN_BigNum *BN_Create(uint32_t bits);' in declarations
-        assert 'rsa_key_workflow' in declarations
+        assert '生成 RSA 密钥' in declarations
         assert 'CRYPT_EAL_PkeySetPara(' in declarations
     assert not rows[10].get('openhitls_declarations')
 

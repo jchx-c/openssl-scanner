@@ -82,30 +82,66 @@ def _migration_fields(hitls_compat: Optional['HiTLSCompat'],
                       symbol: str, category: str) -> Dict[str, Any]:
     if hitls_compat is None or is_custom_category(category):
         return {}
-    guide = hitls_compat.lookup_entry(symbol).get('migration_guide')
+    entry = hitls_compat.lookup_entry(symbol)
+    guide = entry.get('migration_guide')
     if not guide:
         return {}
     fields: Dict[str, Any] = {'hitls_migration_guide': f'#/mapping/{symbol}/migration_guide'}
-    scenarios = guide.get('scenarios') if isinstance(guide, dict) else None
-    declarations = [
-        {**api, 'scenario': scenario.get('id'), 'when': scenario.get('when')}
-        for scenario in (scenarios or []) if isinstance(scenario, dict)
-        for api in (scenario.get('openhitls_declarations') or [])
-        if isinstance(api, dict) and api.get('declaration')
-    ]
+    guide = guide if isinstance(guide, dict) else {}
+    advice: Dict[str, Any] = {
+        key: guide[key] for key in ('function', 'deprecated_in_openssl_3_0') if key in guide
+    }
+    scenarios = []
+    declarations = []
+    for choice in guide.get('scenarios') or []:
+        if not isinstance(choice, dict):
+            continue
+        scenario_id = choice.get('id')
+        shared = hitls_compat.lookup_migration_scenario(scenario_id)
+        when = choice.get('when') or shared.get('when')
+        replacement = choice.get('replacement') or shared.get('replacement')
+        if when or replacement:
+            scenarios.append({'id': scenario_id, 'when': when, 'replacement': replacement})
+        declarations.extend(
+            {**api, 'scenario': scenario_id, 'when': when}
+            for api in (choice.get('openhitls_declarations') or [])
+            if isinstance(api, dict) and api.get('declaration')
+        )
+    if scenarios:
+        advice['scenarios'] = scenarios
+    if entry.get('notes') and (guide.get('guidance_level') == 'compatibility' or not scenarios):
+        advice['notes'] = entry['notes']
+    if entry.get('migration_conditions'):
+        advice['conditions'] = entry['migration_conditions']
+    if advice:
+        fields['hitls_migration_advice'] = advice
     if declarations:
         fields['openhitls_declarations'] = declarations
     return fields
 
 
 def _migration_cell_values(fields: Dict[str, Any]) -> List[Optional[str]]:
+    advice = fields.get('hitls_migration_advice', {})
+    guide_lines = []
+    if advice.get('function'):
+        guide_lines.append(advice['function'])
+    if advice.get('deprecated_in_openssl_3_0') is True:
+        guide_lines.append('OpenSSL 3.0 起废弃')
+    for scenario in advice.get('scenarios', []):
+        if scenario['when']:
+            guide_lines.append(f"场景  {scenario['when']}")
+        if scenario['replacement']:
+            guide_lines.append(f"替换  {scenario['replacement']}")
+    guide_lines.extend(f'条件  {condition}' for condition in advice.get('conditions', []))
+    if advice.get('notes'):
+        guide_lines.append(f"差异  {advice['notes']}")
     lines = []
     for api in fields.get('openhitls_declarations', []):
-        context = ' | '.join(value for value in (api['scenario'], api['when']) if value)
+        context = api['when'] or api['scenario']
         visibility = f"[{api['visibility']}] " if api.get('visibility') else ''
         lines.append(f"{context}\n{visibility}{api['declaration']}" if context
                      else f"{visibility}{api['declaration']}")
-    return [fields.get('hitls_migration_guide'), '\n'.join(lines) or None]
+    return ['\n'.join(guide_lines) or None, '\n'.join(lines) or None]
 
 
 def _has_fallback_sites(result: SourceScanResult) -> bool:
@@ -197,7 +233,7 @@ class SourceExcelExporter:
         header_fill = PatternFill(
             start_color="E8F4FC", end_color="E8F4FC", fill_type="solid"
         )
-        declaration_alignment = Alignment(wrap_text=True, vertical='top')
+        migration_alignment = Alignment(wrap_text=True, vertical='top')
 
         def _init_sheet(ws_target):
             for col_idx, (_, width, title) in enumerate(cols, 1):
@@ -242,13 +278,12 @@ class SourceExcelExporter:
                 ws.cell(row=row_idx, column=next_col + 1, value=h_equiv or '')
                 next_col += 2
             if include_migration:
-                guide, declarations = _migration_cell_values(
-                    _migration_fields(hitls_compat, cs.ossl_symbol, cs.category)
-                )
-                ws.cell(row=row_idx, column=next_col, value=guide)
-                if declarations:
-                    cell = ws.cell(row=row_idx, column=next_col + 1, value=declarations)
-                    cell.alignment = declaration_alignment
+                fields = _migration_fields(hitls_compat, cs.ossl_symbol, cs.category)
+                for column, value in enumerate(_migration_cell_values(fields), next_col):
+                    if value:
+                        cell = ws.cell(row=row_idx, column=column, value=value)
+                        cell.data_type = 's'
+                        cell.alignment = migration_alignment
                 next_col += len(MIGRATION_COLUMNS)
             ws.cell(row=row_idx, column=next_col, value=cs.call_args)
             next_col += 1
@@ -515,7 +550,7 @@ class SourceMergeExporter:
         summary_fill = PatternFill(
             start_color="F0F8E8", end_color="F0F8E8", fill_type="solid"
         )
-        declaration_alignment = Alignment(wrap_text=True, vertical='top')
+        migration_alignment = Alignment(wrap_text=True, vertical='top')
 
         names = self._resolve_sheet_names([p['name'] for p in project_data])
 
@@ -593,8 +628,10 @@ class SourceMergeExporter:
                     output_row = output_row[:migration_col] + values + output_row[migration_col:]
                 for col_idx, value in enumerate(output_row, 1):
                     cell = ws.cell(row=row_idx, column=col_idx, value=value)
-                    if include_migration and col_idx == migration_col + len(MIGRATION_COLUMNS) and value:
-                        cell.alignment = declaration_alignment
+                    if (include_migration and value
+                            and migration_col < col_idx <= migration_col + len(MIGRATION_COLUMNS)):
+                        cell.data_type = 's'
+                        cell.alignment = migration_alignment
                 row_idx += 1
 
             if rows:

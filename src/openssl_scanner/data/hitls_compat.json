@@ -112861,7 +112861,7 @@
           {
             "id": "drbg",
             "when": "通过全局或库上下文的 DRBG 获取密码学随机字节。",
-            "replacement": "用已初始化的 CRYPT_EAL_Randbytes，检查返回值与长度。",
+            "replacement": "用已初始化的 CRYPT_EAL_Randbytes(buf, len)。单次长度为 1 至 65536 字节，返回 CRYPT_SUCCESS（0）表示成功。",
             "openhitls_declarations": [
               {
                 "name": "CRYPT_EAL_Randbytes",
@@ -192695,38 +192695,38 @@
         "openssl_3_0": "使用当前版本支持的 OpenSSL 接口校验原行为。",
         "openhitls_interfaces": [],
         "demo": null,
-        "replacement": "按当前条目的 hitls 选择候选入口，先核对 notes 中的参数、返回值、生命周期和限制，再验证原行为。"
+        "replacement": "采用候选接口前，核对参数、返回值、生命周期和限制，再验证原行为。"
       },
       "mapping_adapt": {
         "when": "对照表能提供相关能力，调用契约需要调整。",
         "openssl_3_0": "使用当前版本支持的 OpenSSL 接口校验原行为。",
         "openhitls_interfaces": [],
         "demo": null,
-        "replacement": "按当前条目的 hitls 和 notes 改造调用链，验证旧数据和失败路径。若业务仍依赖未覆盖的行为，保留原实现或记录差异。"
+        "replacement": "按候选接口和已知差异改造调用链，验证旧数据和失败路径。若业务仍依赖未覆盖的行为，保留原实现或记录差异。"
       },
       "mapping_internal": {
         "when": "已有内部能力，当前调用方要求公开 SDK。",
         "openssl_3_0": "使用当前版本支持的 OpenSSL 接口校验原行为。",
         "openhitls_interfaces": [],
         "demo": null,
-        "replacement": "优先查找已验证的公开业务路径。若只能使用当前条目的内部能力，按 required_capability 核对公开化诉求和适配条件。"
+        "replacement": "优先采用已验证的公开流程。依赖内部实现时，先核对公开所需接口的条件。"
       },
       "mapping_missing": {
         "when": "目标缺少对照表指出的底层能力。",
         "openssl_3_0": "使用当前版本支持的 OpenSSL 接口校验原行为。",
         "openhitls_interfaces": [],
         "demo": null,
-        "replacement": "核对 required_capability 和 notes；保留现有功能路径或改用满足业务契约的其他流程。"
+        "replacement": "保留现有功能路径，或改用满足业务契约的其他流程。"
       },
       "mapping_unavailable": {
         "when": "对照表未确认当前接口的可替换路径。",
         "openssl_3_0": "使用当前版本支持的 OpenSSL 接口校验原行为。",
         "openhitls_interfaces": [],
         "demo": null,
-        "replacement": "按本条目的 notes 核对已知差异并保留所需行为。重构场景时，先确认公开接口组合能覆盖原契约。"
+        "replacement": "保留所需行为。重构前确认公开接口组合能覆盖原契约。"
       },
       "mapping_remove": {
-        "when": "命中 migration_conditions，且调用无必须保留的副作用。",
+        "when": "满足删除条件，且调用无必须保留的副作用。",
         "openssl_3_0": "使用当前版本支持的 OpenSSL 接口校验原行为。",
         "openhitls_interfaces": [],
         "demo": null,
@@ -192737,21 +192737,21 @@
         "openssl_3_0": "使用当前版本支持的 OpenSSL 接口校验原行为。",
         "openhitls_interfaces": [],
         "demo": null,
-        "replacement": "按 migration_conditions 先迁移依赖逻辑，再移除旧调用。"
+        "replacement": "先迁移依赖逻辑，再按条件移除旧调用。"
       },
       "mapping_stack": {
         "when": "调用方使用 OpenSSL 类型化栈，现有映射提供 BSL_LIST 路径。",
         "openssl_3_0": "使用当前版本支持的 OpenSSL 接口校验原行为。",
         "openhitls_interfaces": [],
         "demo": null,
-        "replacement": "按当前条目的 hitls 选择列表操作。核对栈元素的所有权、排序比较函数、索引访问的游标副作用，以及释放时是否析构元素。"
+        "replacement": "选用对应的列表操作。核对栈元素的所有权、排序比较函数、索引访问的游标副作用，以及释放时是否析构元素。"
       },
       "mapping_asn1_codec": {
         "when": "现有映射能读写目标 ASN.1 对象，旧调用依赖 d2i/i2d 契约。",
         "openssl_3_0": "使用当前版本支持的 OpenSSL 接口校验原行为。",
         "openhitls_interfaces": [],
         "demo": null,
-        "replacement": "按当前条目的 hitls 迁移对象编码或解析。核对 DER 边界、连续对象的游标推进、分配模式和长度查询。"
+        "replacement": "用候选接口迁移对象编码或解析。核对 DER 边界、连续对象的游标推进、分配模式和长度查询。"
       },
       "mapping_asn1_macro": {
         "when": "应用依赖 OpenSSL ASN.1 或 PEM 编译期声明或模板宏。",
@@ -192765,7 +192765,7 @@
         "openssl_3_0": "使用当前版本支持的 OpenSSL 接口校验原行为。",
         "openhitls_interfaces": [],
         "demo": null,
-        "replacement": "按当前条目的 hitls 和 notes 分别确认配置层与连接层，保留设置时机、协商行为、回调和 IO 返回约定。"
+        "replacement": "按接口和差异区分配置层与连接层，保留设置时机、协商行为、回调和 IO 返回约定。"
       }
     },
     "coverage": {

@@ -13,6 +13,7 @@ class HiTLSCompat:
 
     def __init__(self) -> None:
         self._mapping: Dict[str, Dict] = {}
+        self._migration_scenarios: Dict[str, Dict] = {}
         self._loaded: bool = False
 
     def load(self, path: Optional[str] = None) -> int:
@@ -46,7 +47,10 @@ class HiTLSCompat:
                 "Invalid hitls_compat.json: 'mapping' key missing or not a dict"
             )
 
+        guide = data.get('migration_guide')
+        scenarios = guide.get('scenarios') if isinstance(guide, dict) else None
         self._mapping = mapping
+        self._migration_scenarios = scenarios if isinstance(scenarios, dict) else {}
         self._loaded = True
         logger.info("Loaded %d HiTLS compat mappings from %s", len(mapping), path)
         return len(mapping)
@@ -74,6 +78,10 @@ class HiTLSCompat:
                 'notes': None,
             }
         return dict(entry)
+
+    def lookup_migration_scenario(self, scenario_id: Optional[str]) -> Dict[str, Any]:
+        scenario = self._migration_scenarios.get(scenario_id) if scenario_id else None
+        return dict(scenario) if isinstance(scenario, dict) else {}
 
     def lookup(self, symbol: str) -> Tuple[str, Optional[str]]:
         """Look up openHiTLS compatibility for an OpenSSL symbol.
